@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:59:13.781Z",
+  "updatedAt": "2026-12-19T18:59:26.280Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -2868,7 +2868,7 @@
       "day": "الأحد",
       "dayKey": "sun",
       "subject": "P.T. for Women's Health",
-      "topic": "",
+      "topic": "menopause",
       "doctor": "",
       "type": "نظري",
       "place": "مدرج (د)",

@@ -3526,6 +3526,119 @@ body.has-audio-player.audio-minimized .back-to-top {
   }
 }
 
+
+/* Inline Admin Quick-Edit (Topic, Doctor & Direct Resource Chips) */
+.lec-inline-admin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+.lec-inline-input {
+  width: 100%;
+  height: 34px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--brand);
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-style 0.15s, border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.lec-inline-input:focus {
+  border-style: solid;
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--soft);
+  outline: none;
+}
+.lec-inline-input.is-saving {
+  opacity: 0.65;
+}
+.chip.admin-chip-empty {
+  border: 1.5px dashed color-mix(in srgb, var(--brand) 65%, var(--line2));
+  color: var(--soft-ink);
+  background: color-mix(in srgb, var(--soft) 45%, transparent);
+  opacity: 0.92;
+  cursor: pointer;
+}
+.chip.admin-chip-empty:hover {
+  background: var(--soft);
+  border-color: var(--brand);
+  border-style: solid;
+  transform: translateY(-1px);
+  opacity: 1;
+}
+.chip.admin-chip-filled {
+  position: relative;
+  border: 1px solid var(--brand);
+  cursor: pointer;
+}
+.chip.admin-chip-filled::after {
+  content: "▾";
+  font-size: 10px;
+  margin-inline-start: 2px;
+  opacity: 0.7;
+}
+.chip.is-uploading {
+  opacity: 0.7;
+  pointer-events: none;
+  cursor: wait;
+}
+
+/* Floating Quick Action Popover for Admin Resource Chips */
+.admin-chip-menu {
+  position: fixed;
+  z-index: 2500;
+  min-width: 195px;
+  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.28);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.admin-chip-menu button,
+.admin-chip-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.admin-chip-menu button:hover,
+.admin-chip-menu a:hover {
+  background: var(--soft);
+  color: var(--brand);
+}
+.admin-chip-menu button.is-danger:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+.admin-chip-menu .i {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 640px) {
+  .lec-inline-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4181,6 +4294,24 @@ body.has-audio-player.audio-minimized .back-to-top {
 
 <!-- Hidden File Input for Desktop Upload -->
 <input type="file" id="adminFilePicker" hidden>
+<div id="adminChipMenu" class="admin-chip-menu" hidden role="menu" aria-label="خيارات الملف">
+  <a id="acmOpen" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">
+    <svg class="i"><use href="#i-external"/></svg>
+    <span>فتح الملف</span>
+  </a>
+  <button type="button" id="acmReplace" role="menuitem">
+    <svg class="i"><use href="#i-upload"/></svg>
+    <span>استبدال بملف من الجهاز</span>
+  </button>
+  <button type="button" id="acmEditLink" role="menuitem">
+    <svg class="i"><use href="#i-link"/></svg>
+    <span>تعديل الرابط يدوياً</span>
+  </button>
+  <button type="button" id="acmDelete" class="is-danger" role="menuitem">
+    <svg class="i"><use href="#i-trash"/></svg>
+    <span>حذف الملف</span>
+  </button>
+</div>
 
 <!-- Noscript Fallback -->
 <noscript>
@@ -5194,8 +5325,9 @@ async function loadAll(force = false, options = {}) {
       } catch (_) {}
     }
 
-    // If data.json exists (even if empty []), stay on JSON mode!
-    if (loaded) {
+    // Only stop at JSON mode when data.json actually has lectures;
+    // if data.json is empty [], fall back to Google Sheet so existing schedule is always visible.
+    if (loaded && ALL.length > 0) {
       const offlineNotice = $('offlineNotice');
       if (offlineNotice) {
         if (isOfflineMode && ALL.length > 0) {
@@ -5739,11 +5871,23 @@ function renderFavs() {
  */
 function resChipHTML(it, r, ctx = '') {
   const rawUrl = it[r.k];
+  const isAdmin = Boolean(window.AdminPortal && window.AdminPortal.isActive());
+
   if (!isUrl(rawUrl)) {
+    if (isAdmin) {
+      return `<button type="button" class="chip admin-chip-empty adminResBtn" data-lec-id="${esc(it.id)}" data-res-key="${esc(r.k)}" data-res-label="${esc(r.l)}" title="اضغط لرفع ملف ${esc(r.l)} أو إضافة رابط" aria-label="إضافة ${esc(r.l)}">${ic('upload')}${r.l}</button>`;
+    }
     return `<button type="button" class="chip off" data-unavail="${r.l}" title="${r.l} لم يتم رفعه بعد — انقر للمزيد" aria-label="${r.l} (غير متاح بعد)">${ic(r.i)}${r.l}</button>`;
   }
 
   const url = normalizeUrl(rawUrl);
+
+  if (isAdmin) {
+    const isTg = r.k === 'audio' && isTelegramUrl(url);
+    const chipIcon = isTg ? 'telegram' : (r.i || 'file');
+    const chipLabel = isTg ? 'الريكورد (تليجرام)' : r.l;
+    return `<button type="button" class="chip admin-chip-filled adminResBtn${isTg ? ' chip-telegram' : ''}" data-lec-id="${esc(it.id)}" data-res-key="${esc(r.k)}" data-res-label="${esc(r.l)}" data-res-url="${esc(url)}" title="خيارات ${esc(r.l)}: فتح / استبدال / حذف">${ic(chipIcon)}${chipLabel}</button>`;
+  }
 
   // Audio / Record chip: Direct link to Telegram / recording (opens directly without Media Player)
   if (r.k === 'audio') {
@@ -5779,9 +5923,14 @@ function cardHTML(it, ctx = '', showBook = true) {
           ${ctx ? `<span class="ctx">${esc(ctx)}</span>` : ''}
         </p>
         <h3 class="lec-title"><bdi>${esc(it.subject)}</bdi></h3>
-        ${it.topic ? `<p class="lec-topic"><bdi>${esc(it.topic)}</bdi></p>` : ''}
+        ${window.AdminPortal && window.AdminPortal.isActive() ? `
+        <div class="lec-inline-admin">
+          <input type="text" class="lec-inline-input adminInlineField" data-lec-id="${esc(it.id)}" data-field="topic" value="${esc(it.topic || '')}" placeholder="+ اكتب اسم/عنوان المحاضرة..." title="اكتب اسم المحاضرة واضغط Enter أو اخرج من الخانة للحفظ">
+          <input type="text" class="lec-inline-input adminInlineField" data-lec-id="${esc(it.id)}" data-field="doctor" value="${esc(it.doctor || '')}" placeholder="+ اسم الدكتور..." title="اكتب اسم الدكتور واضغط Enter أو اخرج من الخانة للحفظ">
+        </div>` : `
+        ${it.topic ? `<p class="lec-topic"><bdi>${esc(it.topic)}</bdi></p>` : ''}`}
         <p class="lec-meta">
-          ${it.doctor ? `<span>${ic('user')}<bdi>${esc(it.doctor)}</bdi></span>` : ''}
+          ${(!window.AdminPortal || !window.AdminPortal.isActive()) && it.doctor ? `<span>${ic('user')}<bdi>${esc(it.doctor)}</bdi></span>` : ''}
           <span>${ic('pin')}<bdi>${esc(it.place || '—')}</bdi></span>
           <span>${ic('clock')}<bdi>${esc(it.time || '—')}</bdi></span>
         </p>
@@ -8226,6 +8375,8 @@ window.AdminPortal = (() => {
   let active = false;
   let currentUploadTargetId = null;
   let currentUploadPrefix = 'file';
+  let directUploadContext = null; // { lecId, resKey, resLabel, btnEl }
+  let activeMenuContext = null;   // { lecId, resKey, resLabel, url, btnEl }
   let dataSha = null;
 
   const getCfg = () => ({
@@ -8551,6 +8702,55 @@ window.AdminPortal = (() => {
     $('lecEditorModal').hidden = true;
   }
 
+  async function saveInlinePatch(lecId, patch, commitMessage) {
+    const remote = await fetchRemoteDataJson().catch(() => ({ lectures: [] }));
+    const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
+    if (!baseList.some(x => x.id === lecId)) {
+      throw new Error('لم يتم العثور على المحاضرة');
+    }
+    const nextList = baseList.map(x => x.id === lecId ? { ...x, ...patch } : x);
+    await saveRemoteDataJson(nextList, commitMessage || `Update lecture ${lecId}`);
+  }
+
+  function closeChipMenu() {
+    const menu = $('adminChipMenu');
+    if (menu) menu.hidden = true;
+    activeMenuContext = null;
+  }
+
+  function openChipMenu(btnEl, ctx) {
+    const menu = $('adminChipMenu');
+    if (!menu) return;
+    activeMenuContext = ctx;
+    const openLink = $('acmOpen');
+    if (openLink) openLink.href = ctx.url || '#';
+    menu.hidden = false;
+
+    const rect = btnEl.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    let top = rect.bottom + 6;
+    if (top + menuRect.height > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - menuRect.height - 6);
+    }
+    let left = rect.right - menuRect.width;
+    if (left < 12) left = 12;
+    if (left + menuRect.width > window.innerWidth - 12) {
+      left = Math.max(12, window.innerWidth - menuRect.width - 12);
+    }
+    menu.style.top = `${top}px`;
+    menu.style.left = `${left}px`;
+  }
+
+  function triggerDirectChipUpload(lecId, resKey, resLabel, btnEl) {
+    directUploadContext = { lecId, resKey, resLabel, btnEl };
+    currentUploadTargetId = null;
+    const picker = $('adminFilePicker');
+    if (picker) {
+      picker.value = '';
+      picker.click();
+    }
+  }
+
   async function deleteLecture(lecId) {
     const target = ALL.find(x => x.id === lecId);
     if (!target) return;
@@ -8712,7 +8912,41 @@ window.AdminPortal = (() => {
 
     $('adminFilePicker')?.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
-      if (!file || !currentUploadTargetId) return;
+      if (!file) return;
+
+      // Case A: Direct upload triggered from clicking a resource chip on a card
+      if (directUploadContext) {
+        const { lecId, resKey, resLabel, btnEl } = directUploadContext;
+        directUploadContext = null;
+        const target = ALL.find(x => x.id === lecId);
+        const wk = target ? (parseInt(target.wk, 10) || st.week) : st.week;
+        const origHtml = btnEl ? btnEl.innerHTML : '';
+        try {
+          if (btnEl) {
+            btnEl.classList.add('is-uploading');
+            btnEl.textContent = 'جارٍ الرفع…';
+          }
+          toast(`جارٍ رفع "${file.name}" على GitHub…`);
+          const relPath = await uploadFileToRepo(file, wk, resKey);
+          await saveInlinePatch(
+            lecId,
+            { [resKey]: relPath },
+            `Upload ${resKey} for ${target ? target.subject : lecId} (W${wk})`
+          );
+          toast(`تم رفع ${resLabel} وحفظه بنجاح ✓`);
+        } catch (err) {
+          toast(err.message || `فشل رفع ${resLabel}`);
+        } finally {
+          if (btnEl) {
+            btnEl.classList.remove('is-uploading');
+            btnEl.innerHTML = origHtml;
+          }
+        }
+        return;
+      }
+
+      // Case B: Upload triggered inside the Lecture Editor Modal
+      if (!currentUploadTargetId) return;
       const targetInput = $(currentUploadTargetId);
       const upBtn = document.querySelector(`[data-upload-target="${currentUploadTargetId}"]`);
       const statusEl = $('lecEditorStatus');
@@ -8797,8 +9031,113 @@ window.AdminPortal = (() => {
       }
     });
 
-    // Inline Edit / Delete buttons inside cards
+    // Close chip menu on outside click / scroll / Escape
     document.addEventListener('click', (e) => {
+      const menu = $('adminChipMenu');
+      if (menu && !menu.hidden && !menu.contains(e.target) && !e.target.closest('.adminResBtn')) {
+        closeChipMenu();
+      }
+    });
+    window.addEventListener('scroll', closeChipMenu, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeChipMenu();
+    });
+
+    // Popover menu actions for filled resource chips
+    $('acmOpen')?.addEventListener('click', () => closeChipMenu());
+    $('acmReplace')?.addEventListener('click', () => {
+      if (!activeMenuContext) return;
+      const ctx = { ...activeMenuContext };
+      closeChipMenu();
+      triggerDirectChipUpload(ctx.lecId, ctx.resKey, ctx.resLabel, ctx.btnEl);
+    });
+    $('acmEditLink')?.addEventListener('click', async () => {
+      if (!activeMenuContext) return;
+      const ctx = { ...activeMenuContext };
+      closeChipMenu();
+      const nextUrl = prompt(`عدّل رابط "${ctx.resLabel}":`, ctx.url || '');
+      if (nextUrl === null) return;
+      const cleaned = nextUrl.trim();
+      try {
+        toast('جارٍ حفظ الرابط على GitHub…');
+        await saveInlinePatch(ctx.lecId, { [ctx.resKey]: cleaned }, `Update ${ctx.resKey} link`);
+        toast(cleaned ? 'تم تحديث الرابط بنجاح ✓' : 'تم حذف الرابط ✓');
+      } catch (err) {
+        toast(err.message || 'فشل تحديث الرابط');
+      }
+    });
+    $('acmDelete')?.addEventListener('click', async () => {
+      if (!activeMenuContext) return;
+      const ctx = { ...activeMenuContext };
+      closeChipMenu();
+      if (!confirm(`متأكد إنك عايز تشيل ملف "${ctx.resLabel}" من المحاضرة؟`)) return;
+      try {
+        toast('جارٍ الحذف من GitHub…');
+        await saveInlinePatch(ctx.lecId, { [ctx.resKey]: '' }, `Remove ${ctx.resKey} from ${ctx.lecId}`);
+        toast(`تم حذف ${ctx.resLabel} ✓`);
+      } catch (err) {
+        toast(err.message || 'تعذّر حذف الملف');
+      }
+    });
+
+    // Inline Topic & Doctor inputs: save on Enter or blur when changed
+    document.addEventListener('keydown', (e) => {
+      const inp = e.target.closest('.adminInlineField');
+      if (inp && e.key === 'Enter') {
+        e.preventDefault();
+        inp.blur();
+      }
+    });
+    document.addEventListener('focusout', async (e) => {
+      const inp = e.target.closest('.adminInlineField');
+      if (!inp) return;
+      const lecId = inp.dataset.lecId;
+      const field = inp.dataset.field;
+      const val = inp.value.trim();
+      const lec = ALL.find(x => x.id === lecId);
+      if (!lec || (lec[field] || '') === val) return;
+
+      inp.classList.add('is-saving');
+      try {
+        const label = field === 'topic' ? 'اسم المحاضرة' : 'اسم الدكتور';
+        toast(`جارٍ حفظ ${label}…`);
+        await saveInlinePatch(lecId, { [field]: val }, `Update ${field} for ${lec.subject} (W${lec.wk})`);
+        toast(`تم حفظ ${label} بنجاح ✓`);
+      } catch (err) {
+        toast(err.message || 'تعذّر الحفظ على GitHub');
+      } finally {
+        inp.classList.remove('is-saving');
+      }
+    });
+
+    // Inline Edit / Delete / Direct Resource Chip buttons inside cards
+    document.addEventListener('click', (e) => {
+      const resBtn = e.target.closest('.adminResBtn');
+      if (resBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const lecId = resBtn.dataset.lecId;
+        const resKey = resBtn.dataset.resKey;
+        const resLabel = resBtn.dataset.resLabel;
+        const resUrl = resBtn.dataset.resUrl || '';
+        if (resUrl) {
+          openChipMenu(resBtn, { lecId, resKey, resLabel, url: resUrl, btnEl: resBtn });
+        } else {
+          if (resKey === 'audio') {
+            const pasted = prompt('الصق رابط ريكورد تليجرام (أو اضغط Cancel لو عايز ترفع ملف صوتي من جهازك):', '');
+            if (pasted && pasted.trim()) {
+              toast('جارٍ حفظ رابط الريكورد…');
+              saveInlinePatch(lecId, { audio: pasted.trim() }, `Set audio link for ${lecId}`)
+                .then(() => toast('تم حفظ رابط الريكورد ✓'))
+                .catch(err => toast(err.message || 'تعذّر الحفظ'));
+              return;
+            }
+            if (pasted !== null) return;
+          }
+          triggerDirectChipUpload(lecId, resKey, resLabel, resBtn);
+        }
+        return;
+      }
       const editBtn = e.target.closest('.adminEditBtn');
       if (editBtn) {
         e.preventDefault();
@@ -8838,7 +9177,7 @@ window.AdminPortal = (() => {
     }
   }
 
-  return { init, isActive, openAuthModal, openEditorModal };
+  return { init, isActive, openAuthModal, openEditorModal, saveInlinePatch };
 })();
 
 AdminPortal.init();

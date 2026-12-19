@@ -3639,6 +3639,48 @@ body.has-audio-player.audio-minimized .back-to-top {
   }
 }
 
+
+/* Inline Admin Note Editor */
+.admin-note-editor {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
+  border: 1px solid var(--brand);
+  display: grid;
+  gap: 8px;
+}
+.admin-note-textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.admin-note-textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--soft);
+  outline: none;
+}
+.admin-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.admin-note-actions .btn {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+
 </style>
 </head>
 <body>
@@ -5961,7 +6003,22 @@ function cardHTML(it, ctx = '', showBook = true) {
       ` : ''}
 
       ${(showBook && bookUrl) ? `<a class="chip book" href="${esc(bookUrl)}" target="_blank" rel="noopener noreferrer">${ic('book')}كتاب المادة</a>` : ''}
+      ${window.AdminPortal && window.AdminPortal.isActive() ? `
+        <button type="button" class="chip ${it.notes ? 'admin-chip-filled' : 'admin-chip-empty'} adminNoteToggleBtn" data-lec-id="${esc(it.id)}" title="${it.notes ? 'تعديل ملاحظة المحاضرة' : 'إضافة ملاحظة على المحاضرة'}">
+          ${ic('notes')}${it.notes ? 'تعديل الملاحظة' : 'ملاحظة'}
+        </button>
+      ` : ''}
     </div>
+    ${window.AdminPortal && window.AdminPortal.isActive() ? `
+      <div class="admin-note-editor" id="noteEditor-${esc(it.id)}" hidden>
+        <textarea class="admin-note-textarea" id="noteText-${esc(it.id)}" placeholder="اكتب ملاحظة للطلبة على المحاضرة دي (ممكن تحط روابط كمان)...">${esc(it.notes || '')}</textarea>
+        <div class="admin-note-actions">
+          ${it.notes ? `<button type="button" class="btn danger-ghost adminNoteDelBtn" data-lec-id="${esc(it.id)}">حذف الملاحظة</button>` : ''}
+          <button type="button" class="btn ghost adminNoteCancelBtn" data-lec-id="${esc(it.id)}">إلغاء</button>
+          <button type="button" class="btn adminNoteSaveBtn" data-lec-id="${esc(it.id)}">حفظ الملاحظة</button>
+        </div>
+      </div>
+    ` : ''}
     ${it.notes ? `
       <div class="lec-notes">
         <svg class="lec-notes-icon" aria-hidden="true"><use href="#i-notes"/></svg>
@@ -8378,6 +8435,7 @@ window.AdminPortal = (() => {
   let directUploadContext = null; // { lecId, resKey, resLabel, btnEl }
   let activeMenuContext = null;   // { lecId, resKey, resLabel, url, btnEl }
   let dataSha = null;
+  let saveChain = Promise.resolve();
 
   const getCfg = () => ({
     owner: (store.get(LS_OWNER, CONFIG.GITHUB.DEFAULT_OWNER) || CONFIG.GITHUB.DEFAULT_OWNER).trim(),
@@ -8487,7 +8545,10 @@ window.AdminPortal = (() => {
   async function fetchRemoteDataJson() {
     const cfg = getCfg();
     const p = encodePathSegments(CONFIG.GITHUB.DATA_PATH);
-    const res = await ghRequest(`/contents/${p}?ref=${encodeURIComponent(cfg.branch)}`);
+    const bust = Date.now();
+    const res = await ghRequest(`/contents/${p}?ref=${encodeURIComponent(cfg.branch)}&_t=${bust}`, {
+      cache: 'no-store'
+    });
     if (res.status === 404) {
       dataSha = null;
       return { lectures: [], sha: null };
@@ -8539,22 +8600,21 @@ window.AdminPortal = (() => {
     };
     if (dataSha) bodyObj.sha = dataSha;
 
-    let res = await ghRequest(`/contents/${p}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(bodyObj)
-    });
-
-    // Retry once on SHA conflict by refreshing remote SHA
-    if (res.status === 409 || res.status === 422) {
-      const latest = await fetchRemoteDataJson();
-      if (latest.sha) bodyObj.sha = latest.sha;
-      else delete bodyObj.sha;
+    let res = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        const latest = await fetchRemoteDataJson();
+        if (latest.sha) bodyObj.sha = latest.sha;
+        else delete bodyObj.sha;
+      }
       res = await ghRequest(`/contents/${p}`, {
         method: 'PUT',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bodyObj)
       });
+      if (res.status !== 409 && res.status !== 422) break;
+      await new Promise(r => setTimeout(r, 250 * (attempt + 1)));
     }
 
     if (!res.ok) {
@@ -8702,14 +8762,19 @@ window.AdminPortal = (() => {
     $('lecEditorModal').hidden = true;
   }
 
-  async function saveInlinePatch(lecId, patch, commitMessage) {
-    const remote = await fetchRemoteDataJson().catch(() => ({ lectures: [] }));
-    const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
-    if (!baseList.some(x => x.id === lecId)) {
-      throw new Error('لم يتم العثور على المحاضرة');
-    }
-    const nextList = baseList.map(x => x.id === lecId ? { ...x, ...patch } : x);
-    await saveRemoteDataJson(nextList, commitMessage || `Update lecture ${lecId}`);
+  function saveInlinePatch(lecId, patch, commitMessage) {
+    const run = async () => {
+      const remote = await fetchRemoteDataJson().catch(() => ({ lectures: [] }));
+      const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
+      if (!baseList.some(x => x.id === lecId)) {
+        throw new Error('لم يتم العثور على المحاضرة');
+      }
+      const nextList = baseList.map(x => x.id === lecId ? { ...x, ...patch } : x);
+      await saveRemoteDataJson(nextList, commitMessage || `Update lecture ${lecId}`);
+    };
+    const next = saveChain.then(run, run);
+    saveChain = next.catch(() => {});
+    return next;
   }
 
   function closeChipMenu() {
@@ -9136,6 +9201,62 @@ window.AdminPortal = (() => {
           }
           triggerDirectChipUpload(lecId, resKey, resLabel, resBtn);
         }
+        return;
+      }
+      const noteToggle = e.target.closest('.adminNoteToggleBtn');
+      if (noteToggle) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = noteToggle.dataset.lecId;
+        const box = document.getElementById('noteEditor-' + id);
+        if (box) {
+          box.hidden = !box.hidden;
+          if (!box.hidden) {
+            const ta = document.getElementById('noteText-' + id);
+            if (ta) ta.focus();
+          }
+        }
+        return;
+      }
+      const noteCancel = e.target.closest('.adminNoteCancelBtn');
+      if (noteCancel) {
+        e.preventDefault();
+        e.stopPropagation();
+        const box = document.getElementById('noteEditor-' + noteCancel.dataset.lecId);
+        if (box) box.hidden = true;
+        return;
+      }
+      const noteSave = e.target.closest('.adminNoteSaveBtn');
+      if (noteSave) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = noteSave.dataset.lecId;
+        const ta = document.getElementById('noteText-' + id);
+        const val = ta ? ta.value.trim() : '';
+        noteSave.disabled = true;
+        noteSave.textContent = 'جارٍ الحفظ…';
+        toast('جارٍ حفظ الملاحظة على GitHub…');
+        saveInlinePatch(id, { notes: val }, `Update notes for ${id}`)
+          .then(() => toast(val ? 'تم حفظ الملاحظة بنجاح ✓' : 'تم حذف الملاحظة ✓'))
+          .catch(err => toast(err.message || 'تعذّر حفظ الملاحظة'))
+          .finally(() => {
+            noteSave.disabled = false;
+            noteSave.textContent = 'حفظ الملاحظة';
+          });
+        return;
+      }
+      const noteDel = e.target.closest('.adminNoteDelBtn');
+      if (noteDel) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = noteDel.dataset.lecId;
+        if (!confirm('متأكد إنك عايز تحذف الملاحظة دي؟')) return;
+        noteDel.disabled = true;
+        toast('جارٍ حذف الملاحظة…');
+        saveInlinePatch(id, { notes: '' }, `Remove notes for ${id}`)
+          .then(() => toast('تم حذف الملاحظة ✓'))
+          .catch(err => toast(err.message || 'تعذّر حذف الملاحظة'))
+          .finally(() => { noteDel.disabled = false; });
         return;
       }
       const editBtn = e.target.closest('.adminEditBtn');

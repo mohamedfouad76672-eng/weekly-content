@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:00:21.914Z",
+  "updatedAt": "2026-12-19T19:02:55.383Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -30,15 +30,15 @@
     "Obstetrics & Gynecology": {
       "نظري": "./files/week-books/book-mxus12r1-Basics-of-obstetrics_unlocked.pdf"
     },
+    "General Surgery & Burns": {
+      "نظري": "https://drive.google.com/file/d/15Za2l8kf-mtKUN26v7JihnMuKW0cbVXu/view?usp=drive_link"
+    },
     "Ergonomics & Work Mechanics": {
       "نظري": "./files/week-books/book-mxus0err-Ergonomics-theo_unlocked.pdf",
       "عملي": "./files/week-books/book-mxus0h8h-Ergonomics-Practical_unlocked.pdf"
     },
     "Dermatology": {
       "نظري": "./files/week-books/book-mxus039s--.pdf"
-    },
-    "General Surgery & Burns": {
-      "نظري": "https://drive.google.com/file/d/15Za2l8kf-mtKUN26v7JihnMuKW0cbVXu/view?usp=drive_link"
     }
   },
   "lectures": [
@@ -2873,7 +2873,7 @@
       "type": "نظري",
       "place": "مدرج (د)",
       "time": "01:00 - 03:00",
-      "audio": "",
+      "audio": "https://t.me/gyna_records_2026/153",
       "bookBreakdown": "",
       "slides": "./files/week-09/slides-mxus6kdp-L9--Menopause.pdf",
       "summary": "./files/week-09/summary-mxus7kvh-L10-Menopause.pdf",

@@ -3237,6 +3237,295 @@ body.has-audio-player.audio-minimized .back-to-top {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Admin Mode & GitHub Direct Manager UI
+   ========================================================================== */
+.admin-toggle-btn.is-active {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--soft);
+}
+
+.admin-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+  border: 1.5px solid var(--brand);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.admin-bar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft-ink);
+}
+.admin-bar-status .admin-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+.admin-bar-repo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.admin-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.admin-bar .btn {
+  height: 36px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+.btn.danger {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+}
+.btn.danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+.btn.danger-ghost {
+  background: var(--surface);
+  color: #dc2626;
+  border: 1px solid color-mix(in srgb, #dc2626 40%, var(--line2));
+}
+.btn.danger-ghost:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: #dc2626;
+}
+
+.lec-topic {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.lec-admin-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 4px;
+}
+.icon-btn.admin-edit:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--soft);
+}
+.icon-btn.admin-del:hover {
+  color: #dc2626;
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+/* Admin Modals */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 15, 14, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.admin-modal {
+  width: min(640px, 100%);
+  max-height: min(90vh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: slideDownFade 0.2s ease-out;
+}
+.admin-modal.sm {
+  width: min(460px, 100%);
+}
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.admin-modal-head h3 {
+  font-size: 17px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+}
+.admin-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+}
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.admin-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.admin-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.admin-field textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--soft);
+  outline: none;
+}
+.admin-hint {
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.admin-section-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand);
+  padding-top: 8px;
+  border-top: 1px dashed var(--line2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-res-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.admin-res-row input[type="text"] {
+  direction: ltr;
+  text-align: left;
+  font-size: 12.5px;
+}
+.admin-upload-btn {
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand);
+  background: var(--soft);
+  color: var(--soft-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.admin-upload-btn:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.admin-upload-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.admin-status-msg {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--soft-ink);
+  border: 1px solid var(--brand);
+}
+.admin-status-msg.is-err {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.4);
+}
+@media (max-width: 640px) {
+  .admin-grid-2,
+  .admin-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .admin-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-bar-actions .btn {
+    flex: 1;
+  }
+  .admin-res-row {
+    grid-template-columns: 1fr;
+  }
+  .admin-upload-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3317,6 +3606,14 @@ body.has-audio-player.audio-minimized .back-to-top {
   <symbol id="i-volume-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></symbol>
   <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
   <symbol id="i-bookmark-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+
 </svg>
 
 <!-- Header & Masthead -->
@@ -3330,6 +3627,9 @@ body.has-audio-player.audio-minimized .back-to-top {
       <button id="todayBtn" class="btn" aria-label="عرض جدول اليوم">
         محاضرات اليوم
         <span id="todayBadge" class="btn-badge muted" title="عدد محاضرات اليوم">-</span>
+      </button>
+      <button id="adminToggleBtn" class="icon-btn admin-toggle-btn" title="وضع الأدمن (إدارة المحاضرات والملفات)" aria-label="وضع الأدمن">
+        <svg class="i"><use href="#i-lock"/></svg>
       </button>
       <button id="themeBtn" class="icon-btn" aria-label="التبديل إلى الوضع الداكن">
         <svg class="i"><use id="themeUse" href="#i-moon"/></svg>
@@ -3405,6 +3705,35 @@ body.has-audio-player.audio-minimized .back-to-top {
           <button type="button" id="resetFiltersBtn" class="filters-reset-btn">إعادة تعيين التصفيات</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Admin Toolbar (Visible only when Admin Mode is active) -->
+  <div id="adminBar" class="admin-bar" hidden role="region" aria-label="لوحة تحكم الأدمن">
+    <div>
+      <div class="admin-bar-status">
+        <span class="admin-dot" aria-hidden="true"></span>
+        <span>وضع الأدمن مفعّل</span>
+      </div>
+      <div class="admin-bar-repo" id="adminBarRepo">mohamedfouad76672-eng/weekly-content</div>
+    </div>
+    <div class="admin-bar-actions">
+      <button type="button" id="adminAddLecBtn" class="btn">
+        <svg class="i"><use href="#i-plus"/></svg>
+        إضافة محاضرة
+      </button>
+      <button type="button" id="adminImportSheetBtn" class="btn ghost" title="استيراد كل المحاضرات من Google Sheet القديم وحفظها في data.json على GitHub">
+        <svg class="i"><use href="#i-download"/></svg>
+        استيراد من الشيت
+      </button>
+      <button type="button" id="adminSyncBtn" class="btn ghost" title="إعادة تحميل أحدث نسخة من data.json من GitHub">
+        <svg class="i"><use href="#i-refresh"/></svg>
+        مزامنة
+      </button>
+      <button type="button" id="adminLogoutBtn" class="btn danger-ghost" title="تسجيل الخروج من وضع الأدمن">
+        <svg class="i"><use href="#i-log-out"/></svg>
+        خروج
+      </button>
     </div>
   </div>
 </header>
@@ -3665,6 +3994,194 @@ body.has-audio-player.audio-minimized .back-to-top {
   </div>
 </div>
 
+
+<!-- Admin Login Modal (GitHub Personal Access Token) -->
+<div id="adminAuthModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <div class="admin-modal sm">
+    <div class="admin-modal-head">
+      <h3 id="adminAuthTitle"><svg class="i"><use href="#i-lock"/></svg> دخول الأدمن (GitHub)</h3>
+      <button type="button" class="icon-btn sm" id="adminAuthClose" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="adminAuthForm">
+      <div class="admin-modal-body">
+        <p class="admin-hint">
+          التوكن بيتحفظ على جهازك أنت فقط (localStorage) ومش بيتكتب جوه الكود أبداً. اعمل <b>Fine-grained Personal Access Token</b> بصلاحية <code>Contents: Read &amp; Write</code> على الريبو ده بس.
+        </p>
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="ghOwnerInput">اسم المستخدم (Owner)</label>
+            <input id="ghOwnerInput" type="text" required dir="ltr" placeholder="mohamedfouad76672-eng">
+          </div>
+          <div class="admin-field">
+            <label for="ghRepoInput">اسم الريبو (Repo)</label>
+            <input id="ghRepoInput" type="text" required dir="ltr" placeholder="weekly-content">
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="ghBranchInput">الـ Branch</label>
+            <input id="ghBranchInput" type="text" required dir="ltr" value="main">
+          </div>
+          <div class="admin-field">
+            <label for="ghTokenInput">GitHub Token (PAT)</label>
+            <input id="ghTokenInput" type="password" required dir="ltr" autocomplete="off" placeholder="github_pat_...">
+          </div>
+        </div>
+        <div id="adminAuthStatus" class="admin-status-msg" hidden></div>
+      </div>
+      <div class="admin-modal-foot">
+        <button type="button" class="btn ghost" id="adminAuthCancel">إلغاء</button>
+        <button type="submit" class="btn" id="adminAuthSubmit">تحقق ودخول</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Lecture Editor Modal (Add / Edit + Desktop File Upload to GitHub) -->
+<div id="lecEditorModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lecEditorTitle">
+  <div class="admin-modal">
+    <div class="admin-modal-head">
+      <h3 id="lecEditorTitle"><svg class="i"><use href="#i-edit"/></svg> إضافة محاضرة</h3>
+      <button type="button" class="icon-btn sm" id="lecEditorClose" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="lecEditorForm">
+      <div class="admin-modal-body">
+        <input type="hidden" id="editLecId">
+        <div class="admin-grid-3">
+          <div class="admin-field">
+            <label for="editWeek">الأسبوع</label>
+            <select id="editWeek" required></select>
+          </div>
+          <div class="admin-field">
+            <label for="editDay">اليوم</label>
+            <select id="editDay" required>
+              <option value="sat">السبت</option>
+              <option value="sun">الأحد</option>
+              <option value="mon">الإثنين</option>
+              <option value="tue">الثلاثاء</option>
+              <option value="wed">الأربعاء</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="editType">النوع</label>
+            <select id="editType" required>
+              <option value="نظري">نظري</option>
+              <option value="عملي">عملي</option>
+              <option value="مستشفى">مستشفى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editSubject">اسم المادة</label>
+          <input id="editSubject" type="text" required list="subjectsDatalist" placeholder="مثال: P.T. for Women's Health">
+          <datalist id="subjectsDatalist"></datalist>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="editTopic">عنوان / اسم المحاضرة (اختياري)</label>
+            <input id="editTopic" type="text" placeholder="مثال: Lecture 1 - Pelvic Floor">
+          </div>
+          <div class="admin-field">
+            <label for="editDoctor">اسم الدكتور (اختياري)</label>
+            <input id="editDoctor" type="text" placeholder="مثال: د. أحمد محمد">
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="editPlace">المكان / القاعة</label>
+            <input id="editPlace" type="text" placeholder="مثال: مدرج 1">
+          </div>
+          <div class="admin-field">
+            <label for="editTime">الوقت</label>
+            <input id="editTime" type="text" placeholder="مثال: 09:00 - 11:00">
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editNotes">ملاحظات (اختياري)</label>
+          <textarea id="editNotes" placeholder="أي ملاحظة للطلبة..."></textarea>
+        </div>
+
+        <div class="admin-section-title">
+          <svg class="i"><use href="#i-upload"/></svg>
+          <span>الملفات والمصادر (ارفع من جهازك أو الصق رابط)</span>
+        </div>
+        <p class="admin-hint">
+          الحد الأقصى للرفع المباشر على GitHub حوالي <b>25 ميجا للملف</b>. بالنسبة للريكوردات الصوتية الطويلة يفضّل لصق رابط تليجرام.
+        </p>
+
+        <div class="admin-field">
+          <label for="editSlides">السلايدات (Slides / PDF)</label>
+          <div class="admin-res-row">
+            <input id="editSlides" type="text" placeholder="./files/week-01/slides.pdf أو رابط">
+            <button type="button" class="admin-upload-btn" data-upload-target="editSlides" data-upload-prefix="slides"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editSummary">الملخص (Summary)</label>
+          <div class="admin-res-row">
+            <input id="editSummary" type="text" placeholder="./files/week-01/summary.pdf أو رابط">
+            <button type="button" class="admin-upload-btn" data-upload-target="editSummary" data-upload-prefix="summary"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editTranscript">التفريغ (Transcript)</label>
+          <div class="admin-res-row">
+            <input id="editTranscript" type="text" placeholder="./files/week-01/transcript.pdf أو رابط">
+            <button type="button" class="admin-upload-btn" data-upload-target="editTranscript" data-upload-prefix="transcript"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editQuiz">بنك الأسئلة (Quiz)</label>
+          <div class="admin-res-row">
+            <input id="editQuiz" type="text" placeholder="./files/week-01/quiz.pdf أو رابط">
+            <button type="button" class="admin-upload-btn" data-upload-target="editQuiz" data-upload-prefix="quiz"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editBookBreakdown">تقسيمة الكتاب</label>
+          <div class="admin-res-row">
+            <input id="editBookBreakdown" type="text" placeholder="./files/week-01/book.pdf أو رابط">
+            <button type="button" class="admin-upload-btn" data-upload-target="editBookBreakdown" data-upload-prefix="book"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editAudio">الريكورد (رابط تليجرام أو ملف صغير)</label>
+          <div class="admin-res-row">
+            <input id="editAudio" type="text" placeholder="https://t.me/... أو ./files/week-01/audio.mp3">
+            <button type="button" class="admin-upload-btn" data-upload-target="editAudio" data-upload-prefix="audio"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="editFlashcards">ملف الفلاش كاردز (Flashcards JSON)</label>
+          <div class="admin-res-row">
+            <input id="editFlashcards" type="text" placeholder="flashcards/week1.json أو ارفع ملف">
+            <button type="button" class="admin-upload-btn" data-upload-target="editFlashcards" data-upload-prefix="flashcards"><svg class="i"><use href="#i-upload"/></svg> رفع ملف</button>
+          </div>
+        </div>
+
+        <div id="lecEditorStatus" class="admin-status-msg" hidden></div>
+      </div>
+      <div class="admin-modal-foot">
+        <button type="button" class="btn ghost" id="lecEditorCancel">إلغاء</button>
+        <button type="submit" class="btn" id="lecEditorSave">حفظ على GitHub</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Hidden File Input for Desktop Upload -->
+<input type="file" id="adminFilePicker" hidden>
+
 <!-- Noscript Fallback -->
 <noscript>
   <div class="wrap" style="padding-top:20px;">
@@ -3688,6 +4205,16 @@ body.has-audio-player.audio-minimized .back-to-top {
 // 1. CONFIGURATION
 // ==========================================================================
 const CONFIG = {
+  DATA_URL: './data.json',
+  USE_JSON_DATA: true,
+  GITHUB: {
+    DEFAULT_OWNER: 'mohamedfouad76672-eng',
+    DEFAULT_REPO: 'weekly-content',
+    DEFAULT_BRANCH: 'main',
+    DATA_PATH: 'data.json',
+    FILES_DIR: 'files',
+    MAX_UPLOAD_BYTES: 25 * 1024 * 1024
+  },
   SHEET_ID: '1JqxzBRGmDWjUuQgCCaaExbyh96zmWAdXlL9-pFellqY',
   WEEKS: 14,
   CACHE_TTL: 1000 * 60 * 60, // 1 hour cache duration
@@ -4155,7 +4682,10 @@ const $ = id => document.getElementById(id);
 const isUrl = u => {
   if (!u || typeof u !== 'string') return false;
   const s = u.trim();
-  return /^(https?:\/\/|tg:\/\/)/i.test(s) || /^(t\.me|telegram\.me|telegram\.dog)\//i.test(s);
+  if (!s || s === '-' || s === 'undefined') return false;
+  return /^(https?:\/\/|tg:\/\/|\.\/|\/)/i.test(s)
+    || /^(t\.me|telegram\.me|telegram\.dog)\//i.test(s)
+    || /^files\//i.test(s);
 };
 const isTelegramUrl = u => {
   if (!u || typeof u !== 'string') return false;
@@ -4167,6 +4697,8 @@ const normalizeUrl = u => {
   let s = u.trim();
   if (/^(t\.me|telegram\.me|telegram\.dog)\//i.test(s)) {
     s = 'https://' + s;
+  } else if (/^files\//i.test(s)) {
+    s = './' + s;
   }
   return s;
 };
@@ -4594,7 +5126,104 @@ function setRefreshIndicator(active) {
  * @param {Object} [options={}]
  * @param {boolean} [options.silent=false]
  */
+const JSON_CACHE_KEY = 'pt_data_json_cache';
+
+async function fetchRepoDataJson(bypassCache = false) {
+  const url = bypassCache ? `${CONFIG.DATA_URL}?_t=${Date.now()}` : CONFIG.DATA_URL;
+  const res = await fetch(url, { cache: bypassCache ? 'no-store' : 'default' });
+  if (res.status === 404) {
+    const err = new Error('DATA_JSON_NOT_FOUND');
+    err.code = 'NOT_FOUND';
+    throw err;
+  }
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const payload = await res.json();
+  const list = Array.isArray(payload) ? payload : (Array.isArray(payload.lectures) ? payload.lectures : []);
+  return list.map((item, idx) => ({
+    ...item,
+    id: item.id || `lec-${item.wk || 1}-${idx}`,
+    wk: parseInt(item.wk, 10) || 1,
+    dayKey: validateDayKey(item.dayKey || item.day),
+    topic: item.topic || '',
+    doctor: item.doctor || '',
+    notes: item.notes || '',
+    flashcards: item.flashcards || ''
+  }));
+}
+
 async function loadAll(force = false, options = {}) {
+  const silent = Boolean(options.silent);
+
+  if (CONFIG.USE_JSON_DATA) {
+    setRefreshIndicator(true);
+    if (ALL.length === 0) $('loading').hidden = false;
+
+    let loaded = false;
+    let notFound = false;
+
+    if (navigator.onLine) {
+      try {
+        const list = await fetchRepoDataJson(force);
+        ALL = list;
+        isOfflineMode = false;
+        loaded = true;
+        try {
+          localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: list }));
+          store.set('pt_last_sync_time', String(Date.now()));
+        } catch (_) {}
+      } catch (err) {
+        if (err && err.code === 'NOT_FOUND') {
+          notFound = true;
+        } else {
+          console.warn('data.json fetch failed:', err);
+        }
+      }
+    }
+
+    if (!loaded && !notFound) {
+      try {
+        const raw = localStorage.getItem(JSON_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && Array.isArray(cached.d) && cached.d.length) {
+            ALL = cached.d;
+            isOfflineMode = true;
+            loaded = true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // If data.json exists (even if empty []), stay on JSON mode!
+    if (loaded) {
+      const offlineNotice = $('offlineNotice');
+      if (offlineNotice) {
+        if (isOfflineMode && ALL.length > 0) {
+          const lastSyncTime = parseInt(store.get('pt_last_sync_time', '0'), 10);
+          const timeEl = $('offlineTimeText');
+          if (timeEl) timeEl.textContent = formatRelativeTime(lastSyncTime);
+          offlineNotice.hidden = false;
+        } else {
+          offlineNotice.hidden = true;
+        }
+      }
+      $('loading').hidden = true;
+      setRefreshIndicator(false);
+      renderStats();
+      updateTodayBadge();
+      updateNextClassCard();
+      updateLastSyncDisplay();
+      render(false);
+      if (force && !silent && !isOfflineMode) toast('تم تحديث البيانات بنجاح ✓');
+      return;
+    }
+    // Otherwise fall through to legacy Google Sheets loader so portal keeps working before migration
+  }
+
+  return loadAllFromLegacySheet(force, options);
+}
+
+async function loadAllFromLegacySheet(force = false, options = {}) {
   const silent = Boolean(options.silent);
 
   if (force) {
@@ -4702,7 +5331,7 @@ function matches(it, ignoreDay = false) {
   // When searching with text (st.q), search across all days of the week regardless of selected day tab
   if (!ignoreDay && !st.q && st.view === 'week' && st.day !== 'all' && it.dayKey !== st.day) return false;
   if (st.q) {
-    const hay = `${it.subject} ${it.place} ${it.day} ${it.type} ${it.notes || ''}`.toLowerCase();
+    const hay = `${it.subject} ${it.topic || ''} ${it.doctor || ''} ${it.place} ${it.day} ${it.type} ${it.notes || ''}`.toLowerCase();
     if (!hay.includes(st.q.toLowerCase())) return false;
   }
   return true;
@@ -5150,12 +5779,19 @@ function cardHTML(it, ctx = '', showBook = true) {
           ${ctx ? `<span class="ctx">${esc(ctx)}</span>` : ''}
         </p>
         <h3 class="lec-title"><bdi>${esc(it.subject)}</bdi></h3>
+        ${it.topic ? `<p class="lec-topic"><bdi>${esc(it.topic)}</bdi></p>` : ''}
         <p class="lec-meta">
+          ${it.doctor ? `<span>${ic('user')}<bdi>${esc(it.doctor)}</bdi></span>` : ''}
           <span>${ic('pin')}<bdi>${esc(it.place || '—')}</bdi></span>
           <span>${ic('clock')}<bdi>${esc(it.time || '—')}</bdi></span>
         </p>
       </div>
       <div style="display:flex;gap:4px;align-items:center;">
+        ${window.AdminPortal && window.AdminPortal.isActive() ? `
+        <span class="lec-admin-acts">
+          <button type="button" class="icon-btn sm admin-edit adminEditBtn" data-lec-id="${esc(it.id)}" title="تعديل المحاضرة ورفع ملفات" aria-label="تعديل المحاضرة">${ic('edit')}</button>
+          <button type="button" class="icon-btn sm admin-del adminDelBtn" data-lec-id="${esc(it.id)}" title="حذف المحاضرة" aria-label="حذف المحاضرة">${ic('trash')}</button>
+        </span>` : ''}
         <button class="fav-btn" data-subj="${esc(it.subject)}" aria-pressed="${isFavorite(it.subject)}" title="${isFavorite(it.subject) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}" aria-label="${isFavorite(it.subject) ? `إزالة ${esc(it.subject)} من المفضلة` : `أضف ${esc(it.subject)} للمفضلة`}">
           <svg class="i"><use href="${isFavorite(it.subject) ? '#i-star-filled' : '#i-star'}"/></svg>
         </button>
@@ -6041,6 +6677,8 @@ function renderPills() {
  */
 function copyItem(it) {
   let text = `📌 *${it.subject}*\n`;
+  if (it.topic) text += `📝 المحاضرة: ${it.topic}\n`;
+  if (it.doctor) text += `👨‍⚕️ الدكتور: ${it.doctor}\n`;
   text += `📅 الأسبوع ${it.wk} — ${it.day || ''} ${it.time || ''} (${it.type || ''})\n`;
   if (it.place) text += `📍 المكان: ${it.place}\n`;
 
@@ -7574,6 +8212,637 @@ if (hasRestoredSession) {
     toast('تم استعادة آخر جلسة عمل ✓');
   }, 600);
 }
+
+// ==========================================================================
+// 11. ADMIN PORTAL (Direct GitHub REST API CMS & File Uploader)
+// ==========================================================================
+window.AdminPortal = (() => {
+  const LS_TOKEN  = 'pt_gh_token';
+  const LS_OWNER  = 'pt_gh_owner';
+  const LS_REPO   = 'pt_gh_repo';
+  const LS_BRANCH = 'pt_gh_branch';
+  const LS_ACTIVE = 'pt_admin_active';
+
+  let active = false;
+  let currentUploadTargetId = null;
+  let currentUploadPrefix = 'file';
+  let dataSha = null;
+
+  const getCfg = () => ({
+    owner: (store.get(LS_OWNER, CONFIG.GITHUB.DEFAULT_OWNER) || CONFIG.GITHUB.DEFAULT_OWNER).trim(),
+    repo: (store.get(LS_REPO, CONFIG.GITHUB.DEFAULT_REPO) || CONFIG.GITHUB.DEFAULT_REPO).trim(),
+    branch: (store.get(LS_BRANCH, CONFIG.GITHUB.DEFAULT_BRANCH) || CONFIG.GITHUB.DEFAULT_BRANCH).trim(),
+    token: (store.get(LS_TOKEN, '') || '').trim()
+  });
+
+  function isActive() {
+    return active;
+  }
+
+  function showStatus(el, msg, isErr = false) {
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('is-err', isErr);
+    el.hidden = false;
+  }
+
+  function hideStatus(el) {
+    if (!el) return;
+    el.hidden = true;
+    el.textContent = '';
+    el.classList.remove('is-err');
+  }
+
+  function encodePathSegments(path) {
+    return path.split('/').map(encodeURIComponent).join('/');
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = b64.replace(/\s/g, '');
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const idx = res.indexOf(',');
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = () => reject(reader.error || new Error('فشل قراءة الملف'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function sanitizeFilename(name, prefix) {
+    const dotIdx = name.lastIndexOf('.');
+    const ext = dotIdx > 0 ? name.slice(dotIdx).toLowerCase().replace(/[^a-z0-9.]/g, '') : '';
+    const baseRaw = dotIdx > 0 ? name.slice(0, dotIdx) : name;
+    const base = baseRaw
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-zA-Z0-9_-]/g, '')
+      .slice(0, 48) || prefix || 'file';
+    const stamp = Date.now().toString(36);
+    return `${prefix}-${stamp}-${base}${ext}`;
+  }
+
+  async function ghRequest(path, options = {}) {
+    const cfg = getCfg();
+    if (!cfg.token) throw new Error('لم يتم تسجيل دخول الأدمن بعد');
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}${path}`;
+    const headers = {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${cfg.token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(options.headers || {})
+    };
+    const res = await fetch(url, { ...options, headers });
+    return res;
+  }
+
+  async function verifyToken(owner, repo, branch, token) {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+    if (res.status === 401) throw new Error('التوكن غير صحيح أو منتهي الصلاحية');
+    if (res.status === 404) throw new Error('الريبو مش موجود أو التوكن ملوش صلاحية الوصول إليه');
+    if (!res.ok) throw new Error(`خطأ من GitHub (${res.status})`);
+    const repoInfo = await res.json();
+    if (repoInfo.permissions && repoInfo.permissions.push === false) {
+      throw new Error('التوكن ده للقراءة بس — لازم صلاحية Contents: Read & Write');
+    }
+    return repoInfo;
+  }
+
+  async function fetchRemoteDataJson() {
+    const cfg = getCfg();
+    const p = encodePathSegments(CONFIG.GITHUB.DATA_PATH);
+    const res = await ghRequest(`/contents/${p}?ref=${encodeURIComponent(cfg.branch)}`);
+    if (res.status === 404) {
+      dataSha = null;
+      return { lectures: [], sha: null };
+    }
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      throw new Error(`تعذّر قراءة data.json من GitHub (${res.status}) ${errBody.slice(0, 120)}`);
+    }
+    const json = await res.json();
+    dataSha = json.sha || null;
+    const decoded = json.content ? base64ToUtf8(json.content) : '[]';
+    const parsed = JSON.parse(decoded);
+    const lectures = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.lectures) ? parsed.lectures : []);
+    return { lectures, sha: dataSha };
+  }
+
+  async function saveRemoteDataJson(lectures, commitMessage) {
+    const cfg = getCfg();
+    const p = encodePathSegments(CONFIG.GITHUB.DATA_PATH);
+    const payload = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      lectures: lectures.map(item => ({
+        id: item.id,
+        wk: parseInt(item.wk, 10) || 1,
+        day: item.day || (CONFIG.DAYS.find(d => d.k === item.dayKey)?.n || ''),
+        dayKey: validateDayKey(item.dayKey || item.day),
+        subject: item.subject || '',
+        topic: item.topic || '',
+        doctor: item.doctor || '',
+        type: item.type || 'نظري',
+        place: item.place || '',
+        time: item.time || '',
+        audio: item.audio || '',
+        bookBreakdown: item.bookBreakdown || '',
+        slides: item.slides || '',
+        summary: item.summary || '',
+        transcript: item.transcript || '',
+        quiz: item.quiz || '',
+        notes: item.notes || '',
+        flashcards: item.flashcards || ''
+      }))
+    };
+
+    const bodyObj = {
+      message: commitMessage || 'Update lectures via Admin Portal',
+      content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+      branch: cfg.branch
+    };
+    if (dataSha) bodyObj.sha = dataSha;
+
+    let res = await ghRequest(`/contents/${p}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyObj)
+    });
+
+    // Retry once on SHA conflict by refreshing remote SHA
+    if (res.status === 409 || res.status === 422) {
+      const latest = await fetchRemoteDataJson();
+      if (latest.sha) bodyObj.sha = latest.sha;
+      else delete bodyObj.sha;
+      res = await ghRequest(`/contents/${p}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+    }
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`فشل الحفظ على GitHub (${res.status}): ${errText.slice(0, 140)}`);
+    }
+
+    const result = await res.json();
+    dataSha = result?.content?.sha || dataSha;
+
+    ALL = payload.lectures;
+    try {
+      localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+      store.set('pt_last_sync_time', String(Date.now()));
+    } catch (_) {}
+    renderStats();
+    updateTodayBadge();
+    updateLastSyncDisplay();
+    render(false);
+    return result;
+  }
+
+  async function uploadFileToRepo(file, wk, prefix) {
+    if (!file) throw new Error('لم يتم اختيار ملف');
+    if (file.size > CONFIG.GITHUB.MAX_UPLOAD_BYTES) {
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      throw new Error(`حجم الملف كبير (${mb} MB) — الحد الأقصى للرفع المباشر على GitHub هو 25 MB. استخدم رابط درايف أو تليجرام للملفات الكبيرة.`);
+    }
+
+    const cfg = getCfg();
+    const wkFolder = `week-${String(wk || 1).padStart(2, '0')}`;
+    const safeName = sanitizeFilename(file.name, prefix);
+    const repoPath = `${CONFIG.GITHUB.FILES_DIR}/${wkFolder}/${safeName}`;
+    const encodedPath = encodePathSegments(repoPath);
+
+    // Check if file already exists to include sha
+    let existingSha = null;
+    try {
+      const chk = await ghRequest(`/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}`);
+      if (chk.ok) {
+        const info = await chk.json();
+        existingSha = info.sha || null;
+      }
+    } catch (_) {}
+
+    const b64 = await fileToBase64(file);
+    const bodyObj = {
+      message: `Upload ${safeName} (${wkFolder})`,
+      content: b64,
+      branch: cfg.branch
+    };
+    if (existingSha) bodyObj.sha = existingSha;
+
+    const res = await ghRequest(`/contents/${encodedPath}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyObj)
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`فشل رفع الملف (${res.status}): ${errText.slice(0, 140)}`);
+    }
+
+    return `./${repoPath}`;
+  }
+
+  function updateUIState() {
+    const bar = $('adminBar');
+    const toggle = $('adminToggleBtn');
+    const repoLabel = $('adminBarRepo');
+    const cfg = getCfg();
+
+    if (bar) bar.hidden = !active;
+    if (toggle) {
+      toggle.classList.toggle('is-active', active);
+      toggle.title = active ? 'وضع الأدمن مفعّل (اضغط لإدارة الإعدادات)' : 'وضع الأدمن (إدارة المحاضرات والملفات)';
+    }
+    if (repoLabel) repoLabel.textContent = `${cfg.owner}/${cfg.repo} (${cfg.branch})`;
+    render(false);
+  }
+
+  function openAuthModal() {
+    const cfg = getCfg();
+    if ($('ghOwnerInput')) $('ghOwnerInput').value = cfg.owner;
+    if ($('ghRepoInput')) $('ghRepoInput').value = cfg.repo;
+    if ($('ghBranchInput')) $('ghBranchInput').value = cfg.branch;
+    if ($('ghTokenInput')) $('ghTokenInput').value = cfg.token;
+    hideStatus($('adminAuthStatus'));
+    $('adminAuthModal').hidden = false;
+  }
+
+  function closeAuthModal() {
+    $('adminAuthModal').hidden = true;
+  }
+
+  function populateEditorOptions() {
+    const wkSel = $('editWeek');
+    if (wkSel && !wkSel.options.length) {
+      wkSel.innerHTML = Array.from({ length: CONFIG.WEEKS }, (_, i) =>
+        `<option value="${i + 1}">الأسبوع ${i + 1}</option>`
+      ).join('');
+    }
+    const dl = $('subjectsDatalist');
+    if (dl) {
+      const set = new Set([
+        ...Object.keys(CONFIG.DIRECT_BOOKS || {}),
+        ...ALL.map(x => x.subject).filter(Boolean)
+      ]);
+      dl.innerHTML = Array.from(set).sort().map(s => `<option value="${esc(s)}">`).join('');
+    }
+  }
+
+  function openEditorModal(lec = null) {
+    populateEditorOptions();
+    hideStatus($('lecEditorStatus'));
+    const isEdit = Boolean(lec);
+    $('lecEditorTitle').innerHTML = isEdit
+      ? `<svg class="i"><use href="#i-edit"/></svg> تعديل المحاضرة`
+      : `<svg class="i"><use href="#i-plus"/></svg> إضافة محاضرة جديدة`;
+
+    $('editLecId').value = isEdit ? (lec.id || '') : '';
+    $('editWeek').value = String(isEdit ? (lec.wk || st.week) : st.week);
+    $('editDay').value = isEdit ? (lec.dayKey || 'sat') : (st.day !== 'all' ? st.day : 'sat');
+    $('editType').value = isEdit ? (lec.type || 'نظري') : 'نظري';
+    $('editSubject').value = isEdit ? (lec.subject || '') : '';
+    $('editTopic').value = isEdit ? (lec.topic || '') : '';
+    $('editDoctor').value = isEdit ? (lec.doctor || '') : '';
+    $('editPlace').value = isEdit ? (lec.place || '') : '';
+    $('editTime').value = isEdit ? (lec.time || '') : '';
+    $('editNotes').value = isEdit ? (lec.notes || '') : '';
+
+    $('editSlides').value = isEdit ? (lec.slides || '') : '';
+    $('editSummary').value = isEdit ? (lec.summary || '') : '';
+    $('editTranscript').value = isEdit ? (lec.transcript || '') : '';
+    $('editQuiz').value = isEdit ? (lec.quiz || '') : '';
+    $('editBookBreakdown').value = isEdit ? (lec.bookBreakdown || '') : '';
+    $('editAudio').value = isEdit ? (lec.audio || '') : '';
+    $('editFlashcards').value = isEdit ? (lec.flashcards || '') : '';
+
+    $('lecEditorModal').hidden = false;
+  }
+
+  function closeEditorModal() {
+    $('lecEditorModal').hidden = true;
+  }
+
+  async function deleteLecture(lecId) {
+    const target = ALL.find(x => x.id === lecId);
+    if (!target) return;
+    const label = target.topic ? `${target.subject} — ${target.topic}` : target.subject;
+    if (!confirm(`متأكد إنك عايز تحذف محاضرة "${label}" (الأسبوع ${target.wk})؟`)) return;
+    try {
+      toast('جارٍ الحذف من GitHub…');
+      await fetchRemoteDataJson();
+      const next = ALL.filter(x => x.id !== lecId);
+      await saveRemoteDataJson(next, `Delete lecture: ${target.subject} (W${target.wk})`);
+      toast('تم حذف المحاضرة من GitHub بنجاح ✓');
+    } catch (err) {
+      toast(err.message || 'تعذّر حذف المحاضرة');
+    }
+  }
+
+  async function importFromLegacySheet() {
+    if (!confirm('هيتم قراءة كل الأسابيع (1 إلى 14) من Google Sheet القديم وحفظها جوه data.json على GitHub. متابعة؟')) return;
+    const btn = $('adminImportSheetBtn');
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الاستيراد…';
+    try {
+      const imported = [];
+      for (let w = 1; w <= CONFIG.WEEKS; w++) {
+        const sheetName = 'Week ' + String(w).padStart(2, '0');
+        const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            const parsed = parseGvizText(text);
+            const rows = processGvizData(parsed, w);
+            if (rows && rows.length) imported.push(...rows);
+          }
+        } catch (_) {}
+      }
+      if (!imported.length) {
+        toast('ملقيناش بيانات في الشيت القديم — اتأكد من الاتصال بالإنترنت');
+        return;
+      }
+      await fetchRemoteDataJson();
+      await saveRemoteDataJson(imported, `Import ${imported.length} lectures from Google Sheets`);
+      toast(`تم استيراد ${imported.length} محاضرة وحفظها في data.json على GitHub بنجاح ✓`);
+    } catch (err) {
+      toast(err.message || 'تعذّر الاستيراد من الشيت');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+  }
+
+  function bindEvents() {
+    $('adminToggleBtn')?.addEventListener('click', () => {
+      if (active) {
+        const bar = $('adminBar');
+        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openAuthModal();
+      } else {
+        openAuthModal();
+      }
+    });
+
+    $('adminAuthClose')?.addEventListener('click', closeAuthModal);
+    $('adminAuthCancel')?.addEventListener('click', closeAuthModal);
+    $('adminAuthModal')?.addEventListener('click', (e) => {
+      if (e.target === $('adminAuthModal')) closeAuthModal();
+    });
+
+    $('adminAuthForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const owner = $('ghOwnerInput').value.trim();
+      const repo = $('ghRepoInput').value.trim();
+      const branch = $('ghBranchInput').value.trim() || 'main';
+      const token = $('ghTokenInput').value.trim();
+      const statusEl = $('adminAuthStatus');
+      const submitBtn = $('adminAuthSubmit');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ التحقق…';
+      hideStatus(statusEl);
+
+      try {
+        await verifyToken(owner, repo, branch, token);
+        store.set(LS_OWNER, owner);
+        store.set(LS_REPO, repo);
+        store.set(LS_BRANCH, branch);
+        store.set(LS_TOKEN, token);
+        store.set(LS_ACTIVE, '1');
+        active = true;
+
+        try {
+          const remote = await fetchRemoteDataJson();
+          if (remote.lectures && remote.lectures.length) {
+            ALL = remote.lectures;
+            localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+            renderStats();
+            updateTodayBadge();
+          }
+        } catch (syncErr) {
+          console.warn('Initial remote sync notice:', syncErr);
+        }
+
+        closeAuthModal();
+        updateUIState();
+        toast('تم تفعيل وضع الأدمن بنجاح ✓');
+      } catch (err) {
+        showStatus(statusEl, err.message || 'فشل التحقق من التوكن', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'تحقق ودخول';
+      }
+    });
+
+    $('adminAddLecBtn')?.addEventListener('click', () => openEditorModal(null));
+    $('adminImportSheetBtn')?.addEventListener('click', importFromLegacySheet);
+    $('adminSyncBtn')?.addEventListener('click', async () => {
+      try {
+        toast('جارٍ المزامنة مع GitHub…');
+        const remote = await fetchRemoteDataJson();
+        ALL = remote.lectures || [];
+        localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+        store.set('pt_last_sync_time', String(Date.now()));
+        renderStats();
+        updateTodayBadge();
+        updateLastSyncDisplay();
+        render(false);
+        toast(`تمت المزامنة (${ALL.length} محاضرة) ✓`);
+      } catch (err) {
+        toast(err.message || 'فشل المزامنة مع GitHub');
+      }
+    });
+
+    $('adminLogoutBtn')?.addEventListener('click', () => {
+      active = false;
+      store.set(LS_ACTIVE, '0');
+      updateUIState();
+      toast('تم الخروج من وضع الأدمن');
+    });
+
+    $('lecEditorClose')?.addEventListener('click', closeEditorModal);
+    $('lecEditorCancel')?.addEventListener('click', closeEditorModal);
+    $('lecEditorModal')?.addEventListener('click', (e) => {
+      if (e.target === $('lecEditorModal')) closeEditorModal();
+    });
+
+    // Trigger Windows File Picker on "رفع ملف" buttons
+    $('lecEditorModal')?.addEventListener('click', (e) => {
+      const upBtn = e.target.closest('[data-upload-target]');
+      if (!upBtn) return;
+      currentUploadTargetId = upBtn.dataset.uploadTarget;
+      currentUploadPrefix = upBtn.dataset.uploadPrefix || 'file';
+      const picker = $('adminFilePicker');
+      if (picker) {
+        picker.value = '';
+        picker.click();
+      }
+    });
+
+    $('adminFilePicker')?.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUploadTargetId) return;
+      const targetInput = $(currentUploadTargetId);
+      const upBtn = document.querySelector(`[data-upload-target="${currentUploadTargetId}"]`);
+      const statusEl = $('lecEditorStatus');
+      const wk = parseInt($('editWeek').value, 10) || st.week;
+      const origHtml = upBtn ? upBtn.innerHTML : '';
+
+      try {
+        if (upBtn) {
+          upBtn.disabled = true;
+          upBtn.textContent = 'جارٍ الرفع…';
+        }
+        showStatus(statusEl, `جارٍ رفع "${file.name}" إلى GitHub (الأسبوع ${wk})…`);
+        const relPath = await uploadFileToRepo(file, wk, currentUploadPrefix);
+        if (targetInput) targetInput.value = relPath;
+        showStatus(statusEl, `تم رفع "${file.name}" بنجاح ✓ — اضغط "حفظ على GitHub" لتثبيت الرابط.`);
+      } catch (err) {
+        showStatus(statusEl, err.message || 'فشل رفع الملف', true);
+      } finally {
+        if (upBtn) {
+          upBtn.disabled = false;
+          upBtn.innerHTML = origHtml;
+        }
+      }
+    });
+
+    // Save Lecture to data.json on GitHub
+    $('lecEditorForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = $('lecEditorSave');
+      const statusEl = $('lecEditorStatus');
+      const wk = parseInt($('editWeek').value, 10) || 1;
+      const dayKey = $('editDay').value || 'sat';
+      const dayName = CONFIG.DAYS.find(d => d.k === dayKey)?.n || '';
+      const existingId = $('editLecId').value.trim();
+
+      const lecObj = {
+        id: existingId || `lec-${wk}-${Date.now().toString(36)}`,
+        wk,
+        day: dayName,
+        dayKey,
+        subject: $('editSubject').value.trim(),
+        topic: $('editTopic').value.trim(),
+        doctor: $('editDoctor').value.trim(),
+        type: $('editType').value || 'نظري',
+        place: $('editPlace').value.trim(),
+        time: $('editTime').value.trim(),
+        notes: $('editNotes').value.trim(),
+        slides: $('editSlides').value.trim(),
+        summary: $('editSummary').value.trim(),
+        transcript: $('editTranscript').value.trim(),
+        quiz: $('editQuiz').value.trim(),
+        bookBreakdown: $('editBookBreakdown').value.trim(),
+        audio: $('editAudio').value.trim(),
+        flashcards: $('editFlashcards').value.trim()
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جارٍ الحفظ…';
+      hideStatus(statusEl);
+
+      try {
+        const remote = await fetchRemoteDataJson();
+        const baseList = Array.isArray(remote.lectures) && remote.lectures.length ? remote.lectures : [...ALL];
+        let nextList;
+        if (existingId && baseList.some(x => x.id === existingId)) {
+          nextList = baseList.map(x => x.id === existingId ? lecObj : x);
+        } else {
+          nextList = [...baseList, lecObj];
+        }
+        const actionWord = existingId ? 'Update' : 'Add';
+        await saveRemoteDataJson(nextList, `${actionWord} lecture: ${lecObj.subject} (W${wk})`);
+        st.week = wk;
+        st.day = dayKey;
+        closeEditorModal();
+        render(false);
+        toast('تم الحفظ على GitHub بنجاح ✓ (يظهر للطلبة خلال ~30–60 ثانية)');
+      } catch (err) {
+        showStatus(statusEl, err.message || 'تعذّر الحفظ على GitHub', true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ على GitHub';
+      }
+    });
+
+    // Inline Edit / Delete buttons inside cards
+    document.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.adminEditBtn');
+      if (editBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = editBtn.dataset.lecId;
+        const lec = ALL.find(x => x.id === id);
+        if (lec) openEditorModal(lec);
+        return;
+      }
+      const delBtn = e.target.closest('.adminDelBtn');
+      if (delBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        deleteLecture(delBtn.dataset.lecId);
+      }
+    });
+  }
+
+  function init() {
+    bindEvents();
+    const urlParams = new URLSearchParams(window.location.search);
+    const wantsAdmin = urlParams.get('admin') === '1';
+    const hasToken = Boolean(getCfg().token);
+
+    if (store.get(LS_ACTIVE, '0') === '1' && hasToken) {
+      active = true;
+      updateUIState();
+      // Silently refresh SHA from GitHub in background
+      fetchRemoteDataJson().then(r => {
+        if (r && Array.isArray(r.lectures) && r.lectures.length && !ALL.length) {
+          ALL = r.lectures;
+          render(false);
+        }
+      }).catch(() => {});
+    } else if (wantsAdmin) {
+      openAuthModal();
+    }
+  }
+
+  return { init, isActive, openAuthModal, openEditorModal };
+})();
+
+AdminPortal.init();
+
 </script>
 </body>
 </html>

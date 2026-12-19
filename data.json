@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T16:58:47.279Z",
+  "updatedAt": "2026-12-19T17:00:13.385Z",
   "lectures": [
     {
       "id": "lec-1-1",
@@ -17,7 +17,7 @@
       "bookBreakdown": "",
       "slides": "https://mega.nz/folder/HGRU2Aga#Vk180MBmD4od_ZjCWCi7Hg",
       "summary": "https://mega.nz/file/2T5gWB7Y#aDpCy7evFthKZ9VIM0S0YcgZYeAHKw4lOe3k6aE4fu8",
-      "transcript": "https://mega.nz/file/rfBykaDS#RDQERMuMnWQQUGrpuuur5110nNW8pGqJ4vuLC6S0DV4",
+      "transcript": "./files/week-01/transcript-mxunxk9z-L1---Basic-considerations-for-Surgery-and-burns-.pdf",
       "quiz": "https://mega.nz/file/reJWHKqA#-ndokGYwvNBxI7iemhaixEI1xkC3OhsEndFbX2JU-Vs",
       "notes": "",
       "flashcards": ""

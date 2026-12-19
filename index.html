@@ -8323,15 +8323,30 @@ renderPills();
 updateFavBadge();
 
 // Pre-populate ALL from localStorage cache for instant offline-first rendering
-const initialCached = cache.getAllCached();
-if (initialCached.rows && initialCached.rows.length) {
-  ALL = initialCached.rows;
+try {
+  const rawJsonCache = localStorage.getItem(JSON_CACHE_KEY);
+  if (rawJsonCache) {
+    const parsedJsonCache = JSON.parse(rawJsonCache);
+    if (parsedJsonCache && Array.isArray(parsedJsonCache.d) && parsedJsonCache.d.length) {
+      ALL = parsedJsonCache.d;
+    }
+  }
+} catch (_) {}
+if (!ALL.length) {
+  const initialCached = cache.getAllCached();
+  if (initialCached.rows && initialCached.rows.length) {
+    ALL = initialCached.rows;
+  }
 }
 updateLastSyncDisplay();
 
 render(false);
 AudioPlayer.init();
-requestIdleCallback(() => refreshSavedAudioBadges(), { timeout: 2000 });
+if (typeof window.requestIdleCallback === 'function') {
+  window.requestIdleCallback(() => { if (typeof refreshSavedAudioBadges === 'function') refreshSavedAudioBadges(); }, { timeout: 2000 });
+} else {
+  setTimeout(() => { if (typeof refreshSavedAudioBadges === 'function') refreshSavedAudioBadges(); }, 300);
+}
 
 // 1. Immediately refresh fresh data from source on page load in the background (silent)
 loadAll(true, { silent: true });

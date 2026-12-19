@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:04:39.311Z",
+  "updatedAt": "2026-12-19T19:04:58.787Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -3555,7 +3555,7 @@
       "time": "01:00 - 03:00",
       "audio": "",
       "bookBreakdown": "",
-      "slides": "",
+      "slides": "./files/week-11/slides-mxusdzrc-L11--hystrectomy.pdf",
       "summary": "",
       "transcript": "",
       "quiz": "",

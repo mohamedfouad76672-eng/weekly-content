@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:36:54.342Z",
+  "updatedAt": "2026-12-19T18:37:30.253Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -151,7 +151,7 @@
       "dayKey": "sun",
       "subject": "P.T. for Women's Health",
       "topic": "Anatomical & physiological changes",
-      "doctor": "",
+      "doctor": "دكتور/ إلهام شحاته",
       "type": "نظري",
       "place": "مدرج (د)",
       "time": "01:00 - 03:00",

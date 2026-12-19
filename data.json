@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:42:37.630Z",
+  "updatedAt": "2026-12-19T18:42:53.350Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -1170,7 +1170,7 @@
       "day": "الأحد",
       "dayKey": "sun",
       "subject": "P.T. for Women's Health",
-      "topic": "",
+      "topic": "Exercise for Maternal",
       "doctor": "",
       "type": "نظري",
       "place": "مدرج (د)",

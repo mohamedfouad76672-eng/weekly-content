@@ -3681,6 +3681,144 @@ body.has-audio-player.audio-minimized .back-to-top {
   border-radius: var(--radius-sm);
 }
 
+
+/* Drag & Drop Visual Feedback on Admin Resource Chips */
+.chip.is-drag-over,
+.admin-upload-btn.is-drag-over {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border: 2px solid var(--brand) !important;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* Global Student Announcement Banner */
+.announcement-banner {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  border: 1.5px solid var(--brand);
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  animation: slideDownFade 0.25s ease-out;
+}
+.announcement-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.announcement-icon {
+  color: var(--brand);
+  flex: none;
+  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+}
+.announcement-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: break-word;
+}
+.announcement-text a {
+  color: var(--brand);
+  text-decoration: underline;
+  font-weight: 700;
+}
+.announcement-edit-btn {
+  flex: none;
+  height: 30px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand);
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.announcement-edit-btn:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* Direct Books Manager Modal */
+.books-mgr-list {
+  display: grid;
+  gap: 10px;
+}
+.books-mgr-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  display: grid;
+  gap: 8px;
+}
+.books-mgr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.books-mgr-subj {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.books-mgr-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto auto;
+  gap: 6px;
+  align-items: center;
+}
+.books-mgr-row label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.books-mgr-row input[type="text"] {
+  height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  direction: ltr;
+  text-align: left;
+}
+.books-mgr-row .btn,
+.books-mgr-row .admin-upload-btn {
+  height: 36px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+.books-add-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr auto;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line2);
+  align-items: end;
+}
+@media (max-width: 640px) {
+  .books-mgr-row {
+    grid-template-columns: 1fr;
+  }
+  .books-add-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3881,6 +4019,22 @@ body.has-audio-player.audio-minimized .back-to-top {
         <svg class="i"><use href="#i-download"/></svg>
         استيراد من الشيت
       </button>
+      <button type="button" id="adminAnnounceBtn" class="btn ghost" title="كتابة أو تعديل بانر التنبيهات العام للطلبة">
+        <svg class="i"><use href="#i-alert"/></svg>
+        بانر تنبيه
+      </button>
+      <button type="button" id="adminBooksBtn" class="btn ghost" title="إدارة روابط كتب المواد المباشرة">
+        <svg class="i"><use href="#i-book"/></svg>
+        كتب المواد
+      </button>
+      <button type="button" id="adminExportBtn" class="btn ghost" title="تنزيل نسخة احتياطية كاملة من data.json">
+        <svg class="i"><use href="#i-download"/></svg>
+        تصدير Backup
+      </button>
+      <button type="button" id="adminImportBackupBtn" class="btn ghost" title="استعادة نسخة احتياطية من ملف JSON">
+        <svg class="i"><use href="#i-upload"/></svg>
+        استعادة Backup
+      </button>
       <button type="button" id="adminSyncBtn" class="btn ghost" title="إعادة تحميل أحدث نسخة من data.json من GitHub">
         <svg class="i"><use href="#i-refresh"/></svg>
         مزامنة
@@ -3914,6 +4068,17 @@ body.has-audio-player.audio-minimized .back-to-top {
 
 <!-- Main Results Area -->
 <main class="wrap">
+
+  <!-- Global Announcement Banner (Edited via Admin Mode, stored in data.json) -->
+  <div id="globalAnnouncement" class="announcement-banner" hidden role="status" aria-live="polite">
+    <div class="announcement-content">
+      <svg class="announcement-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+      </svg>
+      <div class="announcement-text" id="globalAnnouncementText"></div>
+    </div>
+    <button type="button" id="globalAnnouncementEditBtn" class="announcement-edit-btn" hidden>تعديل</button>
+  </div>
 
   <!-- Offline Cached Data Notice Banner -->
   <div id="offlineNotice" class="offline-banner" hidden role="status" aria-live="polite">
@@ -4336,6 +4501,69 @@ body.has-audio-player.audio-minimized .back-to-top {
 
 <!-- Hidden File Input for Desktop Upload -->
 <input type="file" id="adminFilePicker" hidden>
+
+<!-- Global Announcement Editor Modal -->
+<div id="announceModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="announceModalTitle">
+  <div class="admin-modal sm">
+    <div class="admin-modal-head">
+      <h3 id="announceModalTitle"><svg class="i"><use href="#i-alert"/></svg> بانر التنبيهات العام</h3>
+      <button type="button" class="icon-btn sm" id="announceClose" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="announceForm">
+      <div class="admin-modal-body">
+        <p class="admin-hint">الرسالة دي هتظهر لكل الطلبة في أعلى الجدول فوراً (تأجيل محاضرة، معاد كويز، تغيير مدرج...). ممكن تكتب فيها روابط كمان.</p>
+        <div class="admin-field">
+          <label for="announceInput">نص التنبيه</label>
+          <textarea id="announceInput" placeholder="مثال: تنبيه: محاضرة الجراحة يوم السبت اتنقلت لمدرج 3 الساعة 10 صباحاً."></textarea>
+        </div>
+        <div id="announceStatus" class="admin-status-msg" hidden></div>
+      </div>
+      <div class="admin-modal-foot">
+        <button type="button" class="btn danger-ghost" id="announceClearBtn">إلغاء البانر</button>
+        <button type="button" class="btn ghost" id="announceCancel">إغلاق</button>
+        <button type="submit" class="btn" id="announceSaveBtn">حفظ على GitHub</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Direct Books Manager Modal -->
+<div id="booksModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="booksModalTitle">
+  <div class="admin-modal">
+    <div class="admin-modal-head">
+      <h3 id="booksModalTitle"><svg class="i"><use href="#i-book"/></svg> إدارة كتب المواد المباشرة</h3>
+      <button type="button" class="icon-btn sm" id="booksClose" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="admin-modal-body">
+      <p class="admin-hint">عدّل روابط الكتب أو ارفع ملف PDF (≤ 25 ميجا) أو أضف مادة جديدة. كل التعديلات بتتحفظ في <code>data.json</code> على GitHub.</p>
+      <div id="booksMgrList" class="books-mgr-list"></div>
+      <div class="books-add-bar">
+        <div class="admin-field">
+          <label for="newBookSubj">إضافة مادة جديدة</label>
+          <input id="newBookSubj" type="text" placeholder="اسم المادة...">
+        </div>
+        <div class="admin-field">
+          <label for="newBookType">النوع</label>
+          <select id="newBookType">
+            <option value="نظري">نظري</option>
+            <option value="عملي">عملي</option>
+            <option value="مستشفى">مستشفى</option>
+          </select>
+        </div>
+        <button type="button" id="addBookRowBtn" class="btn"><svg class="i"><use href="#i-plus"/></svg> إضافة</button>
+      </div>
+      <div id="booksStatus" class="admin-status-msg" hidden></div>
+    </div>
+    <div class="admin-modal-foot">
+      <button type="button" class="btn ghost" id="booksCancel">إغلاق</button>
+      <button type="button" class="btn" id="booksSaveBtn">حفظ الكتب على GitHub</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="adminBackupPicker" accept=".json,application/json" hidden>
+<input type="file" id="adminBookFilePicker" hidden>
+
 <div id="adminChipMenu" class="admin-chip-menu" hidden role="menu" aria-label="خيارات الملف">
   <a id="acmOpen" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">
     <svg class="i"><use href="#i-external"/></svg>
@@ -5300,6 +5528,22 @@ function setRefreshIndicator(active) {
  * @param {boolean} [options.silent=false]
  */
 const JSON_CACHE_KEY = 'pt_data_json_cache';
+let SITE_ANNOUNCEMENT = '';
+
+function renderAnnouncementBanner() {
+  const box = $('globalAnnouncement');
+  const txtEl = $('globalAnnouncementText');
+  const editBtn = $('globalAnnouncementEditBtn');
+  if (!box || !txtEl) return;
+  const clean = (SITE_ANNOUNCEMENT || '').trim();
+  if (!clean) {
+    box.hidden = true;
+    return;
+  }
+  txtEl.innerHTML = formatNotes(clean);
+  if (editBtn) editBtn.hidden = !(window.AdminPortal && window.AdminPortal.isActive());
+  box.hidden = false;
+}
 
 async function fetchRepoDataJson(bypassCache = false) {
   const url = bypassCache ? `${CONFIG.DATA_URL}?_t=${Date.now()}` : CONFIG.DATA_URL;
@@ -5311,6 +5555,17 @@ async function fetchRepoDataJson(bypassCache = false) {
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const payload = await res.json();
+  if (payload && !Array.isArray(payload)) {
+    if (typeof payload.announcement === 'string') {
+      SITE_ANNOUNCEMENT = payload.announcement;
+    } else if (payload.announcement && typeof payload.announcement.text === 'string') {
+      SITE_ANNOUNCEMENT = payload.announcement.text;
+    }
+    if (payload.directBooks && typeof payload.directBooks === 'object') {
+      CONFIG.DIRECT_BOOKS = { ...CONFIG.DIRECT_BOOKS, ...payload.directBooks };
+    }
+  }
+  renderAnnouncementBanner();
   const list = Array.isArray(payload) ? payload : (Array.isArray(payload.lectures) ? payload.lectures : []);
   return list.map((item, idx) => ({
     ...item,
@@ -5341,7 +5596,7 @@ async function loadAll(force = false, options = {}) {
         isOfflineMode = false;
         loaded = true;
         try {
-          localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: list }));
+          localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: list, announcement: SITE_ANNOUNCEMENT, directBooks: CONFIG.DIRECT_BOOKS }));
           store.set('pt_last_sync_time', String(Date.now()));
         } catch (_) {}
       } catch (err) {
@@ -5360,6 +5615,9 @@ async function loadAll(force = false, options = {}) {
           const cached = JSON.parse(raw);
           if (cached && Array.isArray(cached.d) && cached.d.length) {
             ALL = cached.d;
+            if (typeof cached.announcement === 'string') SITE_ANNOUNCEMENT = cached.announcement;
+            if (cached.directBooks && typeof cached.directBooks === 'object') CONFIG.DIRECT_BOOKS = { ...CONFIG.DIRECT_BOOKS, ...cached.directBooks };
+            renderAnnouncementBanner();
             isOfflineMode = true;
             loaded = true;
           }
@@ -8576,6 +8834,14 @@ window.AdminPortal = (() => {
     dataSha = json.sha || null;
     const decoded = json.content ? base64ToUtf8(json.content) : '[]';
     const parsed = JSON.parse(decoded);
+    if (parsed && !Array.isArray(parsed)) {
+      if (typeof parsed.announcement === 'string') SITE_ANNOUNCEMENT = parsed.announcement;
+      else if (parsed.announcement && typeof parsed.announcement.text === 'string') SITE_ANNOUNCEMENT = parsed.announcement.text;
+      if (parsed.directBooks && typeof parsed.directBooks === 'object') {
+        CONFIG.DIRECT_BOOKS = { ...CONFIG.DIRECT_BOOKS, ...parsed.directBooks };
+      }
+      renderAnnouncementBanner();
+    }
     const lectures = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.lectures) ? parsed.lectures : []);
     return { lectures, sha: dataSha };
   }
@@ -8586,6 +8852,8 @@ window.AdminPortal = (() => {
     const payload = {
       version: 1,
       updatedAt: new Date().toISOString(),
+      announcement: SITE_ANNOUNCEMENT || '',
+      directBooks: CONFIG.DIRECT_BOOKS || {},
       lectures: lectures.map(item => ({
         id: item.id,
         wk: parseInt(item.wk, 10) || 1,
@@ -8642,7 +8910,7 @@ window.AdminPortal = (() => {
 
     ALL = payload.lectures;
     try {
-      localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+      localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL, announcement: SITE_ANNOUNCEMENT, directBooks: CONFIG.DIRECT_BOOKS }));
       store.set('pt_last_sync_time', String(Date.now()));
     } catch (_) {}
     renderStats();
@@ -8697,6 +8965,71 @@ window.AdminPortal = (() => {
     return `./${repoPath}`;
   }
 
+  function getRepoPathFromUrl(url) {
+    if (!url || typeof url !== 'string') return null;
+    const s = url.trim().split('?')[0].split('#')[0];
+    if (/^\.\/files\//i.test(s)) return s.slice(2);
+    if (/^files\//i.test(s)) return s;
+    return null;
+  }
+
+  async function deleteFileFromRepo(url) {
+    const repoPath = getRepoPathFromUrl(url);
+    if (!repoPath) return false;
+    const cfg = getCfg();
+    const encodedPath = encodePathSegments(repoPath);
+    const chk = await ghRequest(`/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}&_t=${Date.now()}`, {
+      cache: 'no-store'
+    });
+    if (chk.status === 404) return false;
+    if (!chk.ok) return false;
+    const info = await chk.json();
+    if (!info.sha) return false;
+    const delRes = await ghRequest(`/contents/${encodedPath}`, {
+      method: 'DELETE',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `Delete file ${repoPath}`,
+        sha: info.sha,
+        branch: cfg.branch
+      })
+    });
+    return delRes.ok;
+  }
+
+  async function handleDroppedOrPickedFile(file, lecId, resKey, resLabel, btnEl) {
+    if (!file) return;
+    const target = ALL.find(x => x.id === lecId);
+    const oldUrl = target ? (target[resKey] || '') : '';
+    const wk = target ? (parseInt(target.wk, 10) || st.week) : st.week;
+    const origHtml = btnEl ? btnEl.innerHTML : '';
+    try {
+      if (btnEl) {
+        btnEl.classList.add('is-uploading');
+        btnEl.textContent = 'جارٍ الرفع…';
+      }
+      toast(`جارٍ رفع "${file.name}" على GitHub…`);
+      const relPath = await uploadFileToRepo(file, wk, resKey);
+      await saveInlinePatch(
+        lecId,
+        { [resKey]: relPath },
+        `Upload ${resKey} for ${target ? target.subject : lecId} (W${wk})`
+      );
+      if (oldUrl && getRepoPathFromUrl(oldUrl) && oldUrl !== relPath) {
+        deleteFileFromRepo(oldUrl).catch(() => {});
+      }
+      toast(`تم رفع ${resLabel} وحفظه بنجاح ✓`);
+    } catch (err) {
+      toast(err.message || `فشل رفع ${resLabel}`);
+    } finally {
+      if (btnEl) {
+        btnEl.classList.remove('is-uploading');
+        btnEl.innerHTML = origHtml;
+      }
+    }
+  }
+
   function updateUIState() {
     const bar = $('adminBar');
     const toggle = $('adminToggleBtn');
@@ -8709,6 +9042,7 @@ window.AdminPortal = (() => {
       toggle.title = active ? 'وضع الأدمن مفعّل (اضغط لإدارة الإعدادات)' : 'وضع الأدمن (إدارة المحاضرات والملفات)';
     }
     if (repoLabel) repoLabel.textContent = `${cfg.owner}/${cfg.repo} (${cfg.branch})`;
+    renderAnnouncementBanner();
     render(false);
   }
 
@@ -8926,7 +9260,7 @@ window.AdminPortal = (() => {
           const remote = await fetchRemoteDataJson();
           if (remote.lectures && remote.lectures.length) {
             ALL = remote.lectures;
-            localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+            localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL, announcement: SITE_ANNOUNCEMENT, directBooks: CONFIG.DIRECT_BOOKS }));
             renderStats();
             updateTodayBadge();
           }
@@ -8952,7 +9286,7 @@ window.AdminPortal = (() => {
         toast('جارٍ المزامنة مع GitHub…');
         const remote = await fetchRemoteDataJson();
         ALL = remote.lectures || [];
-        localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL }));
+        localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL, announcement: SITE_ANNOUNCEMENT, directBooks: CONFIG.DIRECT_BOOKS }));
         store.set('pt_last_sync_time', String(Date.now()));
         renderStats();
         updateTodayBadge();
@@ -9150,11 +9484,19 @@ window.AdminPortal = (() => {
       if (!activeMenuContext) return;
       const ctx = { ...activeMenuContext };
       closeChipMenu();
-      if (!confirm(`متأكد إنك عايز تشيل ملف "${ctx.resLabel}" من المحاضرة؟`)) return;
+      const repoPath = getRepoPathFromUrl(ctx.url);
+      const msg = repoPath
+        ? `متأكد إنك عايز تحذف ملف "${ctx.resLabel}" نهائياً من GitHub ومن المحاضرة؟`
+        : `متأكد إنك عايز تشيل رابط "${ctx.resLabel}" من المحاضرة؟`;
+      if (!confirm(msg)) return;
       try {
         toast('جارٍ الحذف من GitHub…');
         await saveInlinePatch(ctx.lecId, { [ctx.resKey]: '' }, `Remove ${ctx.resKey} from ${ctx.lecId}`);
-        toast(`تم حذف ${ctx.resLabel} ✓`);
+        let deletedActual = false;
+        if (repoPath) {
+          deletedActual = await deleteFileFromRepo(ctx.url).catch(() => false);
+        }
+        toast(deletedActual ? `تم حذف ملف ${ctx.resLabel} نهائياً من GitHub ✓` : `تم حذف ${ctx.resLabel} ✓`);
       } catch (err) {
         toast(err.message || 'تعذّر حذف الملف');
       }
@@ -9288,6 +9630,272 @@ window.AdminPortal = (() => {
         e.preventDefault();
         e.stopPropagation();
         deleteLecture(delBtn.dataset.lecId);
+      }
+    });
+
+    // --- Feature 1: Drag & Drop files straight onto resource chips or modal upload buttons ---
+    const isFileDrag = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+    document.addEventListener('dragover', (e) => {
+      if (!active) return;
+      const chip = e.target.closest('.adminResBtn, .admin-upload-btn');
+      if (chip && isFileDrag(e)) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+        chip.classList.add('is-drag-over');
+      }
+    });
+    document.addEventListener('dragleave', (e) => {
+      const chip = e.target.closest('.adminResBtn, .admin-upload-btn');
+      if (chip) chip.classList.remove('is-drag-over');
+    });
+    document.addEventListener('drop', async (e) => {
+      if (!active) return;
+      const chip = e.target.closest('.adminResBtn, .admin-upload-btn');
+      if (!chip) return;
+      e.preventDefault();
+      chip.classList.remove('is-drag-over');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+
+      if (chip.classList.contains('adminResBtn')) {
+        handleDroppedOrPickedFile(file, chip.dataset.lecId, chip.dataset.resKey, chip.dataset.resLabel, chip);
+      } else if (chip.dataset.uploadTarget) {
+        const targetInput = $(chip.dataset.uploadTarget);
+        const prefix = chip.dataset.uploadPrefix || 'file';
+        const wk = parseInt($('editWeek').value, 10) || st.week;
+        const statusEl = $('lecEditorStatus');
+        const origHtml = chip.innerHTML;
+        try {
+          chip.disabled = true;
+          chip.textContent = 'جارٍ الرفع…';
+          showStatus(statusEl, `جارٍ رفع "${file.name}" إلى GitHub (الأسبوع ${wk})…`);
+          const relPath = await uploadFileToRepo(file, wk, prefix);
+          if (targetInput) targetInput.value = relPath;
+          showStatus(statusEl, `تم رفع "${file.name}" بنجاح ✓ — اضغط "حفظ على GitHub" لتثبيت الرابط.`);
+        } catch (err) {
+          showStatus(statusEl, err.message || 'فشل رفع الملف', true);
+        } finally {
+          chip.disabled = false;
+          chip.innerHTML = origHtml;
+        }
+      }
+    });
+
+    // --- Feature 3: Global Announcement Banner Editor ---
+    const openAnnounce = () => {
+      hideStatus($('announceStatus'));
+      if ($('announceInput')) $('announceInput').value = SITE_ANNOUNCEMENT || '';
+      if ($('announceModal')) $('announceModal').hidden = false;
+      setTimeout(() => $('announceInput')?.focus(), 50);
+    };
+    const closeAnnounce = () => { if ($('announceModal')) $('announceModal').hidden = true; };
+
+    $('adminAnnounceBtn')?.addEventListener('click', openAnnounce);
+    $('globalAnnouncementEditBtn')?.addEventListener('click', openAnnounce);
+    $('announceClose')?.addEventListener('click', closeAnnounce);
+    $('announceCancel')?.addEventListener('click', closeAnnounce);
+    $('announceModal')?.addEventListener('click', (e) => {
+      if (e.target === $('announceModal')) closeAnnounce();
+    });
+    $('announceClearBtn')?.addEventListener('click', async () => {
+      if (!confirm('متأكد إنك عايز تلغي بانر التنبيه؟')) return;
+      try {
+        toast('جارٍ إلغاء البانر…');
+        SITE_ANNOUNCEMENT = '';
+        await saveRemoteDataJson([...ALL], 'Clear global announcement');
+        renderAnnouncementBanner();
+        closeAnnounce();
+        toast('تم إلغاء بانر التنبيه ✓');
+      } catch (err) {
+        showStatus($('announceStatus'), err.message || 'تعذّر حفظ التعديل', true);
+      }
+    });
+    $('announceForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = $('announceSaveBtn');
+      const val = ($('announceInput')?.value || '').trim();
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جارٍ الحفظ…';
+      try {
+        const remote = await fetchRemoteDataJson().catch(() => ({ lectures: [] }));
+        const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
+        SITE_ANNOUNCEMENT = val;
+        await saveRemoteDataJson(baseList, val ? 'Update global announcement' : 'Clear global announcement');
+        renderAnnouncementBanner();
+        closeAnnounce();
+        toast(val ? 'تم نشر بانر التنبيه بنجاح ✓' : 'تم إلغاء بانر التنبيه ✓');
+      } catch (err) {
+        showStatus($('announceStatus'), err.message || 'تعذّر حفظ البانر', true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ على GitHub';
+      }
+    });
+
+    // --- Feature 4: Direct Books Manager Modal ---
+    let draftBooks = {};
+    let bookUploadTarget = null; // { subj, type }
+
+    const renderBooksManager = () => {
+      const container = $('booksMgrList');
+      if (!container) return;
+      const subjects = Object.keys(draftBooks).sort((a, b) => a.localeCompare(b, 'ar'));
+      if (!subjects.length) {
+        container.innerHTML = '<p class="admin-hint">لا توجد كتب مضافة حالياً.</p>';
+        return;
+      }
+      container.innerHTML = subjects.map(subj => {
+        const entries = Object.entries(draftBooks[subj] || {});
+        const rowsHtml = entries.map(([t, url]) => `
+          <div class="books-mgr-row">
+            <label>${esc(t)}</label>
+            <input type="text" class="bookUrlInput" data-subj="${esc(subj)}" data-type="${esc(t)}" value="${esc(url)}" placeholder="https://... أو ./files/books/...">
+            <button type="button" class="admin-upload-btn bookUploadBtn" data-subj="${esc(subj)}" data-type="${esc(t)}" title="رفع ملف PDF للكتاب"><svg class="i"><use href="#i-upload"/></svg> رفع</button>
+            <button type="button" class="btn danger-ghost bookDelTypeBtn" data-subj="${esc(subj)}" data-type="${esc(t)}" title="حذف">${ic('trash')}</button>
+          </div>
+        `).join('');
+        return `<div class="books-mgr-card">
+          <div class="books-mgr-head">
+            <span class="books-mgr-subj"><bdi>${esc(subj)}</bdi></span>
+          </div>
+          ${rowsHtml}
+        </div>`;
+      }).join('');
+    };
+
+    const openBooksModal = () => {
+      draftBooks = JSON.parse(JSON.stringify(CONFIG.DIRECT_BOOKS || {}));
+      hideStatus($('booksStatus'));
+      renderBooksManager();
+      if ($('booksModal')) $('booksModal').hidden = false;
+    };
+    const closeBooksModal = () => { if ($('booksModal')) $('booksModal').hidden = true; };
+
+    $('adminBooksBtn')?.addEventListener('click', openBooksModal);
+    $('booksClose')?.addEventListener('click', closeBooksModal);
+    $('booksCancel')?.addEventListener('click', closeBooksModal);
+    $('booksModal')?.addEventListener('click', (e) => {
+      if (e.target === $('booksModal')) closeBooksModal();
+    });
+    $('booksMgrList')?.addEventListener('input', (e) => {
+      const inp = e.target.closest('.bookUrlInput');
+      if (!inp) return;
+      const { subj, type } = inp.dataset;
+      if (!draftBooks[subj]) draftBooks[subj] = {};
+      draftBooks[subj][type] = inp.value.trim();
+    });
+    $('booksMgrList')?.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('.bookDelTypeBtn');
+      if (delBtn) {
+        const { subj, type } = delBtn.dataset;
+        if (draftBooks[subj]) {
+          delete draftBooks[subj][type];
+          if (!Object.keys(draftBooks[subj]).length) delete draftBooks[subj];
+        }
+        renderBooksManager();
+        return;
+      }
+      const upBtn = e.target.closest('.bookUploadBtn');
+      if (upBtn) {
+        bookUploadTarget = { subj: upBtn.dataset.subj, type: upBtn.dataset.type, btnEl: upBtn };
+        const picker = $('adminBookFilePicker');
+        if (picker) { picker.value = ''; picker.click(); }
+      }
+    });
+    $('adminBookFilePicker')?.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !bookUploadTarget) return;
+      const { subj, type, btnEl } = bookUploadTarget;
+      bookUploadTarget = null;
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      try {
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = '…'; }
+        showStatus($('booksStatus'), `جارٍ رفع "${file.name}" إلى GitHub…`);
+        const relPath = await uploadFileToRepo(file, 'books', 'book');
+        if (!draftBooks[subj]) draftBooks[subj] = {};
+        draftBooks[subj][type] = relPath;
+        renderBooksManager();
+        showStatus($('booksStatus'), `تم رفع "${file.name}" بنجاح ✓ — اضغط "حفظ الكتب على GitHub".`);
+      } catch (err) {
+        showStatus($('booksStatus'), err.message || 'فشل رفع الكتاب', true);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
+      }
+    });
+    $('addBookRowBtn')?.addEventListener('click', () => {
+      const subj = ($('newBookSubj')?.value || '').trim();
+      const type = $('newBookType')?.value || 'نظري';
+      if (!subj) return;
+      if (!draftBooks[subj]) draftBooks[subj] = {};
+      if (!(type in draftBooks[subj])) draftBooks[subj][type] = '';
+      if ($('newBookSubj')) $('newBookSubj').value = '';
+      renderBooksManager();
+    });
+    $('booksSaveBtn')?.addEventListener('click', async () => {
+      const saveBtn = $('booksSaveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جارٍ الحفظ…';
+      try {
+        const remote = await fetchRemoteDataJson().catch(() => ({ lectures: [] }));
+        const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
+        CONFIG.DIRECT_BOOKS = JSON.parse(JSON.stringify(draftBooks));
+        await saveRemoteDataJson(baseList, 'Update direct books links');
+        closeBooksModal();
+        toast('تم حفظ روابط الكتب على GitHub بنجاح ✓');
+      } catch (err) {
+        showStatus($('booksStatus'), err.message || 'تعذّر حفظ الكتب', true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ الكتب على GitHub';
+      }
+    });
+
+    // --- Feature 5: One-Click Backup Export / Import (data.json) ---
+    $('adminExportBtn')?.addEventListener('click', () => {
+      const payload = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        announcement: SITE_ANNOUNCEMENT || '',
+        directBooks: CONFIG.DIRECT_BOOKS || {},
+        lectures: ALL
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      a.href = url;
+      a.download = `pt-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+      toast(`تم تنزيل نسخة احتياطية (${ALL.length} محاضرة) ✓`);
+    });
+
+    $('adminImportBackupBtn')?.addEventListener('click', () => {
+      const picker = $('adminBackupPicker');
+      if (picker) { picker.value = ''; picker.click(); }
+    });
+    $('adminBackupPicker')?.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const lectures = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.lectures) ? parsed.lectures : null);
+        if (!lectures) throw new Error('ملف النسخة الاحتياطية غير صالح (مفيهوش قائمة lectures)');
+        if (!confirm(`هيتم استعادة ${lectures.length} محاضرة واستبدال data.json الحالي على GitHub. متأكد؟`)) return;
+        if (!Array.isArray(parsed)) {
+          if (typeof parsed.announcement === 'string') SITE_ANNOUNCEMENT = parsed.announcement;
+          if (parsed.directBooks && typeof parsed.directBooks === 'object') CONFIG.DIRECT_BOOKS = parsed.directBooks;
+        }
+        toast('جارٍ استعادة النسخة الاحتياطية على GitHub…');
+        await fetchRemoteDataJson().catch(() => {});
+        await saveRemoteDataJson(lectures, `Restore backup (${lectures.length} lectures)`);
+        renderAnnouncementBanner();
+        toast(`تمت استعادة النسخة الاحتياطية (${lectures.length} محاضرة) بنجاح ✓`);
+      } catch (err) {
+        toast(err.message || 'فشل قراءة أو استعادة ملف النسخة الاحتياطية');
       }
     });
   }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:44:05.804Z",
+  "updatedAt": "2026-12-19T18:44:17.552Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -1520,7 +1520,7 @@
       "slides": "./files/week-05/slides-mxurmmp9-L5--Normal-Labour--episiotomy-merged.pdf",
       "summary": "./files/week-05/summary-mxurmv3w-L5---Normal-Labour.pdf",
       "transcript": "./files/week-05/transcript-mxurn5h7-L5---Normal-Labour.pdf",
-      "quiz": "",
+      "quiz": "./files/week-05/quiz-mxurnesj-L5---Normal-Labour.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/New_Document.json"
     },

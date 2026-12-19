@@ -1,46 +1,41 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:53:26.779Z",
+  "updatedAt": "2026-12-19T18:57:37.380Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
-      "نظري": "https://drive.google.com/file/d/1JvIu-eFJ3labxC2DxCi7a6-gJf2sZYQQ/view?usp=drive_link",
-      "عملي": "https://drive.google.com/file/d/1BD4XHZswcZLM1WV0HYixhN2ijYdbyzz0/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/18JHV0wkFUbBV1rwGfTroXgQLgV2pGH6N/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus47ah-Pt-for-womens-health_unlocked.pdf",
+      "عملي": "./files/week-books/book-mxus4es8-lab-book_unlocked.pdf",
+      "مستشفى": "./files/week-books/book-mxus4gjc-Clinical-Pt-for-womens-health_unlocked.pdf"
     },
     "P.T. for Surgery & Burns": {
-      "نظري": "https://drive.google.com/file/d/1fpzKbDAfDtPPjZCDw_njamR_0l6DKCIJ/view?usp=drive_link",
-      "عملي": "https://drive.google.com/file/d/1cEBxmHUuKXYa7bJUUT8xlpEjYrcge0SC/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/1W8ZiOlMpq8sC_Oc9NY7ujDyWrxuYLK2X/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus3xc0-PT-General-surgery-and-burn_unlocked.pdf"
     },
     "P.T. for Surgery": {
-      "عملي": "https://drive.google.com/file/d/1cEBxmHUuKXYa7bJUUT8xlpEjYrcge0SC/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/1W8ZiOlMpq8sC_Oc9NY7ujDyWrxuYLK2X/view?usp=drive_link"
+      "عملي": "./files/week-books/book-mxus39ze-practical-burn--surgery_unlocked.pdf",
+      "مستشفى": "./files/week-books/book-mxus3l8b-Clinical---------PT---Surgery--Burns.pdf"
     },
     "P.T. for Burns": {
-      "عملي": "https://drive.google.com/file/d/1cEBxmHUuKXYa7bJUUT8xlpEjYrcge0SC/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/1W8ZiOlMpq8sC_Oc9NY7ujDyWrxuYLK2X/view?usp=drive_link"
+      "عملي": "./files/week-books/book-mxus1hmv-Practical---------PT---Surgery--Burns.pdf",
+      "مستشفى": "./files/week-books/book-mxus1pzs-Clinical---------PT---Surgery--Burns.pdf"
     },
     "P.T. for Integumentary": {
-      "نظري": "https://drive.google.com/file/d/1tQ1WtYPU4oP476JVElGljSaxreX494Da/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/1frg1r5PN_6YsvvCqJoNLRVM4OID-X_ZT/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus2r8f-PT-for-integumentry-disorders_unlocked.pdf",
+      "مستشفى": "./files/week-books/book-mxus2x7m-Clinical---------PT---Integumentary-Disorders.pdf"
     },
     "P.T. for Female Pelvic Disorders": {
-      "نظري": "https://drive.google.com/file/d/1auQQUbjLGCnsIw29FyJelfoACxNZQSH6/view?usp=drive_link",
-      "مستشفى": "https://drive.google.com/file/d/1mthrdNdRm-fMbd1NwcFngxgoY_lgVKoP/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus2lqw-pelvic-disorders_unlocked.pdf",
+      "مستشفى": "./files/week-books/book-mxus2ngz-Clinical-pelvic-disorders_unlocked.pdf"
     },
     "Obstetrics & Gynecology": {
-      "نظري": "https://drive.google.com/file/d/1r2eisjwYzuBuiH293RrX-JKBjtOOjtlx/view?usp=drive_link"
-    },
-    "General Surgery & Burns": {
-      "نظري": "https://drive.google.com/file/d/15Za2l8kf-mtKUN26v7JihnMuKW0cbVXu/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus12r1-Basics-of-obstetrics_unlocked.pdf"
     },
     "Ergonomics & Work Mechanics": {
-      "نظري": "https://drive.google.com/file/d/189fg15455c5JfdK0qOIq-FJGu2Z5AX3w/view?usp=drive_link",
-      "عملي": "https://drive.google.com/file/d/1gJz4IEK46Tiii9tkYWgkPyudoU_BM-B6/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus0err-Ergonomics-theo_unlocked.pdf",
+      "عملي": "./files/week-books/book-mxus0h8h-Ergonomics-Practical_unlocked.pdf"
     },
     "Dermatology": {
-      "نظري": "https://drive.google.com/file/d/1M7rUNDTULyT9D5KbuG8pYzANeA22APyv/view?usp=drive_link"
+      "نظري": "./files/week-books/book-mxus039s--.pdf"
     }
   },
   "lectures": [

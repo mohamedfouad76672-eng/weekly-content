@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T17:00:13.385Z",
+  "updatedAt": "2026-12-19T18:12:05.077Z",
   "lectures": [
     {
       "id": "lec-1-1",
@@ -9,7 +9,7 @@
       "dayKey": "sat",
       "subject": "P.T. for Surgery & Burns",
       "topic": "Surgical and Burn Sheet",
-      "doctor": "",
+      "doctor": "شهيرة",
       "type": "نظري",
       "place": "مدرج (ج)",
       "time": "10:00 - 12:00",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T19:06:06.418Z",
+  "updatedAt": "2026-12-19T19:06:18.208Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -3548,7 +3548,7 @@
       "day": "الأحد",
       "dayKey": "sun",
       "subject": "P.T. for Women's Health",
-      "topic": "",
+      "topic": "hystrectomy",
       "doctor": "",
       "type": "نظري",
       "place": "مدرج (د)",

@@ -1491,291 +1491,6 @@ button.chip.off:hover {
   border-color: #24a1de;
 }
 
-/* Split Segmented Chip for Audio (Listen + Direct Download) */
-.chip-split {
-  display: inline-flex;
-  align-items: stretch;
-  height: 35px;
-  border-radius: var(--radius-sm);
-  background: var(--soft);
-  color: var(--soft-ink);
-  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
-  user-select: none;
-  border: 1px solid transparent;
-  overflow: hidden;
-  vertical-align: middle;
-}
-.chip-split:hover {
-  transform: translateY(-1px);
-  border-color: var(--brand);
-  box-shadow: var(--shadow-sm);
-}
-.chip-split-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-inline: 12px 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: inherit;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-.chip-split-main:hover {
-  background: rgba(12, 85, 81, 0.08);
-  color: var(--brand);
-}
-[data-theme="dark"] .chip-split-main:hover {
-  background: rgba(92, 189, 179, 0.16);
-}
-.chip-split.is-playing {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent);
-}
-.chip-split.is-playing .chip-split-main {
-  color: var(--brand);
-}
-.chip-split.is-playing .chip-audio-icon {
-  display: inline-flex;
-  animation: pulseBrand 1.2s ease-in-out infinite;
-}
-@keyframes pulseBrand {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  50% { transform: scale(1.15); filter: brightness(1.2); }
-}
-.chip-split-divider {
-  width: 1px;
-  background: var(--line2);
-  opacity: 0.6;
-  margin: 6px 0;
-  flex: none;
-}
-/* Split Chip Enhancements: Progress bar, Saved State, Download Handler */
-.chip-split {
-  position: relative;
-}
-.chip-split-progress-bar {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  height: 2px;
-  background: var(--brand);
-  width: 0%;
-  transition: width 120ms linear;
-  pointer-events: none;
-  z-index: 2;
-}
-.chip-split-dl {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  color: inherit;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  font-family: inherit;
-  transition: background-color 150ms ease, color 150ms ease;
-  position: relative;
-}
-.chip-split-dl:hover {
-  background: var(--brand);
-  color: var(--on-brand);
-}
-.chip-split-dl .i {
-  transition: transform 150ms ease;
-}
-.chip-split-dl:hover .i {
-  transform: translateY(1.5px);
-}
-.chip-split-dl .dl-progress {
-  font-size: 10px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--brand);
-  line-height: 1;
-}
-.chip-split-dl:hover .dl-progress {
-  color: var(--on-brand);
-}
-/* Telegram-style Circular Download Progress Ring */
-.chip-split-dl {
-  position: relative;
-}
-.chip-split-dl .dl-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-90deg);
-  width: 23px;
-  height: 23px;
-  pointer-events: none;
-  display: none;
-}
-.chip-split.is-caching .chip-split-dl {
-  pointer-events: none;
-}
-.chip-split.is-caching .chip-split-dl .dl-ring {
-  display: block;
-}
-.chip-split-dl .dl-ring-bg {
-  fill: none;
-  stroke: color-mix(in srgb, var(--brand) 22%, transparent);
-  stroke-width: 2;
-}
-.chip-split-dl .dl-ring-fill {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 59.7;
-  stroke-dashoffset: 59.7;
-  transition: stroke-dashoffset 200ms ease-out;
-}
-.chip-split.is-caching .chip-split-dl .i {
-  opacity: 0.5;
-  transform: scale(0.85);
-  transition: opacity 150ms ease, transform 150ms ease;
-}
-
-/* When audio is saved in IndexedDB / Cache: ⬇️ icon turns to --brand */
-.chip-split.is-saved .chip-split-dl .i,
-.chip-split-dl.is-saved .i {
-  color: var(--brand) !important;
-  stroke: var(--brand) !important;
-}
-.chip-split.is-saved .chip-split-dl:hover .i {
-  color: var(--on-brand) !important;
-  stroke: var(--on-brand) !important;
-}
-.chip-split.is-saved {
-  border-color: var(--brand) !important;
-}
-.chip-split.is-saved .chip-split-dl {
-  background: var(--soft);
-}
-.toast-action-btn {
-  background: var(--brand);
-  color: var(--on-brand);
-  border: none;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin-inline-start: 8px;
-  transition: opacity 0.15s ease;
-}
-.toast-action-btn:hover {
-  opacity: 0.9;
-}
-/* Audio Link Persistent Bottom Sheet */
-.audio-link-sheet {
-  position: fixed;
-  bottom: 24px;
-  right: 50%;
-  transform: translateX(50%);
-  width: min(92%, 460px);
-  background: var(--surface-raised);
-  border: 1.5px solid var(--brand);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-  z-index: 10000;
-  padding: 16px;
-  animation: linkSheetSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes linkSheetSlideUp {
-  from { transform: translateX(50%) translateY(30px); opacity: 0; }
-  to { transform: translateX(50%) translateY(0); opacity: 1; }
-}
-.audio-link-sheet-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.audio-link-sheet-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.audio-link-sheet-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-}
-.audio-link-sheet-text {
-  flex: 1;
-}
-.audio-link-sheet-text h4 {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--ink);
-  font-weight: 700;
-}
-.audio-link-sheet-text p {
-  margin: 4px 0 0;
-  font-size: 0.82rem;
-  color: var(--mute);
-  line-height: 1.45;
-}
-.audio-link-sheet-close {
-  background: transparent;
-  border: none;
-  color: var(--mute);
-  cursor: pointer;
-  padding: 4px 8px;
-  font-size: 1.2rem;
-  line-height: 1;
-}
-.audio-link-sheet-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-.audio-link-sheet-actions .btn {
-  width: 100%;
-  justify-content: center;
-  background: var(--brand);
-  color: var(--on-brand);
-  gap: 8px;
-  font-weight: 600;
-  height: 42px;
-  border-radius: var(--radius-sm);
-}
-@media (max-width: 600px) {
-  #bulkLinkAudioBtn span {
-    display: none;
-  }
-  #bulkLinkAudioBtn {
-    padding-inline: 10px;
-  }
-}
-.chip-split.is-saved {
-  border-color: var(--brand) !important;
-}
-.chip-split.is-saved .chip-split-dl {
-  background: var(--soft) !important;
-  color: var(--brand) !important;
-}
-.chip-split.is-saved .chip-split-dl .i {
-  color: var(--brand) !important;
-  stroke: var(--brand) !important;
-}
-.chip-split.is-saved .chip-split-dl:hover {
-  background: var(--brand) !important;
-  color: var(--on-brand) !important;
-}
-.chip-split.is-saved .chip-split-dl:hover .i {
-  color: var(--on-brand) !important;
-  stroke: var(--on-brand) !important;
-}
-
 /* ==========================================================================
    Subject Accordion View (Redesigned with Grid & Clean Aesthetic)
    ========================================================================== */
@@ -2177,960 +1892,6 @@ button.chip.off:hover {
   background: var(--soft);
   color: var(--brand);
   border-color: var(--brand);
-}
-
-/* ==========================================================================
-   Academic Audio Player (Custom Clean Dark Theme)
-   ========================================================================== */
-.audio-player {
-  position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(540px, calc(100vw - 24px));
-  z-index: 1000;
-  border-radius: 18px;
-  background: #101a18;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 4px 16px rgba(0, 0, 0, 0.35);
-  color: #e7f1ee;
-  direction: rtl;
-  user-select: none;
-  font-family: inherit;
-  overflow: hidden;
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s ease,
-              background-color 0.25s ease,
-              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: apSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes apSlideUp {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(24px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-}
-
-[data-theme="light"] .audio-player {
-  background: #14201e;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-/* Minimized Dock Mode with Smooth Morphing */
-.audio-player.minimized {
-  width: min(390px, calc(100vw - 24px));
-  max-width: min(390px, calc(100vw - 24px));
-  border-radius: 999px;
-  background: #101a18;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-/* Full Card Layout (Morphs smoothly on minimize) */
-.ap-card {
-  display: flex;
-  flex-direction: column;
-  padding: 16px 20px 18px;
-  opacity: 1;
-  max-height: 520px;
-  transform: translateY(0) scale(1);
-  transform-origin: bottom center;
-  transition: opacity 0.22s ease 0.06s,
-              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.audio-player.minimized .ap-card {
-  opacity: 0;
-  max-height: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  pointer-events: none;
-  overflow: hidden;
-  transform: translateY(-14px) scale(0.95);
-  transition: opacity 0.14s ease,
-              transform 0.2s ease,
-              max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Minimized Bar Layout (Fades and slides up smoothly) */
-.ap-mini {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 0 16px;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transform: translateY(10px) scale(0.95);
-  transition: opacity 0.15s ease,
-              transform 0.2s ease,
-              max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.audio-player.minimized .ap-mini {
-  opacity: 1;
-  max-height: 56px;
-  padding: 8px 16px;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.25s ease 0.08s,
-              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
-              max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ap-mini-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  cursor: pointer;
-}
-.ap-mini-info:hover .ap-mini-title {
-  color: #4ecdc4;
-}
-
-.ap-mini-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.ap-mini-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 190px;
-  color: #fff;
-  transition: color 0.15s ease;
-}
-.ap-mini-time {
-  font-size: 11px;
-  color: #78908c;
-  font-variant-numeric: tabular-nums;
-}
-.ap-mini-acts {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-}
-.ap-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: #8fa6a3;
-  cursor: pointer;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ap-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-}
-.ap-btn:active {
-  transform: scale(0.9);
-}
-.ap-btn.ap-btn-play {
-  background: #4ecdc4;
-  color: #08211e;
-  width: 34px;
-  height: 34px;
-}
-.ap-btn.ap-btn-play:hover {
-  background: #5fe1d8;
-  transform: scale(1.05);
-}
-.ap-btn.ap-btn-play:active {
-  transform: scale(0.92);
-}
-
-/* 1. Header Row: Mixed LTR/RTL Layout (Requirement 1 & 7) */
-.ap-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  direction: ltr; /* CRITICAL: Docks Lecture Info to the far left, Actions to the far right */
-}
-
-/* Far Left: Lecture Information */
-.ap-meta-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  min-width: 0;
-  flex: 1;
-  direction: ltr; /* Forces left-to-right alignment */
-}
-.ap-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  width: 100%;
-  direction: ltr;
-}
-.ap-title {
-  margin: 0;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.35;
-  text-align: left;
-  unicode-bidi: isolate; /* Requirement 7: Prevents bidi text bleed/line breaks */
-}
-.ap-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(78, 205, 196, 0.16);
-  color: #4ecdc4;
-  border: 1px solid rgba(78, 205, 196, 0.3);
-  flex: none;
-  letter-spacing: 0.2px;
-  unicode-bidi: isolate;
-}
-.ap-badge[data-type="عملي"] {
-  background: rgba(240, 149, 171, 0.16);
-  color: #f095ab;
-  border-color: rgba(240, 149, 171, 0.3);
-}
-.ap-badge[data-type="مستشفى"] {
-  background: rgba(230, 190, 96, 0.16);
-  color: #e6be60;
-  border-color: rgba(230, 190, 96, 0.3);
-}
-.ap-subtitle {
-  margin: 3px 0 0;
-  font-size: 12px;
-  color: #92a7a4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: left;
-  align-self: flex-start;
-  unicode-bidi: isolate;
-}
-
-/* Far Right: Unified Actions Toolbar (Requirement 1 & 2) */
-.ap-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  direction: ltr;
-}
-
-/* Requirement 2: Unified Icon Style (Outline, consistent sizing, no filled background on active bookmark) */
-.ap-tool-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #92a7a4;
-  cursor: pointer;
-  text-decoration: none;
-  padding: 0;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-tap-highlight-color: transparent;
-  position: relative;
-}
-/* Touch area expansion for accessibility (meets 44px hit-box) */
-.ap-tool-btn::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-}
-.ap-tool-btn .i {
-  width: 19px !important;
-  height: 19px !important;
-  stroke-width: 1.8px;
-  stroke: currentColor;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-.ap-tool-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-.ap-tool-btn:active {
-  transform: scale(0.92);
-}
-.ap-tool-btn.ap-close:hover {
-  background: rgba(239, 68, 68, 0.14);
-  color: #f87171;
-}
-
-/* Requirement 2: Active Bookmark state - ONLY icon color shifts to amber/orange. NO filled button background! */
-.ap-tool-btn.has-bookmark {
-  color: #f59e0b;
-  background: transparent; /* Strictly preserves outline transparency */
-}
-.ap-tool-btn.has-bookmark:hover {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-}
-.ap-tool-btn.has-bookmark .i {
-  color: #f59e0b;
-  stroke: #fbbf24;
-  fill: rgba(245, 158, 11, 0.22);
-}
-
-/* 2. Active Body */
-.ap-active-body {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Requirement 3: Resume Banner (situated above waveform, non-overlapping, with Clock/History icon) */
-.ap-resume-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 2px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: apBannerFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  direction: rtl; /* Natural Arabic reading for resume notification */
-}
-@keyframes apBannerFadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.ap-resume-jump-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: transparent;
-  border: none;
-  color: #fbbf24;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-  text-align: right;
-  transition: color 0.15s ease;
-}
-.ap-resume-jump-btn:hover {
-  color: #ffffff;
-}
-/* Requirement 3: Clock / History icon */
-.ap-resume-icon {
-  width: 15px !important;
-  height: 15px !important;
-  stroke: #fbbf24;
-  fill: none;
-  stroke-width: 2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: none;
-}
-.ap-resume-jump-btn strong {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 2.5px;
-}
-.ap-resume-del-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: #92a7a4;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.15s ease;
-}
-.ap-resume-del-btn:hover {
-  background: rgba(239, 68, 68, 0.25);
-  color: #ef4444;
-  transform: scale(1.1);
-}
-.ap-resume-del-btn .i {
-  width: 12px !important;
-  height: 12px !important;
-}
-
-/* Waveform Progress Scrubber */
-.ap-waveform-wrap {
-  position: relative;
-  width: 100%;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  padding: 4px 0;
-  margin-top: 8px;
-  user-select: none;
-  touch-action: none;
-}
-.ap-waveform {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3.5px;
-}
-/* Requirement 4: High Contrast Waveform Bars */
-.ap-wave-bar {
-  flex: 1;
-  max-width: 4.5px;
-  min-width: 2.5px;
-  border-radius: 3px;
-  background: #3a504c; /* Upgraded from dark #253734 for clear visibility in ambient light */
-  border: 0.5px solid rgba(255, 255, 255, 0.06);
-  height: 10px;
-  transition: background 0.12s ease, transform 0.15s ease, border-color 0.12s ease;
-}
-/* Buffered loaded portion (الجزء اللي اتحمّل) */
-.ap-wave-bar.buffered {
-  background: #235852;
-  border-color: rgba(78, 205, 196, 0.3);
-}
-.ap-wave-bar.active {
-  background: #4ecdc4;
-  border-color: rgba(78, 205, 196, 0.7);
-  box-shadow: 0 0 10px rgba(78, 205, 196, 0.35);
-}
-.ap-waveform-wrap:hover .ap-wave-bar {
-  filter: brightness(1.2);
-}
-
-/* Bookmark Pin on Waveform */
-.ap-bookmark-pin {
-  position: absolute;
-  top: 50%;
-  transform: translate(50%, -50%);
-  width: 16px;
-  height: 38px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ap-bookmark-pin::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  width: 2.5px;
-  background: #f59e0b;
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
-}
-.ap-bookmark-pin::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 10px;
-  height: 10px;
-  background: #fbbf24;
-  border: 2px solid #101a18;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #f59e0b;
-}
-.ap-bookmark-pin:hover {
-  transform: translate(50%, -50%) scale(1.3);
-}
-
-/* Requirement 4: High Contrast Time Row (exceeds WCAG AA) */
-.ap-time-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  color: #c2d5d1; /* Elevated brightness (Contrast > 8.5:1) */
-  margin-top: 4px;
-  font-variant-numeric: tabular-nums;
-  direction: rtl; /* البداية من اليمين (الوقت الحالي) والنهاية في اليسار (الوقت الكلي) */
-}
-.ap-time {
-  direction: ltr; /* Keeps numeric timestamp 08:22 / 2:02:33 formatted correctly */
-  unicode-bidi: isolate;
-}
-.ap-time.current {
-  color: #ffffff; /* Bright white primary time (Contrast > 14:1) */
-  font-weight: 700;
-  text-align: right;
-}
-.ap-time.total {
-  color: #a8beba; /* Crisp secondary time */
-  text-align: left;
-}
-.ap-time-loading {
-  font-size: 11.5px;
-  color: #92a7a4;
-  animation: pulseBrand 1.5s infinite;
-}
-
-/* Playback Controls Row */
-.ap-ctrl-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  direction: ltr; /* Keeps [Rewind 10s] on left, [Play] in center, [Forward 10s] on right */
-  gap: 28px;
-  margin: 14px 0 10px;
-}
-.ap-step-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: #c2d5d1;
-  cursor: pointer;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ap-step-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(78, 205, 196, 0.4);
-  transform: scale(1.08);
-}
-.ap-step-btn:active {
-  transform: scale(0.92);
-}
-.ap-step-btn .i {
-  width: 28px !important;
-  height: 28px !important;
-}
-.ap-main-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: none;
-  background: #4ecdc4;
-  color: #08211e;
-  cursor: pointer;
-  box-shadow: 0 4px 18px rgba(78, 205, 196, 0.35);
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-.ap-main-play:hover {
-  background: #5fe1d8;
-  transform: scale(1.06);
-  box-shadow: 0 6px 22px rgba(78, 205, 196, 0.55);
-}
-.ap-main-play:active {
-  transform: scale(0.94);
-}
-.ap-main-play .i {
-  width: 24px;
-  height: 24px;
-}
-
-/* Footer Bar: Requirement 6 (Speed Chevron) & Volume Control */
-.ap-footer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  direction: ltr; /* Keeps speed pill left, volume controls right */
-}
-
-/* Requirement 6: Speed Pill with Chevron Down Indicator */
-.ap-speed-wrapper {
-  position: relative;
-}
-.ap-speed-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e7f1ee;
-  font-size: 13px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-}
-.ap-speed-pill:hover,
-.ap-speed-pill[aria-expanded="true"] {
-  background: rgba(78, 205, 196, 0.12);
-  border-color: rgba(78, 205, 196, 0.4);
-  color: #4ecdc4;
-}
-.ap-speed-chevron {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  stroke-width: 2.2px;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ap-speed-pill[aria-expanded="true"] .ap-speed-chevron {
-  transform: rotate(180deg);
-}
-
-.ap-speed-menu {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  inset-inline-start: 0;
-  background: #14221f;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  padding: 10px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 175px;
-  z-index: 25;
-}
-.ap-speed-adjust-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  direction: ltr;
-}
-.ap-speed-step {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  user-select: none;
-}
-.ap-speed-step:hover {
-  background: rgba(78, 205, 196, 0.2);
-  border-color: #4ecdc4;
-  color: #4ecdc4;
-}
-.ap-speed-step:active {
-  transform: scale(0.92);
-}
-.ap-speed-display {
-  font-size: 15px;
-  font-weight: 700;
-  color: #4ecdc4;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.5px;
-}
-.ap-speed-slider-wrap {
-  width: 100%;
-}
-.ap-speed-slider {
-  width: 100%;
-  height: 20px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent !important;
-  cursor: pointer;
-  outline: none;
-  margin: 0;
-  padding: 0;
-}
-.ap-speed-slider::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(to right, #4ecdc4 var(--spd-fill, 20%), rgba(255, 255, 255, 0.16) var(--spd-fill, 20%));
-}
-.ap-speed-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #4ecdc4;
-  margin-top: -5px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-  transition: transform 0.12s ease;
-}
-.ap-speed-slider:hover::-webkit-slider-thumb {
-  transform: scale(1.2);
-}
-.ap-speed-presets {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  direction: ltr;
-}
-.ap-speed-opt {
-  display: block;
-  width: 100%;
-  text-align: center;
-  padding: 5px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #92a7a4;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.12s ease;
-}
-.ap-speed-opt:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-.ap-speed-opt.active {
-  background: rgba(78, 205, 196, 0.2);
-  border-color: rgba(78, 205, 196, 0.4);
-  color: #4ecdc4;
-  font-weight: 700;
-}
-.ap-vol-percent {
-  font-size: 11px;
-  font-weight: 700;
-  color: #92a7a4;
-  font-variant-numeric: tabular-nums;
-  min-width: 36px;
-  text-align: center;
-  user-select: none;
-  transition: color 0.15s ease;
-}
-.ap-vol-percent.is-boosted {
-  color: #4ecdc4;
-  font-weight: 800;
-}
-
-/* Volume Control: Sleek, Elegant, Slim 4px Track */
-.ap-volume-box {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  direction: ltr; /* Volume 0 on left, 100% on right */
-  height: 34px;
-}
-.ap-vol-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: #92a7a4;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-.ap-vol-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-.ap-vol-btn .i {
-  width: 18px;
-  height: 18px;
-}
-.ap-vol-slider-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 32px;
-  width: 85px;
-}
-.ap-vol-slider {
-  width: 100%;
-  height: 24px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent !important; /* Prevents any blocky background */
-  cursor: pointer;
-  outline: none;
-  margin: 0;
-  padding: 0;
-}
-/* Webkit Slider Track: Slim, sleek 4px rounded line */
-.ap-vol-slider::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(to right, #4ecdc4 var(--vol-fill, 80%), rgba(255, 255, 255, 0.16) var(--vol-fill, 80%));
-}
-/* Webkit Slider Thumb: Small, delicate 13px circle */
-.ap-vol-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #4ecdc4;
-  margin-top: -4.5px; /* Centers 13px thumb on 4px track */
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-  transition: transform 0.12s ease;
-}
-.ap-vol-slider:hover::-webkit-slider-thumb,
-.ap-vol-slider:active::-webkit-slider-thumb {
-  transform: scale(1.25);
-  box-shadow: 0 0 8px rgba(78, 205, 196, 0.6);
-}
-.ap-vol-slider::-moz-range-track {
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-}
-.ap-vol-slider::-moz-range-progress {
-  height: 4px;
-  border-radius: 999px;
-  background: #4ecdc4;
-}
-.ap-vol-slider::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #4ecdc4;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-  transition: transform 0.12s ease;
-}
-
-/* Wave Animation inside mini pill */
-.ap-waves {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  height: 18px;
-  width: 20px;
-  flex: none;
-}
-.ap-waves span {
-  display: inline-block;
-  width: 3px;
-  background: #4ecdc4;
-  border-radius: 2px;
-  height: 5px;
-  transition: height 0.2s ease;
-}
-.audio-player.is-playing .ap-waves span:nth-child(1) { animation: waveAnim 0.9s ease-in-out infinite 0.1s; }
-.audio-player.is-playing .ap-waves span:nth-child(2) { animation: waveAnim 0.9s ease-in-out infinite 0.3s; }
-.audio-player.is-playing .ap-waves span:nth-child(3) { animation: waveAnim 0.9s ease-in-out infinite 0.15s; }
-.audio-player.is-playing .ap-waves span:nth-child(4) { animation: waveAnim 0.9s ease-in-out infinite 0.4s; }
-
-@keyframes waveAnim {
-  0%, 100% { height: 4px; }
-  50% { height: 18px; }
-}
-
-/* Mobile responsive adaptations */
-@media (max-width: 640px) {
-  .audio-player {
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    width: calc(100vw - 16px);
-  }
-  .ap-card {
-    padding: 14px 16px;
-  }
-  .ap-title {
-    font-size: 14.5px;
-  }
-  .ap-vol-slider-wrap {
-    width: 65px;
-  }
-  .ap-ctrl-row {
-    gap: 22px;
-  }
-  .ap-step-btn {
-    width: 44px;
-    height: 44px;
-  }
-  .ap-main-play {
-    width: 54px;
-    height: 54px;
-  }
-  .ap-fallback-actions {
-    flex-direction: column-reverse;
-    gap: 8px;
-  }
-  .ap-action-btn {
-    width: 100%;
-  }
-}
-
-/* Layout padding compensation when audio player is active */
-body.has-audio-player main {
-  padding-bottom: 140px !important;
-}
-body.has-audio-player.audio-minimized main {
-  padding-bottom: 75px !important;
-}
-body.has-audio-player .back-to-top {
-  bottom: calc(145px + env(safe-area-inset-bottom, 0px));
-}
-body.has-audio-player.audio-minimized .back-to-top {
-  bottom: calc(75px + env(safe-area-inset-bottom, 0px));
 }
 
 /* ==========================================================================
@@ -3819,6 +2580,233 @@ body.has-audio-player.audio-minimized .back-to-top {
   }
 }
 
+
+/* ==========================================================================
+   UI Polish Pack: Compact Header, Clear Resource Hierarchy, Alert Notes,
+   Anti-CLS Skeletons, 40px+ Mobile Touch Targets & Light/Dark Contrast
+   ========================================================================== */
+
+/* Compact, above-the-fold Header spacing */
+.mast { padding-top: 22px; }
+.adhkar-bar { height: 34px; margin-block: 10px 6px; }
+.stats {
+  margin-top: 8px;
+  gap: 6px 10px;
+  align-items: center;
+}
+.term-progress {
+  margin-block: 6px 10px;
+}
+.seg { margin-top: 12px; }
+.srow { margin-top: 10px; }
+.weeknav { margin-top: 12px; }
+
+/* Resource Chip Visual Separation: Available stands out, unavailable recedes */
+a.chip,
+button.chip.admin-chip-filled {
+  background: var(--soft);
+  color: var(--soft-ink);
+  border-color: color-mix(in srgb, var(--brand) 28%, transparent);
+  font-weight: 700;
+}
+button.chip.off {
+  background: transparent;
+  color: var(--mute-soft);
+  border: 1px dashed var(--line2);
+  font-weight: 500;
+  opacity: 0.62;
+  font-size: 12px;
+  height: 32px;
+  padding-inline: 10px;
+}
+button.chip.off:hover {
+  opacity: 0.9;
+  color: var(--mute);
+  background: color-mix(in srgb, var(--surface) 92%, var(--line));
+}
+[data-theme="dark"] button.chip.off {
+  color: #7c9390;
+  border-color: #263a37;
+  opacity: 0.68;
+}
+
+/* Smart Warm Alert Notes Box (هام / تأجيل / امتحان / كويز...) */
+.lec-notes {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line2));
+  border-inline-start: 3.5px solid var(--brand);
+  background: color-mix(in srgb, var(--soft) 70%, var(--surface));
+}
+.lec-notes.is-alert {
+  background: #fff8eb;
+  border-color: #f0cfa0;
+  border-inline-start-color: #d97706;
+  color: #4a2a04;
+}
+.lec-notes.is-alert .lec-notes-icon,
+.lec-notes.is-alert .lec-notes-label {
+  color: #b45309;
+}
+.lec-notes.is-alert .lec-notes-text {
+  color: #4a2a04;
+}
+.lec-notes.is-alert .lec-notes-text a {
+  color: #92400e;
+}
+[data-theme="dark"] .lec-notes.is-alert {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.34);
+  border-inline-start-color: #f59e0b;
+  color: #fef3c7;
+}
+[data-theme="dark"] .lec-notes.is-alert .lec-notes-icon,
+[data-theme="dark"] .lec-notes.is-alert .lec-notes-label {
+  color: #fbbf24;
+}
+[data-theme="dark"] .lec-notes.is-alert .lec-notes-text {
+  color: #fde68a;
+}
+[data-theme="dark"] .lec-notes.is-alert .lec-notes-text a {
+  color: #fcd34d;
+}
+
+/* Skeleton matching real .lec card dimensions to eliminate Layout Shift */
+.skel-wrap {
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-top: 8px;
+}
+.skel-card {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  min-height: 152px;
+  padding: 16px 20px;
+}
+.skel-card:first-child { border-top: 0; }
+.skel-card::before { width: 3px; background: var(--line2); }
+.skel-chips { flex-wrap: wrap; margin-top: 14px; }
+.skel-chip { width: 96px; height: 36px; }
+
+/* Consistent Light/Dark Contrast for Admin Controls, Inputs, Popover & Announcement Banner */
+.lec-inline-input {
+  background: var(--surface);
+  border: 1px dashed color-mix(in srgb, var(--brand) 70%, var(--line2));
+  color: var(--ink);
+}
+[data-theme="dark"] .lec-inline-input {
+  background: #0f1918;
+  border-color: rgba(92, 189, 179, 0.55);
+  color: #eaf4f1;
+}
+[data-theme="dark"] .lec-inline-input::placeholder {
+  color: #7c9693;
+}
+.admin-chip-menu {
+  background: var(--surface-raised);
+  border-color: var(--line2);
+  color: var(--ink);
+}
+[data-theme="dark"] .admin-chip-menu {
+  background: #162321;
+  border-color: #2f4642;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .announcement-banner {
+  background: rgba(92, 189, 179, 0.12);
+  border-color: rgba(92, 189, 179, 0.5);
+  color: #edf7f5;
+}
+[data-theme="dark"] .admin-bar {
+  background: rgba(92, 189, 179, 0.1);
+  border-color: rgba(92, 189, 179, 0.55);
+}
+[data-theme="dark"] .chip.admin-chip-empty {
+  color: #8be0d6;
+  border-color: rgba(92, 189, 179, 0.5);
+  background: rgba(92, 189, 179, 0.08);
+}
+
+/* Comfortable Mobile Header & >= 40px Touch Targets */
+@media (max-width: 640px) {
+  .mast { padding-top: 12px; }
+  .mast-row { gap: 8px; }
+  .adhkar-bar { height: 30px; margin-block: 8px 6px; }
+  .adhkar-item { font-size: 12px; }
+  .stats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    padding-bottom: 2px;
+  }
+  .stats::-webkit-scrollbar { display: none; }
+  .stats > span:not(.stat-today-pill):not(.stat-term-item):not(.stat-live-item) {
+    opacity: 0.45;
+  }
+  .stat-today-pill { font-size: 11px; padding: 2px 7px; }
+  .stat-term-item { font-size: 11px; }
+  .stat-live-item { font-size: 11px; }
+  .term-progress { height: 4.5px; margin-block: 5px 8px; }
+  .seg { margin-top: 8px; }
+  .seg button { height: 38px; font-size: 13px; }
+  .srow { margin-top: 8px; }
+  .weeknav { margin-top: 8px; }
+
+  /* Ensure comfortable >= 40px tap targets on all interactive buttons */
+  .icon-btn,
+  .icon-btn.sm,
+  .fav-btn,
+  .btn,
+  .chip,
+  .admin-bar .btn,
+  .admin-upload-btn,
+  .announcement-edit-btn {
+    min-height: 40px;
+  }
+  .icon-btn,
+  .icon-btn.sm,
+  .fav-btn {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  .lec-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lec-admin-acts {
+    gap: 8px;
+    margin-inline-start: 0;
+  }
+  .res { gap: 8px; }
+  .chip {
+    height: auto;
+    min-height: 40px;
+    padding-inline: 12px;
+    font-size: 12.5px;
+  }
+  button.chip.off {
+    height: auto;
+    min-height: 40px;
+    font-size: 12px;
+  }
+  .lec-inline-input {
+    height: 42px;
+    font-size: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4102,189 +3090,31 @@ body.has-audio-player.audio-minimized .back-to-top {
     <span id="resultsCount" aria-live="polite">جارٍ التحميل…</span>
   </div>
 
-  <!-- Realistic Skeleton Loader -->
+  <!-- Realistic Skeleton Loader (Matches real .lec card height to minimize CLS) -->
   <div id="loading" class="skel-wrap" role="status" aria-label="جارٍ تحميل المحاضرات">
     <div class="skel-card">
-      <div class="skel-head">
-        <div class="skel-line skel-tag"></div>
-        <div class="skel-line skel-btn"></div>
-      </div>
+      <div class="skel-head"><div class="skel-line skel-tag"></div><div class="skel-line skel-btn"></div></div>
       <div class="skel-line skel-title"></div>
       <div class="skel-line skel-meta"></div>
-      <div class="skel-chips">
-        <div class="skel-line skel-chip"></div>
-        <div class="skel-line skel-chip"></div>
-      </div>
+      <div class="skel-chips"><div class="skel-line skel-chip"></div><div class="skel-line skel-chip"></div><div class="skel-line skel-chip"></div></div>
     </div>
     <div class="skel-card">
-      <div class="skel-head">
-        <div class="skel-line skel-tag"></div>
-        <div class="skel-line skel-btn"></div>
-      </div>
-      <div class="skel-line skel-title"></div>
+      <div class="skel-head"><div class="skel-line skel-tag"></div><div class="skel-line skel-btn"></div></div>
+      <div class="skel-line skel-title" style="width:54%;"></div>
       <div class="skel-line skel-meta"></div>
-      <div class="skel-chips">
-        <div class="skel-line skel-chip"></div>
-        <div class="skel-line skel-chip"></div>
-      </div>
+      <div class="skel-chips"><div class="skel-line skel-chip"></div><div class="skel-line skel-chip"></div></div>
+    </div>
+    <div class="skel-card">
+      <div class="skel-head"><div class="skel-line skel-tag"></div><div class="skel-line skel-btn"></div></div>
+      <div class="skel-line skel-title" style="width:76%;"></div>
+      <div class="skel-line skel-meta"></div>
+      <div class="skel-chips"><div class="skel-line skel-chip"></div><div class="skel-line skel-chip"></div><div class="skel-line skel-chip"></div></div>
     </div>
   </div>
 
   <!-- Content Container with Screen Reader Live Updates -->
   <div id="content" aria-live="polite"></div>
 </main>
-
-<!-- Floating Mini Audio Player (Docked Bottom Center) -->
-<div id="audioPlayer" class="audio-player" role="region" aria-label="مشغل الصوت المدمج" style="display:none;">
-  <!-- Hidden HTML5 Audio Element -->
-  <audio id="globalAudio" preload="auto"></audio>
-  
-  <!-- Minimized Bar (Visible when .minimized) -->
-  <div class="ap-mini" id="apMini">
-    <div class="ap-mini-info" id="apMiniInfo" title="انقر لتوسيع المشغل" role="button" tabindex="0" aria-label="توسيع المشغل">
-      <div class="ap-waves" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="ap-mini-text">
-        <span class="ap-mini-title" id="apMiniTitle">—</span>
-      </div>
-    </div>
-    <div class="ap-mini-acts">
-      <button type="button" class="ap-btn ap-btn-play" id="apMiniPlayBtn" aria-label="تشغيل / إيقاف مؤقت">
-        <svg class="i"><use href="#i-play"/></svg>
-      </button>
-      <button type="button" class="ap-btn" id="apExpandBtn" title="توسيع المشغل" aria-label="توسيع مشغل الصوت">
-        <svg class="i"><use href="#i-chevron-up"/></svg>
-      </button>
-      <button type="button" class="ap-btn ap-close" id="apMiniCloseBtn" title="إغلاق المشغل" aria-label="إغلاق مشغل الصوت">
-        <svg class="i"><use href="#i-x"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Full / Standard Expanded Player Card -->
-  <div class="ap-card" id="apCard">
-    <!-- Top Header: Mixed Layout (Left: Info, Right: Controls Toolbar) -->
-    <div class="ap-header">
-      <div class="ap-meta-group">
-        <div class="ap-title-row">
-          <h3 class="ap-title" id="apTitle" dir="auto">Obstetrics &amp; Gynecology</h3>
-          <span class="ap-badge" id="apTypeBadge" dir="auto">نظري</span>
-        </div>
-        <p class="ap-subtitle" id="apSubtitle" dir="auto">الإسبوع 1 • الإثنين</p>
-      </div>
-
-      <div class="ap-toolbar" role="toolbar" aria-label="أدوات المشغل">
-        <!-- 1. Chevron Minimize -->
-        <button type="button" class="ap-tool-btn" id="apMinBtn" title="تصغير المشغل" aria-label="تصغير المشغل">
-          <svg class="i"><use href="#i-chevron-down"/></svg>
-        </button>
-        <!-- 2. Download -->
-        <a class="ap-tool-btn" id="apDlLink" href="#" download title="تنزيل الملف للجهاز" aria-label="تنزيل الريكورد">
-          <svg class="i"><use href="#i-download"/></svg>
-        </a>
-        <!-- 2.5 Link Audio File -->
-        <button type="button" class="ap-tool-btn" id="apLinkBtn" title="ربط ملف الريكورد المحمل من جهازك" aria-label="ربط الريكورد المحمل">
-          <svg class="i"><use href="#i-link"/></svg>
-        </button>
-        <!-- 3. Share -->
-        <button type="button" class="ap-tool-btn" id="apShareBtn" title="مشاركة رابط المحاضرة" aria-label="مشاركة المحاضرة">
-          <svg class="i"><use href="#i-share"/></svg>
-        </button>
-        <!-- 4. Bookmark (Outline unified) -->
-        <button type="button" class="ap-tool-btn" id="apBookmarkBtn" title="حفظ علامة عند الوقت الحالي" aria-label="حفظ علامة عند الوقت الحالي">
-          <svg class="i" id="apBookmarkIcon"><use href="#i-bookmark"/></svg>
-        </button>
-        <!-- 5. Close -->
-        <button type="button" class="ap-tool-btn ap-close" id="apCloseBtn" title="إغلاق المشغل" aria-label="إغلاق المشغل">
-          <svg class="i"><use href="#i-x"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Active Playing State -->
-    <div class="ap-active-body" id="apActiveBody">
-      <!-- Resume Banner (Requirement 3: Positioned above waveform to eliminate overlap, with clock icon) -->
-      <div class="ap-resume-banner" id="apBookmarkIndicator" style="display:none;">
-        <button type="button" class="ap-resume-jump-btn" id="apJumpBookmarkBtn" title="الاستئناف من نقطة التوقف المحفوظة">
-          <svg class="i ap-resume-icon" aria-hidden="true"><use href="#i-clock"/></svg>
-          <span>استئناف من <strong id="apBookmarkTime">00:00</strong></span>
-        </button>
-        <button type="button" class="ap-resume-del-btn" id="apDelBookmarkBtn" title="حذف نقطة التوقف" aria-label="حذف نقطة التوقف">
-          <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
-        </button>
-      </div>
-
-      <!-- Waveform Progress Scrubber -->
-      <div class="ap-waveform-wrap" id="apWaveformWrap" title="انقر أو اسحب للتقديم والتأخير">
-        <div class="ap-waveform" id="apWaveform"></div>
-        <div class="ap-bookmark-pin" id="apBookmarkPin" style="display:none;" title="علامة حفظ - انقر للرجوع إليها"></div>
-      </div>
-
-      <!-- Time Display Row -->
-      <div class="ap-time-row">
-        <span class="ap-time current" id="apCurrentTime">00:00</span>
-        <span class="ap-time total" id="apDuration">
-          <span id="apTimeLoading" class="ap-time-loading">جارٍ التحميل…</span>
-          <span id="apTimeText" style="display:none;">00:00</span>
-        </span>
-      </div>
-
-      <!-- Main Controls: Left = Rewind 10s (يرجع 10ث), Center = Play, Right = Forward 10s (يقدم 10ث) -->
-      <div class="ap-ctrl-row">
-        <button type="button" class="ap-step-btn" id="apRewindBtn" title="تأخير 10 ثوانٍ" aria-label="تأخير 10 ثوانٍ">
-          <svg class="i"><use href="#i-forward-10"/></svg>
-        </button>
-
-        <button type="button" class="ap-main-play" id="apPlayBtn" aria-label="تشغيل أو إيقاف مؤقت">
-          <svg class="i" id="apPlayIcon"><use href="#i-play"/></svg>
-        </button>
-
-        <button type="button" class="ap-step-btn" id="apForwardBtn" title="تقديم 10 ثوانٍ" aria-label="تقديم 10 ثوانٍ">
-          <svg class="i"><use href="#i-replay-10"/></svg>
-        </button>
-      </div>
-
-      <!-- Footer Bar: Speed Pill (Left) & Volume Control with 400% Booster (Right) -->
-      <div class="ap-footer-bar">
-        <div class="ap-speed-wrapper">
-          <button type="button" class="ap-speed-pill" id="apSpeedBtn" title="سرعة التشغيل" aria-label="سرعة التشغيل 1x" aria-haspopup="menu" aria-expanded="false">
-            <span id="apSpeedLabel">1x</span>
-            <svg class="ap-speed-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="ap-speed-menu" id="apSpeedMenu" style="display:none;" role="menu" aria-label="خيارات سرعة التشغيل">
-            <div class="ap-speed-adjust-row">
-              <button type="button" class="ap-speed-step" id="apSpeedMinus" title="تقليل السرعة 0.1" aria-label="تقليل السرعة 0.1">−</button>
-              <div class="ap-speed-display" id="apSpeedValDisplay">1.0×</div>
-              <button type="button" class="ap-speed-step" id="apSpeedPlus" title="زيادة السرعة 0.1" aria-label="زيادة السرعة 0.1">+</button>
-            </div>
-            <div class="ap-speed-slider-wrap">
-              <input type="range" id="apSpeedSlider" min="0.5" max="3" step="0.1" value="1" class="ap-speed-slider" title="مؤشر سرعة التشغيل من 0.5 إلى 3" aria-label="مؤشر سرعة التشغيل">
-            </div>
-            <div class="ap-speed-presets">
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="1">1×</button>
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="1.2">1.2×</button>
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="1.5">1.5×</button>
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="1.8">1.8×</button>
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="2">2×</button>
-              <button type="button" class="ap-speed-opt speed-preset" data-spd="2.5">2.5×</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="ap-volume-box">
-          <button type="button" class="ap-vol-btn" id="apMuteBtn" title="كتم / تشغيل الصوت" aria-label="كتم الصوت">
-            <svg class="i" id="apMuteIcon"><use href="#i-volume-2"/></svg>
-          </button>
-          <div class="ap-vol-slider-wrap">
-            <input type="range" id="apVolume" class="ap-vol-slider" min="0" max="1" step="0.05" value="1" title="مستوى الصوت" aria-label="مستوى الصوت">
-          </div>
-          <span id="apVolPercent" class="ap-vol-percent" title="نسبة الصوت ومضاعف الصوت">100%</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- Floating Back To Top Button (Fade + Slide, Fixed Bottom Right) -->
 <button id="backToTop" class="back-to-top" aria-label="الرجوع لأعلى الصفحة" title="الرجوع لأعلى">
@@ -4293,27 +3123,6 @@ body.has-audio-player.audio-minimized .back-to-top {
 
 <!-- Accessible Live Toast Message -->
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<!-- Persistent Audio Link Bottom Sheet (حل مشكلة التنزيل التلقائي والربط الفوري) -->
-<div id="audioLinkSheet" class="audio-link-sheet" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="linkSheetTitle">
-  <div class="audio-link-sheet-content">
-    <div class="audio-link-sheet-header">
-      <span class="audio-link-sheet-icon">⬇️</span>
-      <div class="audio-link-sheet-text">
-        <h4 id="linkSheetTitle">جارٍ تنزيل الريكورد على جهازك…</h4>
-        <p id="linkSheetDesc">بمجرد اكتمال التنزيل في هاتفك، اضغط الزر أدناه لاختيار الملف لربطه وتشغيله دون نت للأبد:</p>
-      </div>
-      <button type="button" class="audio-link-sheet-close" id="linkSheetCloseBtn" aria-label="إغلاق">✕</button>
-    </div>
-    <div class="audio-link-sheet-actions">
-      <button type="button" class="btn" id="linkSheetActionBtn">
-        <svg class="i"><use href="#i-link"/></svg>
-        <span>🔗 اضغط هنا لربط الملف المحمل بالموقع</span>
-      </button>
-    </div>
-  </div>
-</div>
-
 
 <!-- Admin Login Modal (GitHub Personal Access Token) -->
 <div id="adminAuthModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
@@ -6250,7 +5059,7 @@ function cardHTML(it, ctx = '', showBook = true) {
       </div>
     </div>
     <div class="res">
-      ${CONFIG.RES.map(r => resChipHTML(it, r, ctx)).join('')}
+      ${[...CONFIG.RES].sort((a, b) => Number(isUrl(it[b.k])) - Number(isUrl(it[a.k]))).map(r => resChipHTML(it, r, ctx)).join('')}
       
       <!-- 👇 زرار الفلاش كاردز الجديد 👇 -->
       ${it.flashcards ? `
@@ -6277,15 +5086,16 @@ function cardHTML(it, ctx = '', showBook = true) {
         </div>
       </div>
     ` : ''}
-    ${it.notes ? `
-      <div class="lec-notes">
-        <svg class="lec-notes-icon" aria-hidden="true"><use href="#i-notes"/></svg>
+    ${it.notes ? (() => {
+      const isAlertNote = /(هام|مهم|تأجيل|اتأجل|امتحان|كويز|ميدتيرم|فاينال|تنبيه|إلغاء|الغاء|تعديل|موعد)/.test(it.notes);
+      return `<div class="lec-notes${isAlertNote ? ' is-alert' : ''}">
+        <svg class="lec-notes-icon" aria-hidden="true"><use href="#${isAlertNote ? 'i-alert' : 'i-notes'}"/></svg>
         <div class="lec-notes-body">
-          <span class="lec-notes-label">ملاحظة:</span>
+          <span class="lec-notes-label">${isAlertNote ? 'تنبيه:' : 'ملاحظة:'}</span>
           <span class="lec-notes-text">${formatNotes(it.notes)}</span>
         </div>
-      </div>
-    ` : ''}
+      </div>`;
+    })() : ''}
   </article>`;
 }
 
@@ -7064,8 +5874,7 @@ function renderCore(scrollToTop = false) {
   else if (st.view === 'subject') renderSubjects();
   else if (st.view === 'favs') renderFavs();
 
-  if (typeof AudioPlayer !== 'undefined') AudioPlayer.updateChips();
-  if (typeof refreshSavedAudioBadges === 'function') refreshSavedAudioBadges();
+
 
   if (scrollToTop) toTop();
 }
@@ -7427,873 +6236,6 @@ if ($('refreshBtn')) {
   };
 }
 
-// ==========================================================================
-// IndexedDB Engine for Offline Audio Recordings (Problem 2)
-// ==========================================================================
-const audioDB = {
-  dbName: 'pt_recordings_store',
-  storeName: 'recordings',
-  _db: null,
-
-  async getDB() {
-    if (this._db) return this._db;
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(this.dbName, 1);
-      req.onupgradeneeded = e => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(this.storeName)) {
-          db.createObjectStore(this.storeName, { keyPath: 'url' });
-        }
-      };
-      req.onsuccess = () => {
-        this._db = req.result;
-        resolve(this._db);
-      };
-      req.onerror = () => reject(req.error);
-    });
-  },
-
-  async get(url) {
-    if (!url) return null;
-    try {
-      const db = await this.getDB();
-      return new Promise(resolve => {
-        const tx = db.transaction(this.storeName, 'readonly');
-        const store = tx.objectStore(this.storeName);
-        const req = store.get(url);
-        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (_) {
-      return null;
-    }
-  },
-
-  async has(url) {
-    if (!url) return false;
-    try {
-      const db = await this.getDB();
-      return new Promise(resolve => {
-        const tx = db.transaction(this.storeName, 'readonly');
-        const store = tx.objectStore(this.storeName);
-        const req = store.getKey(url);
-        req.onsuccess = () => resolve(req.result !== undefined);
-        req.onerror = () => resolve(false);
-      });
-    } catch (_) {
-      return false;
-    }
-  },
-
-  async save(url, blob, meta = {}) {
-    if (!url || !blob) return;
-    try {
-      const db = await this.getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(this.storeName, 'readwrite');
-        const store = tx.objectStore(this.storeName);
-        const item = {
-          url,
-          blob,
-          size: blob.size,
-          title: meta.title || '',
-          type: meta.type || '',
-          id: meta.id || '',
-          savedAt: Date.now()
-        };
-        const req = store.put(item);
-        req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
-      });
-    } catch (err) {
-      console.warn('audioDB save notice:', err);
-    }
-  },
-
-  async getAllKeys() {
-    try {
-      const db = await this.getDB();
-      return new Promise(resolve => {
-        const tx = db.transaction(this.storeName, 'readonly');
-        const store = tx.objectStore(this.storeName);
-        const req = store.getAllKeys();
-        req.onsuccess = () => resolve(new Set(req.result || []));
-        req.onerror = () => resolve(new Set());
-      });
-    } catch (_) {
-      return new Set();
-    }
-  }
-};
-
-// ==========================================================================
-// Academic Audio Player Engine (Active & Fallback UX)
-// ==========================================================================
-const AudioPlayer = {
-  el: null,
-  audio: null,
-  currentTrack: null,
-  speeds: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
-  currentSpeed: 1,
-  isSeeking: false,
-  waveBars: [],
-  totalBars: 38,
-
-  // Organic heights for 38 waveform bars matching academic recording aesthetics
-  waveHeights: [
-    26, 34, 46, 52, 42, 36, 50, 62, 48, 32, 
-    24, 28, 42, 56, 68, 64, 52, 38, 28, 22, 
-    26, 32, 40, 52, 58, 48, 36, 26, 20, 24, 
-    36, 54, 62, 58, 46, 60, 68, 52
-  ],
-
-  currentGain: 1,
-
-  init() {
-    this.el = $('audioPlayer');
-    this.audio = $('globalAudio');
-    if (!this.el || !this.audio) return;
-
-    // Build Waveform Bars
-    this.buildWaveform();
-
-    // Load initial speed preference
-    const savedSpeed = parseFloat(localStorage.getItem('pt_audio_speed') || '1');
-    this.currentSpeed = (!isNaN(savedSpeed) && savedSpeed >= 0.5 && savedSpeed <= 3) ? (Math.round(savedSpeed * 10) / 10) : 1;
-    this.updateSpeedUI();
-
-    // Load Volume Settings (Direct clean audio output)
-    const savedVol = parseFloat(localStorage.getItem('pt_audio_vol') || '1');
-    this.audio.volume = (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) ? savedVol : 1;
-    this.audio.muted = false;
-    this.updateVolumeUI();
-
-    // Audio Element Event Listeners
-    this.audio.addEventListener('play', () => this.onPlayStateChange(true));
-    this.audio.addEventListener('pause', () => this.onPlayStateChange(false));
-    this.audio.addEventListener('ended', () => {
-      this.onPlayStateChange(false);
-      this.updateProgress(0, this.audio.duration || 0);
-    });
-    this.audio.addEventListener('timeupdate', () => {
-      if (!this.isSeeking) {
-        this.updateProgress(this.audio.currentTime, this.audio.duration);
-      }
-      this.updateBufferedProgress();
-    });
-    this.audio.addEventListener('progress', () => {
-      this.updateBufferedProgress();
-    });
-    this.audio.addEventListener('loadedmetadata', () => {
-      const dur = this.audio.duration;
-      if (!isNaN(dur) && dur > 0) {
-        if ($('apTimeLoading')) $('apTimeLoading').style.display = 'none';
-        if ($('apTimeText')) {
-          $('apTimeText').textContent = formatAudioTime(dur);
-          $('apTimeText').style.display = 'inline';
-        }
-      }
-      this.updateProgress(this.audio.currentTime, dur);
-      this.updateBookmarkUI();
-    });
-    this.audio.addEventListener('waiting', () => {
-      if ($('apTimeLoading') && isNaN(this.audio.duration)) {
-        $('apTimeLoading').style.display = 'inline';
-        if ($('apTimeText')) $('apTimeText').style.display = 'none';
-      }
-    });
-    this.audio.addEventListener('error', (e) => {
-      console.warn('Audio playback error:', e);
-      if (!navigator.onLine) {
-        if (this.currentTrack) {
-          promptLocalAudioFile(
-            this.currentTrack.url,
-            this.currentTrack.title,
-            this.currentTrack.type,
-            this.currentTrack.ctx,
-            this.currentTrack.dl,
-            this.currentTrack.id
-          );
-        } else {
-          toast('تعذّر تشغيل الريكورد دون اتصال — تأكد من حفظه مسبقاً');
-        }
-      } else {
-        toast('تعذّر تشغيل الملف الصوتي');
-      }
-      this.onPlayStateChange(false);
-    });
-
-    // Waveform Click & Scrubbing (RTL: progress fills from right to left)
-    const waveWrap = $('apWaveformWrap');
-    if (waveWrap) {
-      const handleWaveSeek = (e) => {
-        const dur = this.audio.duration;
-        if (isNaN(dur) || dur <= 0) return;
-        const rect = waveWrap.getBoundingClientRect();
-        // In RTL, 0 is at rect.right, 1 is at rect.left
-        const xFromRight = rect.right - e.clientX;
-        const pct = Math.max(0, Math.min(1, xFromRight / rect.width));
-        this.audio.currentTime = pct * dur;
-        this.updateProgress(this.audio.currentTime, dur);
-      };
-
-      let isDragging = false;
-      waveWrap.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        this.isSeeking = true;
-        waveWrap.setPointerCapture?.(e.pointerId);
-        handleWaveSeek(e);
-      });
-      waveWrap.addEventListener('pointermove', (e) => {
-        if (isDragging) {
-          handleWaveSeek(e);
-        }
-      });
-      const endDrag = (e) => {
-        if (isDragging) {
-          isDragging = false;
-          this.isSeeking = false;
-          try { waveWrap.releasePointerCapture?.(e.pointerId); } catch (_) {}
-        }
-      };
-      waveWrap.addEventListener('pointerup', endDrag);
-      waveWrap.addEventListener('pointercancel', endDrag);
-    }
-
-    // Playback and Nav Buttons
-    $('apPlayBtn')?.addEventListener('click', () => this.togglePlay());
-    $('apMiniPlayBtn')?.addEventListener('click', () => this.togglePlay());
-    $('apRewindBtn')?.addEventListener('click', () => this.seekRelative(-10));
-    $('apForwardBtn')?.addEventListener('click', () => this.seekRelative(10));
-
-    // Bookmark Actions (حفظ واستئناف علامات الحفظ)
-    $('apBookmarkBtn')?.addEventListener('click', () => {
-      if (!this.currentTrack) return;
-      const curr = this.audio?.currentTime || 0;
-      const bm = this.saveBookmark(this.currentTrack, curr);
-      if (bm) {
-        this.updateBookmarkUI();
-        toast(`تم حفظ علامة عند ${bm.formatted} 🔖`);
-      }
-    });
-
-    $('apJumpBookmarkBtn')?.addEventListener('click', () => {
-      this.jumpToBookmark();
-    });
-
-    $('apBookmarkPin')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.jumpToBookmark();
-    });
-
-    $('apDelBookmarkBtn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.deleteBookmark(this.currentTrack);
-      this.updateBookmarkUI();
-      toast('تم حذف علامة الحفظ');
-    });
-
-    // Speed Controls with 0.1 Increments, Slider & Presets (Problem 3)
-    const speedBtn = $('apSpeedBtn');
-    const speedMenu = $('apSpeedMenu');
-    if (speedBtn && speedMenu) {
-      speedBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = speedMenu.style.display === 'flex';
-        speedMenu.style.display = isOpen ? 'none' : 'flex';
-        speedBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-      });
-
-      // − button: decrement speed by 0.1
-      $('apSpeedMinus')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.setSpeed(this.currentSpeed - 0.1);
-      });
-
-      // + button: increment speed by 0.1
-      $('apSpeedPlus')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.setSpeed(this.currentSpeed + 0.1);
-      });
-
-      // Slider: 0.5 to 3 with step 0.1
-      $('apSpeedSlider')?.addEventListener('input', (e) => {
-        e.stopPropagation();
-        const val = parseFloat(e.target.value);
-        if (!isNaN(val)) this.setSpeed(val);
-      });
-
-      // Presets (1x, 1.2x, 1.5x, 1.8x, 2x, 2.5x)
-      speedMenu.querySelectorAll('.speed-preset').forEach(opt => {
-        opt.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const spd = parseFloat(opt.dataset.spd);
-          if (!isNaN(spd)) this.setSpeed(spd);
-          speedMenu.style.display = 'none';
-          speedBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (speedMenu.style.display === 'flex' && !speedBtn.contains(e.target) && !speedMenu.contains(e.target)) {
-          speedMenu.style.display = 'none';
-          speedBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    // Share Button (Requirement 1: Toolbar Actions)
-    $('apShareBtn')?.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      if (!this.currentTrack) return;
-      const shareData = {
-        title: this.currentTrack.title || 'تسجيل المحاضرة',
-        text: `${this.currentTrack.title || 'محاضرة'} - ${this.currentTrack.ctx || 'بوابة العلاج الطبيعي'}`,
-        url: this.currentTrack.url || window.location.href
-      };
-      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-        try {
-          await navigator.share(shareData);
-          return;
-        } catch (_) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareData.url);
-        toast('تم نسخ رابط المحاضرة بنجاح 📋');
-      } catch (_) {
-        toast('رابط المحاضرة جاهز للمشاركة');
-      }
-    });
-
-    $('apMinBtn')?.addEventListener('click', () => this.minimize());
-    $('apExpandBtn')?.addEventListener('click', () => this.expand());
-    $('apMiniInfo')?.addEventListener('click', () => this.expand());
-    $('apMiniInfo')?.addEventListener('keydown', (e) => {
-      if (e.code === 'Enter' || e.code === 'Space') {
-        e.preventDefault();
-        this.expand();
-      }
-    });
-    $('apCloseBtn')?.addEventListener('click', () => this.close());
-    $('apLinkBtn')?.addEventListener('click', () => {
-      if (this.currentTrack) {
-        swPrecacheAudio(this.currentTrack.url);
-        toast('جارٍ حفظ الريكورد للاستماع دون اتصال…');
-      }
-    });
-    $('apMiniCloseBtn')?.addEventListener('click', () => this.close());
-
-    // Volume & Mute Controls
-    $('apMuteBtn')?.addEventListener('click', () => this.toggleMute());
-    $('apVolume')?.addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      if (this.audio) {
-        this.audio.volume = Math.max(0, Math.min(1, val));
-        this.audio.muted = false;
-      }
-      this.updateVolumeUI();
-      try { localStorage.setItem('pt_audio_vol', String(val)); } catch (_) {}
-    });
-
-    // Global Keyboard Shortcuts
-    document.addEventListener('keydown', (e) => {
-      const tag = (document.activeElement?.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable) return;
-      if (!this.el || this.el.style.display === 'none') return;
-
-      if (e.code === 'Space') {
-        e.preventDefault();
-        this.togglePlay();
-      } else if (e.code === 'KeyB') {
-        e.preventDefault();
-        if (this.currentTrack) {
-          const curr = this.audio?.currentTime || 0;
-          const bm = this.saveBookmark(this.currentTrack, curr);
-          if (bm) {
-            this.updateBookmarkUI();
-            toast(`تم حفظ علامة عند ${bm.formatted} 🔖`);
-          }
-        }
-      } else if (e.code === 'ArrowRight') {
-        e.preventDefault();
-        this.seekRelative(10); // Forward +10s (matching right button)
-      } else if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        this.seekRelative(-10); // Rewind -10s (matching left button)
-      } else if (e.code === 'Escape') {
-        if (!this.el.classList.contains('minimized')) {
-          this.minimize();
-        }
-      }
-    });
-  },
-
-  buildWaveform() {
-    const container = $('apWaveform');
-    if (!container) return;
-    container.innerHTML = '';
-    this.waveBars = [];
-
-    // Create 38 bars with varying heights
-    for (let i = 0; i < this.totalBars; i++) {
-      const bar = document.createElement('div');
-      bar.className = 'ap-wave-bar';
-      const h = this.waveHeights[i % this.waveHeights.length];
-      bar.style.height = `${h}%`;
-      container.appendChild(bar);
-      this.waveBars.push(bar);
-    }
-  },
-
-  play(track) {
-    if (!this.el || !this.audio) return;
-    this.currentTrack = track;
-
-    // Update metadata
-    if ($('apTitle')) $('apTitle').textContent = track.title || 'تسجيل المحاضرة';
-    if ($('apMiniTitle')) $('apMiniTitle').textContent = track.title || 'تسجيل المحاضرة';
-    if ($('apSubtitle')) $('apSubtitle').textContent = track.ctx || track.type || 'محاضرات الفرقة الرابعة';
-
-    // Type Badge
-    const badge = $('apTypeBadge');
-    if (badge) {
-      const typeText = track.type || 'نظري';
-      badge.textContent = typeText;
-      badge.setAttribute('data-type', typeText);
-      const tm = typeMeta(typeText);
-      if (tm) {
-        badge.style.background = `rgba(var(${tm.v}), 0.16)`;
-        badge.style.color = `var(${tm.v})`;
-        badge.style.borderColor = `rgba(var(${tm.v}), 0.28)`;
-      }
-    }
-
-    // Direct and external links
-    const dlLink = track.dl || getDirectDownloadUrl(track.url) || '#';
-    const driveUrl = track.url || '#';
-
-    if ($('apExtLink')) $('apExtLink').href = driveUrl;
-    if ($('apDlLink')) {
-      $('apDlLink').href = dlLink;
-      $('apDlLink').onclick = (e) => {
-        e.preventDefault();
-        if (!this.currentTrack) return;
-        const a = document.createElement('a');
-        a.href     = dlLink;
-        a.download = (this.currentTrack.title || 'تسجيل') + '.mp3';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 1000);
-        swPrecacheAudio(this.currentTrack.url);
-        toast('⬇️ جارٍ التنزيل… الريكورد سيعمل دون اتصال تلقائياً');
-      };
-    }
-
-    // Reset progress UI
-    if ($('apCurrentTime')) $('apCurrentTime').textContent = '00:00';
-    if ($('apTimeLoading')) $('apTimeLoading').style.display = 'inline';
-    if ($('apTimeText')) $('apTimeText').style.display = 'none';
-    this.updateWaveformProgress(0);
-    this.updateBookmarkUI();
-
-    // Show Player & Expand
-    this.el.style.display = 'block';
-    document.body.classList.add('has-audio-player');
-    this.expand();
-
-
-
-    // Problem 3: Load speed saved specifically for this audio record (pt_speed_${audioId})
-    const audioId = this.getAudioId(track);
-    const savedSpeed = parseFloat(localStorage.getItem('pt_speed_' + audioId) || localStorage.getItem('pt_audio_speed') || '1');
-    this.setSpeed(savedSpeed, false);
-
-    // Set Audio Source and Play (supports offline blob URL or remote stream)
-    const streamUrl = track.streamUrl || getAudioStreamUrl(track.url);
-    if (this.audio.src !== streamUrl) {
-      this.audio.src = streamUrl;
-      this.audio.load();
-    }
-    this.audio.playbackRate = this.currentSpeed;
-    this.audio.muted = false;
-    if (this.audio.volume === 0) {
-      this.audio.volume = 1;
-    }
-    this.updateVolumeUI();
-
-    const playPromise = this.audio.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(err => {
-        console.warn('Audio direct play notice:', err);
-      });
-    }
-
-    // Native MediaSession
-    if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: track.title || 'تسجيل المحاضرة',
-          artist: track.type || 'العلاج الطبيعي',
-          album: track.ctx || 'محاضرات الفرقة الرابعة'
-        });
-        navigator.mediaSession.setActionHandler('play', () => this.togglePlay());
-        navigator.mediaSession.setActionHandler('pause', () => this.togglePlay());
-        navigator.mediaSession.setActionHandler('seekbackward', () => this.seekRelative(-10));
-        navigator.mediaSession.setActionHandler('seekforward', () => this.seekRelative(10));
-      } catch (_) {}
-    }
-
-    this.updateChips();
-
-    // Auto-trigger Telegram-style background precache if online and not yet saved
-    if (navigator.onLine && track && track.url && typeof swPrecacheAudio === 'function') {
-      swPrecacheAudio(track.url);
-    }
-    const existingBm = this.getBookmark(track);
-    if (existingBm && typeof existingBm.time === 'number' && existingBm.time > 0) {
-      toast(`تشغيل: ${track.title} • علامة محفوظة عند ${existingBm.formatted} 🔖`);
-    } else {
-      toast(`تشغيل المحاضرة: ${track.title}`);
-    }
-  },
-
-  togglePlay() {
-    if (!this.audio) return;
-    if (this.audio.paused) {
-      this.audio.play().catch(e => {
-        console.warn('Playback error on user click:', e);
-        toast('تعذّر تشغيل الملف');
-      });
-    } else {
-      this.audio.pause();
-    }
-  },
-
-  seekRelative(secs) {
-    if (!this.audio) return;
-    const dur = this.audio.duration;
-    if (!isNaN(dur) && dur > 0) {
-      this.audio.currentTime = Math.max(0, Math.min(dur, this.audio.currentTime + secs));
-    } else {
-      this.audio.currentTime = Math.max(0, this.audio.currentTime + secs);
-    }
-    this.updateProgress(this.audio.currentTime, dur);
-  },
-
-  getAudioId(track) {
-    if (!track) return 'default';
-    if (track.id) return track.id;
-    if (track.title) return encodeURIComponent(track.title).replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 40);
-    if (track.url) {
-      const parts = track.url.split('/');
-      return parts[parts.length - 1].replace(/\.[^/.]+$/, '');
-    }
-    return 'default';
-  },
-
-  setSpeed(spd, saveForRecord = true) {
-    spd = Math.round(Math.max(0.5, Math.min(3, spd)) * 10) / 10;
-    this.currentSpeed = spd;
-    if (this.audio) {
-      this.audio.playbackRate = spd;
-    }
-    this.updateSpeedUI();
-
-    if (saveForRecord) {
-      try {
-        localStorage.setItem('pt_audio_speed', String(spd));
-        if (this.currentTrack) {
-          const audioId = this.getAudioId(this.currentTrack);
-          localStorage.setItem('pt_speed_' + audioId, String(spd));
-        }
-      } catch (_) {}
-    }
-  },
-
-  updateSpeedUI() {
-    if ($('apSpeedLabel')) $('apSpeedLabel').textContent = `${this.currentSpeed}x`;
-    if ($('apSpeedBtn')) $('apSpeedBtn').setAttribute('aria-label', `سرعة التشغيل ${this.currentSpeed}x`);
-    if ($('apSpeedValDisplay')) $('apSpeedValDisplay').textContent = `${this.currentSpeed}×`;
-
-    const slider = $('apSpeedSlider');
-    if (slider) {
-      slider.value = this.currentSpeed;
-      const pct = Math.round(((this.currentSpeed - 0.5) / 2.5) * 100);
-      slider.style.setProperty('--spd-fill', `${pct}%`);
-    }
-
-    const speedMenu = $('apSpeedMenu');
-    if (speedMenu) {
-      speedMenu.querySelectorAll('.speed-preset').forEach(opt => {
-        const val = parseFloat(opt.dataset.spd);
-        opt.classList.toggle('active', Math.abs(val - this.currentSpeed) < 0.05);
-      });
-    }
-  },
-
-  toggleMute() {
-    if (!this.audio) return;
-    this.audio.muted = !this.audio.muted;
-    this.updateVolumeUI();
-  },
-
-  updateVolumeUI() {
-    if (!this.audio) return;
-    const isMuted = this.audio.muted || this.audio.volume === 0;
-    const iconHref = isMuted ? '#i-volume-x' : '#i-volume-2';
-    $('apMuteIcon')?.querySelector('use')?.setAttribute('href', iconHref);
-
-    const slider = $('apVolume');
-    const label = $('apVolPercent');
-    const currentVal = isMuted ? 0 : this.audio.volume;
-    const pct = Math.round(currentVal * 100);
-
-    if (slider) {
-      slider.value = currentVal;
-      slider.style.setProperty('--vol-fill', `${pct}%`);
-      slider.style.background = 'transparent';
-    }
-    if (label) {
-      label.textContent = `${pct}%`;
-      label.classList.toggle('is-boosted', pct > 90);
-    }
-  },
-
-  updateProgress(curr, dur) {
-    if (!$('apCurrentTime')) return;
-    $('apCurrentTime').textContent = formatAudioTime(curr);
-
-    if (isNaN(dur) || dur <= 0) {
-      if ($('apTimeLoading')) $('apTimeLoading').style.display = 'inline';
-      if ($('apTimeText')) $('apTimeText').style.display = 'none';
-      this.updateWaveformProgress(0);
-    } else {
-      if ($('apTimeLoading')) $('apTimeLoading').style.display = 'none';
-      if ($('apTimeText')) {
-        $('apTimeText').textContent = formatAudioTime(dur);
-        $('apTimeText').style.display = 'inline';
-      }
-      const pct = Math.max(0, Math.min(1, curr / dur));
-      this.updateWaveformProgress(pct);
-
-      // Reposition pin on waveform if not positioned yet
-      const pin = $('apBookmarkPin');
-      if (pin && this.currentTrack) {
-        const bm = this.getBookmark(this.currentTrack);
-        if (bm && typeof bm.time === 'number') {
-          const bmPct = Math.max(0, Math.min(1, bm.time / dur));
-          pin.style.right = `${bmPct * 100}%`;
-          pin.style.display = 'flex';
-          pin.title = `علامة حفظ عند ${bm.formatted} - انقر للرجوع إليها`;
-        }
-      }
-    }
-  },
-
-  updateBufferedProgress() {
-    if (!this.audio || !this.waveBars || this.waveBars.length === 0) return;
-    const dur = this.audio.duration;
-    if (isNaN(dur) || dur <= 0) return;
-
-    let maxBuffered = 0;
-    const b = this.audio.buffered;
-    if (b && b.length > 0) {
-      for (let i = 0; i < b.length; i++) {
-        if (b.start(i) <= this.audio.currentTime && b.end(i) >= this.audio.currentTime) {
-          maxBuffered = Math.max(maxBuffered, b.end(i));
-        } else if (b.end(i) > maxBuffered) {
-          maxBuffered = b.end(i);
-        }
-      }
-    }
-
-    const bufferedPct = Math.max(0, Math.min(1, maxBuffered / dur));
-    const bufferedCount = Math.round(bufferedPct * this.totalBars);
-    const activeCount = Math.round(Math.max(0, Math.min(1, this.audio.currentTime / dur)) * this.totalBars);
-
-    for (let i = 0; i < this.totalBars; i++) {
-      if (i < activeCount) {
-        this.waveBars[i].className = 'ap-wave-bar active';
-      } else if (i < bufferedCount) {
-        this.waveBars[i].className = 'ap-wave-bar buffered';
-      } else {
-        this.waveBars[i].className = 'ap-wave-bar';
-      }
-    }
-  },
-
-  updateWaveformProgress(pct) {
-    this.updateBufferedProgress();
-  },
-
-  onPlayStateChange(isPlaying) {
-    this.el.classList.toggle('is-playing', isPlaying);
-    const playIconHref = isPlaying ? '#i-pause' : '#i-play';
-    $('apPlayIcon')?.querySelector('use')?.setAttribute('href', playIconHref);
-    $('apMiniPlayBtn')?.querySelector('use')?.setAttribute('href', playIconHref);
-    this.updateChips();
-  },
-
-  isPaused() {
-    return !this.audio || this.audio.paused;
-  },
-
-  minimize() {
-    if (!this.el) return;
-    this.el.classList.add('minimized');
-    document.body.classList.add('audio-minimized');
-  },
-
-  expand() {
-    if (!this.el) return;
-    this.el.classList.remove('minimized');
-    document.body.classList.remove('audio-minimized');
-  },
-
-  close() {
-    if (!this.audio || !this.el) return;
-    this.audio.pause();
-    this.audio.removeAttribute('src');
-    this.audio.load();
-    this.el.style.display = 'none';
-    this.el.classList.remove('is-playing', 'minimized');
-    document.body.classList.remove('has-audio-player', 'audio-minimized');
-    this.currentTrack = null;
-    this.updateBookmarkUI();
-    this.updateChips();
-  },
-
-  updateChips() {
-    const currentUrl = this.currentTrack?.url;
-    const isPlaying = !this.isPaused() && Boolean(currentUrl);
-    document.querySelectorAll('.chip-split[data-audio-url]').forEach(chip => {
-      const match = chip.dataset.audioUrl === currentUrl;
-      chip.classList.toggle('is-playing', match && isPlaying);
-    });
-  },
-
-  // ==========================================
-  // Local Bookmarks Management (علامات الحفظ)
-  // ==========================================
-  getBookmarks() {
-    try {
-      const data = localStorage.getItem('pt_lecture_bookmarks');
-      return data ? JSON.parse(data) : {};
-    } catch (_) {
-      return {};
-    }
-  },
-
-  getTrackKey(track) {
-    if (!track) return '';
-    return track.url || track.title || '';
-  },
-
-  getBookmark(track) {
-    const key = this.getTrackKey(track);
-    if (!key) return null;
-    const bookmarks = this.getBookmarks();
-    return bookmarks[key] || null;
-  },
-
-  saveBookmark(track, time) {
-    const key = this.getTrackKey(track);
-    if (!key || isNaN(time) || time < 0) return null;
-    const bookmarks = this.getBookmarks();
-    const formatted = formatAudioTime(time);
-    const bm = {
-      time: Math.round(time * 10) / 10,
-      formatted,
-      title: track.title || '',
-      updatedAt: Date.now()
-    };
-    bookmarks[key] = bm;
-    try {
-      localStorage.setItem('pt_lecture_bookmarks', JSON.stringify(bookmarks));
-    } catch (e) {
-      console.warn('LocalStorage bookmark save failed:', e);
-    }
-    return bm;
-  },
-
-  deleteBookmark(track) {
-    const key = this.getTrackKey(track);
-    if (!key) return false;
-    const bookmarks = this.getBookmarks();
-    if (bookmarks[key]) {
-      delete bookmarks[key];
-      try {
-        localStorage.setItem('pt_lecture_bookmarks', JSON.stringify(bookmarks));
-      } catch (_) {}
-      return true;
-    }
-    return false;
-  },
-
-  updateBookmarkUI() {
-    const btn = $('apBookmarkBtn');
-    const iconUse = $('apBookmarkIcon')?.querySelector('use');
-    const pin = $('apBookmarkPin');
-    const indicator = $('apBookmarkIndicator');
-    const timeLabel = $('apBookmarkTime');
-
-    if (!this.currentTrack) {
-      if (btn) {
-        btn.classList.remove('has-bookmark');
-        btn.title = 'حفظ علامة عند الوقت الحالي';
-      }
-      if (iconUse) iconUse.setAttribute('href', '#i-bookmark');
-      if (pin) pin.style.display = 'none';
-      if (indicator) indicator.style.display = 'none';
-      return;
-    }
-
-    const bm = this.getBookmark(this.currentTrack);
-    if (bm && typeof bm.time === 'number' && bm.time >= 0) {
-      if (btn) {
-        btn.classList.add('has-bookmark');
-        btn.title = `تحديث علامة الحفظ (محفوظة عند ${bm.formatted})`;
-      }
-      if (indicator) indicator.style.display = 'flex';
-      if (timeLabel) timeLabel.textContent = bm.formatted;
-
-      // Position pin on waveform if duration is known
-      const dur = this.audio ? this.audio.duration : 0;
-      if (pin) {
-        if (!isNaN(dur) && dur > 0) {
-          const pct = Math.max(0, Math.min(1, bm.time / dur));
-          pin.style.right = `${pct * 100}%`;
-          pin.style.display = 'flex';
-          pin.title = `نقطة توقف محفوظة عند ${bm.formatted} - انقر للرجوع إليها`;
-        } else {
-          pin.style.display = 'none';
-        }
-      }
-    } else {
-      if (btn) {
-        btn.classList.remove('has-bookmark');
-        btn.title = 'حفظ علامة عند الوقت الحالي';
-      }
-      if (iconUse) iconUse.setAttribute('href', '#i-bookmark');
-      if (pin) pin.style.display = 'none';
-      if (indicator) indicator.style.display = 'none';
-    }
-  },
-
-  jumpToBookmark() {
-    if (!this.currentTrack || !this.audio) return;
-    const bm = this.getBookmark(this.currentTrack);
-    if (!bm || typeof bm.time !== 'number') return;
-    this.audio.currentTime = bm.time;
-    if (this.audio.paused) {
-      this.audio.play().catch(() => {});
-    }
-    this.updateProgress(bm.time, this.audio.duration);
-    toast(`تم الاستئناف من علامة الحفظ (${bm.formatted}) 🔖`);
-  }
-};
-
 // Delegated Content Actions (Copy & Unavailable & Retries & Next Class Goto & Audio Play)
 document.addEventListener('click', e => {
   // 🎧 Problem 2: Listen to Audio (.chip-split-main)
@@ -8599,12 +6541,7 @@ if (!ALL.length) {
 updateLastSyncDisplay();
 
 render(false);
-AudioPlayer.init();
-if (typeof window.requestIdleCallback === 'function') {
-  window.requestIdleCallback(() => { if (typeof refreshSavedAudioBadges === 'function') refreshSavedAudioBadges(); }, { timeout: 2000 });
-} else {
-  setTimeout(() => { if (typeof refreshSavedAudioBadges === 'function') refreshSavedAudioBadges(); }, 300);
-}
+// Unused audio player removed for faster mobile load
 
 // 1. Immediately refresh fresh data from source on page load in the background (silent)
 loadAll(true, { silent: true });

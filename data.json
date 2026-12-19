@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:57:59.173Z",
+  "updatedAt": "2026-12-19T18:58:10.489Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -36,6 +36,9 @@
     },
     "Dermatology": {
       "نظري": "./files/week-books/book-mxus039s--.pdf"
+    },
+    "General Surgery & Burns": {
+      "نظري": "https://drive.google.com/file/d/15Za2l8kf-mtKUN26v7JihnMuKW0cbVXu/view?usp=drive_link"
     }
   },
   "lectures": [
@@ -2534,7 +2537,7 @@
       "bookBreakdown": "",
       "slides": "",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-08/transcript-mxus598i-L8---Normal-and-Abnormal-Puerperium.pdf",
       "quiz": "./files/week-08/quiz-mxus50kl-L8---Normal--Abnormal-Puerperium.pdf",
       "notes": "",
       "flashcards": ""

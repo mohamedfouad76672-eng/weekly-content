@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T20:22:03.260Z",
+  "updatedAt": "2026-12-20T20:28:43.921Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -58,7 +58,7 @@
       "slides": "./files/week-01/slides-mxwa2z20-Week-1---Sheets.pdf",
       "summary": "https://mega.nz/file/2T5gWB7Y#aDpCy7evFthKZ9VIM0S0YcgZYeAHKw4lOe3k6aE4fu8",
       "transcript": "./files/week-01/transcript-mxwakuu0-L1---Basic-considerations-for-Surgery-and-burns-.pdf",
-      "quiz": "https://mega.nz/file/reJWHKqA#-ndokGYwvNBxI7iemhaixEI1xkC3OhsEndFbX2JU-Vs",
+      "quiz": "./files/week-01/quiz-mxwatdfm-L1---SB-Sheets.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -398,7 +398,7 @@
       "slides": "./files/week-02/slides-mxwa2z23-Week2---Post-Surgery-and-Burn-Complications.pdf",
       "summary": "https://mega.nz/file/3XBghLSL#H7sktrot7mlQ5t9WWioYOnXe4_ZjZ-4jbz05V9Vw23g",
       "transcript": "./files/week-02/transcript-mxwakuu2-L2---Post-surgery-and-burn-complications.pdf",
-      "quiz": "https://mega.nz/file/7To0CBYA#bpdwFnVnadf0EiFwPi3E9BURXAejYpbgGddC8W2g-Y8",
+      "quiz": "./files/week-02/quiz-mxwatdfp-L2---Post-operative-complications-and-post-burn-.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -738,7 +738,7 @@
       "slides": "./files/week-03/slides-mxwa2z26-L3---Pain--UAS.pdf",
       "summary": "https://mega.nz/file/mDR3iAhR#Wca57-1AORMkONtQYCCh_2NXJX9pseu7f3iaCbcOjfY",
       "transcript": "./files/week-03/transcript-mxwakuu6-L3---Pain--UAS.pdf",
-      "quiz": "https://mega.nz/file/GTRkAJiZ#YXIdx6WrUwMryPGthwRyrLvvUjKcX8Eq3pXiPMRu0v4",
+      "quiz": "./files/week-03/quiz-mxwatdfu-L3---Pain-and-UAS.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -1078,7 +1078,7 @@
       "slides": "./files/week-04/slides-mxwa31qh-Week-4---Cancer--Hand-Burn.pdf",
       "summary": "https://mega.nz/file/fbZmjQoA#UiQ3WWEoIB7HcW8JKB8E71mf8kqqTumCGwfh0p0yH2U",
       "transcript": "./files/week-04/transcript-mxwakw9g-L4---Cancer--Hand-Burn.pdf",
-      "quiz": "https://mega.nz/file/HHJwUI7I#kDQrAvETI6Vb-1a0YhYLFZVwdaujLWZiVa6ktL0-6IE",
+      "quiz": "./files/week-04/quiz-mxwatefq-L4---Cancer--Hand-Burn.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -1418,7 +1418,7 @@
       "slides": "./files/week-05/slides-mxwa33b7-Week-5---Appendectomy--Pediatric-burn.pdf",
       "summary": "https://mega.nz/file/fXRUjDYY#PX2CGFAgjzI1R93ZULVkvW7QJ5r6ID6mbPBQQjoEAdw",
       "transcript": "./files/week-05/transcript-mxwakxig-Week-5---Appendectomy--Pediatric-burn.pdf",
-      "quiz": "https://mega.nz/file/GShGFawZ#vRIqo4FGEAVwiDNFBVEP_aksme8y055NmfMhzjeES6k",
+      "quiz": "./files/week-05/quiz-mxwateir-L5---Pediatric-Burn--Appendectomy.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Appendectomy.json"
     },
@@ -1758,7 +1758,7 @@
       "slides": "./files/week-06/slides-mxwa353j-Week-6---HTS--Thyroidectomy.pdf",
       "summary": "https://mega.nz/folder/qXIiTYhZ#F1m8mmH0WCjOsQWlfI5mWQ",
       "transcript": "./files/week-06/transcript-mxwakxp4-Week-6---HTS--Thyroidectomy.pdf",
-      "quiz": "https://mega.nz/file/TSoHEZ5C#QPHrpEBMKeJDwwLX8W_XCon5gxtq4lz296xtX9xokJE",
+      "quiz": "./files/week-06/quiz-mxwatejw-L6---HTS--Thyroidectomy.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/Hypertrophic_Scar_(HTS)_%E2%80%94_Comprehensive_Clinical_Guide.json"
     },
@@ -2098,7 +2098,7 @@
       "slides": "./files/week-07/slides-mxwa36r7-Week-7---Hernia--Skin-graft.pdf",
       "summary": "https://mega.nz/folder/7K5VCLYQ#DMAWacQAclG1VuCw_xFepg",
       "transcript": "./files/week-07/transcript-mxwakya9-Week-7---Hernia--Skin-graft.pdf",
-      "quiz": "https://mega.nz/folder/yb4VnIJS#OEX0QL1j4Aj8tlG8qZu4rQ",
+      "quiz": "./files/week-07/quiz-mxwatew9-Week-7---Hernia--Skin-graft.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2438,7 +2438,7 @@
       "slides": "./files/week-08/slides-mxwa376q-Week-8---Flexor-tendon-rehab--Prostatectomy.pdf",
       "summary": "https://mega.nz/folder/jLYVFT7I#3dzTzaDa9rH4uXmltCFXxQ",
       "transcript": "./files/week-08/transcript-mxwakyil-Week-8---Flexor-tendon-rehab--Prostatectomy.pdf",
-      "quiz": "https://mega.nz/folder/jKpQ3SqC#Ch_-NUUbdWkrLHGpAXjq2g",
+      "quiz": "./files/week-08/quiz-mxwathjy-Week-8---Flexor-tendon-rehab--Prostatectomy.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2778,7 +2778,7 @@
       "slides": "./files/week-09/slides-mxwa3cnv-Week-9---Management-of-face-and-neck-burns--Mast.pdf",
       "summary": "https://mega.nz/folder/WLYinQwK#E0C6RDtTHh0UY5ZZMPoB-A",
       "transcript": "./files/week-09/transcript-mxwakzaa-Week-9---Management-of-face-and-neck-burns--Mast.pdf",
-      "quiz": "https://mega.nz/folder/7ThTUKAZ#6M_lXV36qwhzGwBIrt4m_g",
+      "quiz": "./files/week-09/quiz-mxwatjcx-Week-9---Management-of-face-and-neck-burns--Mast.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3118,7 +3118,7 @@
       "slides": "./files/week-10/slides-mxwa3exv-Week-10---Gait-training--Lymphedema.pdf",
       "summary": "https://mega.nz/folder/ODZGQJZB#In0fi8Im9wPS1mXQQ-0_Gw",
       "transcript": "./files/week-10/transcript-mxwakwhb-Week-10---Gait-training--Lymphedema.pdf",
-      "quiz": "https://mega.nz/folder/7OJkEDqJ#wLavh0U00tYPMob7xGIMlA",
+      "quiz": "./files/week-10/quiz-mxwatjlo-Week-10---Gait-training--Lymphedema.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3458,7 +3458,7 @@
       "slides": "./files/week-11/slides-mxwa3gvg-Week-11---kidney-transplantation--urinary-incont.pdf",
       "summary": "https://mega.nz/folder/7HQWgQwK#t9bbymAyVyNQYVwaVuXDUw",
       "transcript": "./files/week-11/transcript-mxwakwoi-Week-11---kidney-transplantation--urinary-incont.pdf",
-      "quiz": "https://mega.nz/folder/aKIwybID#ACVr3QBtklh-1sLvY-bEUQ",
+      "quiz": "./files/week-11/quiz-mxwatkw0-Week-11---kidney-transplantation--urinary-incont.pdf",
       "notes": "",
       "flashcards": ""
     },

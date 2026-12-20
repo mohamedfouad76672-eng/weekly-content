@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T20:08:43.236Z",
+  "updatedAt": "2026-12-20T20:22:03.260Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -57,7 +57,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-01/slides-mxwa2z20-Week-1---Sheets.pdf",
       "summary": "https://mega.nz/file/2T5gWB7Y#aDpCy7evFthKZ9VIM0S0YcgZYeAHKw4lOe3k6aE4fu8",
-      "transcript": "./files/week-01/transcript-mxunxk9z-L1---Basic-considerations-for-Surgery-and-burns-.pdf",
+      "transcript": "./files/week-01/transcript-mxwakuu0-L1---Basic-considerations-for-Surgery-and-burns-.pdf",
       "quiz": "https://mega.nz/file/reJWHKqA#-ndokGYwvNBxI7iemhaixEI1xkC3OhsEndFbX2JU-Vs",
       "notes": "",
       "flashcards": ""
@@ -397,7 +397,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-02/slides-mxwa2z23-Week2---Post-Surgery-and-Burn-Complications.pdf",
       "summary": "https://mega.nz/file/3XBghLSL#H7sktrot7mlQ5t9WWioYOnXe4_ZjZ-4jbz05V9Vw23g",
-      "transcript": "https://mega.nz/file/vO4QCKQb#Kiq2KIQ1REeYTD7n95xnZIqD92YI4N4xxvppe3QdcFo",
+      "transcript": "./files/week-02/transcript-mxwakuu2-L2---Post-surgery-and-burn-complications.pdf",
       "quiz": "https://mega.nz/file/7To0CBYA#bpdwFnVnadf0EiFwPi3E9BURXAejYpbgGddC8W2g-Y8",
       "notes": "",
       "flashcards": ""
@@ -737,7 +737,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-03/slides-mxwa2z26-L3---Pain--UAS.pdf",
       "summary": "https://mega.nz/file/mDR3iAhR#Wca57-1AORMkONtQYCCh_2NXJX9pseu7f3iaCbcOjfY",
-      "transcript": "https://mega.nz/file/OOpREahI#Pmdt9pbQsY0BgqQfzb2LXjb_7HWQJBqmGciBwzVXlCU",
+      "transcript": "./files/week-03/transcript-mxwakuu6-L3---Pain--UAS.pdf",
       "quiz": "https://mega.nz/file/GTRkAJiZ#YXIdx6WrUwMryPGthwRyrLvvUjKcX8Eq3pXiPMRu0v4",
       "notes": "",
       "flashcards": ""
@@ -1077,7 +1077,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-04/slides-mxwa31qh-Week-4---Cancer--Hand-Burn.pdf",
       "summary": "https://mega.nz/file/fbZmjQoA#UiQ3WWEoIB7HcW8JKB8E71mf8kqqTumCGwfh0p0yH2U",
-      "transcript": "https://mega.nz/file/DCIGBJqL#eyDXXZedgWtFv-JJEpULFI-S25DY1thc1TApMuD4YBM",
+      "transcript": "./files/week-04/transcript-mxwakw9g-L4---Cancer--Hand-Burn.pdf",
       "quiz": "https://mega.nz/file/HHJwUI7I#kDQrAvETI6Vb-1a0YhYLFZVwdaujLWZiVa6ktL0-6IE",
       "notes": "",
       "flashcards": ""
@@ -1417,7 +1417,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-05/slides-mxwa33b7-Week-5---Appendectomy--Pediatric-burn.pdf",
       "summary": "https://mega.nz/file/fXRUjDYY#PX2CGFAgjzI1R93ZULVkvW7QJ5r6ID6mbPBQQjoEAdw",
-      "transcript": "https://mega.nz/folder/vDBjVCib#e6PBPQIMqxu5cbo6wxzaWg",
+      "transcript": "./files/week-05/transcript-mxwakxig-Week-5---Appendectomy--Pediatric-burn.pdf",
       "quiz": "https://mega.nz/file/GShGFawZ#vRIqo4FGEAVwiDNFBVEP_aksme8y055NmfMhzjeES6k",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Appendectomy.json"
@@ -1757,7 +1757,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-06/slides-mxwa353j-Week-6---HTS--Thyroidectomy.pdf",
       "summary": "https://mega.nz/folder/qXIiTYhZ#F1m8mmH0WCjOsQWlfI5mWQ",
-      "transcript": "https://mega.nz/folder/PXo2RK4I#bE-J8mKuPynehLaW_NSxrQ",
+      "transcript": "./files/week-06/transcript-mxwakxp4-Week-6---HTS--Thyroidectomy.pdf",
       "quiz": "https://mega.nz/file/TSoHEZ5C#QPHrpEBMKeJDwwLX8W_XCon5gxtq4lz296xtX9xokJE",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/Hypertrophic_Scar_(HTS)_%E2%80%94_Comprehensive_Clinical_Guide.json"
@@ -2097,7 +2097,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-07/slides-mxwa36r7-Week-7---Hernia--Skin-graft.pdf",
       "summary": "https://mega.nz/folder/7K5VCLYQ#DMAWacQAclG1VuCw_xFepg",
-      "transcript": "https://mega.nz/folder/PahkFSZZ#wbm47hnUe6VtIGI3Q935fA",
+      "transcript": "./files/week-07/transcript-mxwakya9-Week-7---Hernia--Skin-graft.pdf",
       "quiz": "https://mega.nz/folder/yb4VnIJS#OEX0QL1j4Aj8tlG8qZu4rQ",
       "notes": "",
       "flashcards": ""
@@ -2437,7 +2437,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-08/slides-mxwa376q-Week-8---Flexor-tendon-rehab--Prostatectomy.pdf",
       "summary": "https://mega.nz/folder/jLYVFT7I#3dzTzaDa9rH4uXmltCFXxQ",
-      "transcript": "https://mega.nz/folder/KXxywLbI#ojlFfFpGlBNAy8rUWoWNiw",
+      "transcript": "./files/week-08/transcript-mxwakyil-Week-8---Flexor-tendon-rehab--Prostatectomy.pdf",
       "quiz": "https://mega.nz/folder/jKpQ3SqC#Ch_-NUUbdWkrLHGpAXjq2g",
       "notes": "",
       "flashcards": ""
@@ -2777,7 +2777,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-09/slides-mxwa3cnv-Week-9---Management-of-face-and-neck-burns--Mast.pdf",
       "summary": "https://mega.nz/folder/WLYinQwK#E0C6RDtTHh0UY5ZZMPoB-A",
-      "transcript": "",
+      "transcript": "./files/week-09/transcript-mxwakzaa-Week-9---Management-of-face-and-neck-burns--Mast.pdf",
       "quiz": "https://mega.nz/folder/7ThTUKAZ#6M_lXV36qwhzGwBIrt4m_g",
       "notes": "",
       "flashcards": ""
@@ -3117,7 +3117,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-10/slides-mxwa3exv-Week-10---Gait-training--Lymphedema.pdf",
       "summary": "https://mega.nz/folder/ODZGQJZB#In0fi8Im9wPS1mXQQ-0_Gw",
-      "transcript": "https://mega.nz/folder/2TRCDaJR#HlsJIVCZJts1k_OrR9pFoA",
+      "transcript": "./files/week-10/transcript-mxwakwhb-Week-10---Gait-training--Lymphedema.pdf",
       "quiz": "https://mega.nz/folder/7OJkEDqJ#wLavh0U00tYPMob7xGIMlA",
       "notes": "",
       "flashcards": ""
@@ -3457,7 +3457,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-11/slides-mxwa3gvg-Week-11---kidney-transplantation--urinary-incont.pdf",
       "summary": "https://mega.nz/folder/7HQWgQwK#t9bbymAyVyNQYVwaVuXDUw",
-      "transcript": "https://mega.nz/folder/CboT0SgQ#fgB2r0mnXNXFU6jsea_9ig",
+      "transcript": "./files/week-11/transcript-mxwakwoi-Week-11---kidney-transplantation--urinary-incont.pdf",
       "quiz": "https://mega.nz/folder/aKIwybID#ACVr3QBtklh-1sLvY-bEUQ",
       "notes": "",
       "flashcards": ""
@@ -3797,7 +3797,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-12/slides-mxwa3jbp-Week12---Bariatric-Surgeriespdf--Plastic-surgery.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/folder/GCRyHS7Z#dQERoDvvWdMVxpniQc_Ubw",
+      "transcript": "./files/week-12/transcript-mxwakyqj-Week12---Bariatric-Surgeriespdf--Plastic-surgery.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4137,7 +4137,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-13/slides-mxwa3kyx-Week-13---Anorectal-disorderspdf--Vascular-disor.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/folder/begF3SDZ#DBnp87-6YWrtVRbe2rMRkw",
+      "transcript": "./files/week-13/transcript-mxwakxd8-Week-13---Anorectal-disorderspdf--Vascular-disor.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4477,7 +4477,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-14/slides-mxwa3m51-Week-14---Artificial-Intelligence--Head-and-Neck.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-14/transcript-mxwakze8-Week-14---Artificial-Intelligence--Head-and-Neck.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""

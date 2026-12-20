@@ -2807,6 +2807,290 @@ button.chip.off:hover {
   }
 }
 
+
+/* ==========================================================================
+   Bulk Upload Queue Modal (Single-Commit Git Data API)
+   ========================================================================== */
+.admin-modal.xl {
+  width: min(880px, 100%);
+}
+.bulk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--on-brand);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+}
+.btn.ghost .bulk-badge {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.bulk-quick-add {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line2);
+  background: color-mix(in srgb, var(--soft) 45%, var(--surface));
+  display: grid;
+  gap: 10px;
+}
+.bulk-quick-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bulk-quick-grid {
+  display: grid;
+  grid-template-columns: 98px 1.8fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+.bulk-quick-grid .admin-field label {
+  font-size: 11.5px;
+}
+.bulk-quick-grid select {
+  min-height: 38px;
+  font-size: 12.5px;
+  padding: 6px 8px;
+}
+.bulk-dropzone {
+  border: 2px dashed color-mix(in srgb, var(--brand) 55%, var(--line2));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--soft) 30%, var(--bg));
+  padding: 18px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.bulk-dropzone:hover,
+.bulk-dropzone.is-drag-over {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--soft) 75%, var(--surface));
+}
+.bulk-dropzone b {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.bulk-dropzone span {
+  font-size: 12px;
+  color: var(--mute);
+}
+.bulk-queue-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.bulk-queue-list {
+  display: grid;
+  gap: 8px;
+}
+.bulk-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  display: grid;
+  gap: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.bulk-row.is-error {
+  border-color: rgba(220, 38, 38, 0.65);
+  background: rgba(220, 38, 38, 0.05);
+}
+.bulk-row.is-warn {
+  border-color: rgba(217, 119, 6, 0.55);
+}
+.bulk-row.is-ready {
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--line2));
+}
+.bulk-row.is-done {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.06);
+}
+.bulk-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bulk-file-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1;
+}
+.bulk-file-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+.bulk-file-size {
+  font-size: 11.5px;
+  color: var(--mute);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.bulk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bulk-status-pill.ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+[data-theme="dark"] .bulk-status-pill.ok {
+  color: #6ee7b7;
+}
+.bulk-status-pill.warn {
+  background: rgba(217, 119, 6, 0.15);
+  color: #b45309;
+}
+[data-theme="dark"] .bulk-status-pill.warn {
+  color: #fcd34d;
+}
+.bulk-status-pill.err {
+  background: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+}
+[data-theme="dark"] .bulk-status-pill.err {
+  color: #fca5a5;
+}
+.bulk-status-pill.info {
+  background: var(--soft);
+  color: var(--soft-ink);
+}
+.bulk-row-controls {
+  display: grid;
+  grid-template-columns: 92px 1.8fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.bulk-row-controls select {
+  width: 100%;
+  height: 36px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.bulk-row-controls select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--soft);
+  outline: none;
+}
+.bulk-copy-prev-btn {
+  height: 36px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--mute);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.bulk-copy-prev-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--soft);
+}
+.bulk-row-del {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex: none;
+}
+.bulk-row-del:hover {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+}
+.bulk-progress-wrap {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand);
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
+}
+.bulk-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bulk-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.2s ease;
+}
+.bulk-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft-ink);
+}
+.bulk-summary-note {
+  font-size: 12px;
+  color: var(--mute);
+}
+@media (max-width: 720px) {
+  .bulk-quick-grid,
+  .bulk-row-controls {
+    grid-template-columns: 1fr;
+  }
+  .bulk-file-name {
+    max-width: 210px;
+  }
+  .bulk-row-controls select,
+  .bulk-copy-prev-btn {
+    height: 40px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3002,6 +3286,11 @@ button.chip.off:hover {
       <button type="button" id="adminAddLecBtn" class="btn">
         <svg class="i"><use href="#i-plus"/></svg>
         إضافة محاضرة
+      </button>
+      <button type="button" id="adminBulkBtn" class="btn ghost" title="رفع عدة ملفات دفعة واحدة وربطها بدقة في Commit واحد (أسرع وأكثر أماناً)">
+        <svg class="i"><use href="#i-upload"/></svg>
+        رفع مجمّع
+        <span id="adminBulkBadge" class="bulk-badge" hidden>0</span>
       </button>
       <button type="button" id="adminImportSheetBtn" class="btn ghost" title="استيراد كل المحاضرات من Google Sheet القديم وحفظها في data.json على GitHub">
         <svg class="i"><use href="#i-download"/></svg>
@@ -3372,6 +3661,83 @@ button.chip.off:hover {
 
 <input type="file" id="adminBackupPicker" accept=".json,application/json" hidden>
 <input type="file" id="adminBookFilePicker" hidden>
+<!-- Bulk Upload Queue Modal (Zero-Guesswork Manual Assignment + Single-Commit Git Data API) -->
+<div id="bulkUploadModal" class="admin-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bulkUploadTitle">
+  <div class="admin-modal xl">
+    <div class="admin-modal-head">
+      <h3 id="bulkUploadTitle"><svg class="i"><use href="#i-upload"/></svg> رفع مجمّع في Commit واحد</h3>
+      <button type="button" class="icon-btn sm" id="bulkUploadClose" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="admin-modal-body">
+      <p class="admin-hint">
+        مفيش تخمين تلقائي من أسماء الملفات — أنت اللي بتحدد <b>الأسبوع ← المحاضرة ← النوع</b> بدقة 100%. كل الملفات بتترفع <b>بالتوازي</b> وتتحفظ مع <code>data.json</code> في <b>Commit واحد فقط</b> (أسرع وبدون تعارضات SHA).
+      </p>
+
+      <!-- Method 1: Targeted Pick (Exact destination selected first) -->
+      <div class="bulk-quick-add">
+        <div class="bulk-quick-title">
+          <svg class="i" style="width:15px;height:15px;"><use href="#i-plus"/></svg>
+          <span>طريقة 1: حدّد المكان الأول ثم اختر الملف (الأدق)</span>
+        </div>
+        <div class="bulk-quick-grid">
+          <div class="admin-field">
+            <label for="bulkQuickWeek">الأسبوع</label>
+            <select id="bulkQuickWeek"></select>
+          </div>
+          <div class="admin-field">
+            <label for="bulkQuickLec">المحاضرة</label>
+            <select id="bulkQuickLec"></select>
+          </div>
+          <div class="admin-field">
+            <label for="bulkQuickRes">نوع الملف</label>
+            <select id="bulkQuickRes"></select>
+          </div>
+          <button type="button" id="bulkQuickPickBtn" class="admin-upload-btn">
+            <svg class="i"><use href="#i-upload"/></svg>
+            إضافة ملف
+          </button>
+        </div>
+      </div>
+
+      <!-- Method 2: Multi-file Dropzone (Manually assigned in the queue below) -->
+      <div id="bulkDropzone" class="bulk-dropzone" role="button" tabindex="0" aria-label="اسحب عدة ملفات هنا أو اضغط للاختيار">
+        <svg class="i" style="width:24px;height:24px;color:var(--brand);"><use href="#i-upload"/></svg>
+        <b>طريقة 2: اسحب وأفلت عدة ملفات هنا أو اضغط لاختيارها معاً</b>
+        <span>كل ملف هيتضاف في الجدول تحت وتختارله المحاضرة والنوع بنفسك (الحد الأقصى 25 MB للملف الواحد)</span>
+      </div>
+
+      <div id="bulkQueueHeader" class="bulk-queue-header" hidden>
+        <span id="bulkQueueSummary">0 ملف في الطابور</span>
+        <button type="button" id="bulkClearQueueBtn" class="filters-reset-btn">مسح الطابور</button>
+      </div>
+
+      <div id="bulkQueueList" class="bulk-queue-list"></div>
+
+      <div id="bulkProgressWrap" class="bulk-progress-wrap" hidden>
+        <div class="bulk-progress-text">
+          <span id="bulkProgressLabel">جارٍ الرفع…</span>
+          <span id="bulkProgressPct">0%</span>
+        </div>
+        <div class="bulk-progress-track">
+          <div id="bulkProgressFill" class="bulk-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="bulkUploadStatus" class="admin-status-msg" hidden></div>
+    </div>
+    <div class="admin-modal-foot">
+      <button type="button" class="btn ghost" id="bulkUploadCancel">إخفاء (الاحتفاظ بالطابور)</button>
+      <button type="button" class="btn" id="bulkCommitBtn" disabled>
+        <svg class="i"><use href="#i-upload"/></svg>
+        رفع وحفظ الكل في Commit واحد
+      </button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="bulkQuickFilePicker" hidden>
+<input type="file" id="bulkMultiFilePicker" multiple hidden>
+
 
 <div id="adminChipMenu" class="admin-chip-menu" hidden role="menu" aria-label="خيارات الملف">
   <a id="acmOpen" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">
@@ -7835,6 +8201,634 @@ window.AdminPortal = (() => {
         toast(err.message || 'فشل قراءة أو استعادة ملف النسخة الاحتياطية');
       }
     });
+
+    // --- Feature 6: Robust Bulk Upload Queue (Single-Commit GitHub Git Data API) ---
+    const BULK_RES_OPTIONS = [
+      { k: 'slides', l: 'السلايدات (Slides)' },
+      { k: 'summary', l: 'الملخص (Summary)' },
+      { k: 'transcript', l: 'التفريغ (Transcript)' },
+      { k: 'quiz', l: 'بنك الأسئلة (Quiz)' },
+      { k: 'bookBreakdown', l: 'تقسيمة الكتاب' },
+      { k: 'audio', l: 'الريكورد (Audio)' },
+      { k: 'flashcards', l: 'فلاش كاردز (JSON)' }
+    ];
+    const BULK_CONCURRENCY = 3;
+    let bulkQueue = []; // { uid, file, wk, lecId, resKey, status, errorMsg, blobSha, repoPath, relPath }
+    let bulkSeq = 1;
+    let bulkRunning = false;
+
+    const formatBytes = (bytes) => {
+      if (!bytes && bytes !== 0) return '';
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const getLecturesForWeek = (wk) => {
+      const wNum = parseInt(wk, 10);
+      const dayOrder = { sat: 1, sun: 2, mon: 3, tue: 4, wed: 5 };
+      return ALL
+        .filter(x => parseInt(x.wk, 10) === wNum)
+        .sort((a, b) => (dayOrder[a.dayKey] || 9) - (dayOrder[b.dayKey] || 9) || String(a.id).localeCompare(String(b.id)));
+    };
+
+    const formatLectureOptionLabel = (lec) => {
+      const day = lec.day || lec.dayKey || '';
+      const subj = lec.subject || 'بدون اسم';
+      const type = lec.type ? `(${lec.type})` : '';
+      const topic = lec.topic ? ` — ${lec.topic}` : '';
+      return `${day} • ${subj} ${type}${topic}`.trim();
+    };
+
+    const buildDataJsonPayload = (lectures) => ({
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      announcement: SITE_ANNOUNCEMENT || '',
+      directBooks: CONFIG.DIRECT_BOOKS || {},
+      lectures: lectures.map(item => ({
+        id: item.id,
+        wk: parseInt(item.wk, 10) || 1,
+        day: item.day || (CONFIG.DAYS.find(d => d.k === item.dayKey)?.n || ''),
+        dayKey: validateDayKey(item.dayKey || item.day),
+        subject: item.subject || '',
+        topic: item.topic || '',
+        doctor: item.doctor || '',
+        type: item.type || 'نظري',
+        place: item.place || '',
+        time: item.time || '',
+        audio: item.audio || '',
+        bookBreakdown: item.bookBreakdown || '',
+        slides: item.slides || '',
+        summary: item.summary || '',
+        transcript: item.transcript || '',
+        quiz: item.quiz || '',
+        notes: item.notes || '',
+        flashcards: item.flashcards || ''
+      }))
+    });
+
+    const updateBulkBadge = () => {
+      const badge = $('adminBulkBadge');
+      if (!badge) return;
+      const pending = bulkQueue.filter(r => r.status !== 'done').length;
+      badge.hidden = pending === 0;
+      badge.textContent = String(pending);
+    };
+
+    const populateBulkQuickControls = () => {
+      const wkSel = $('bulkQuickWeek');
+      const lecSel = $('bulkQuickLec');
+      const resSel = $('bulkQuickRes');
+      if (!wkSel || !lecSel || !resSel) return;
+
+      if (!wkSel.options.length) {
+        wkSel.innerHTML = Array.from({ length: CONFIG.WEEKS }, (_, i) =>
+          `<option value="${i + 1}">الأسبوع ${i + 1}</option>`
+        ).join('');
+        wkSel.value = String(st.week || 1);
+      }
+      if (!resSel.options.length) {
+        resSel.innerHTML = BULK_RES_OPTIONS.map(o => `<option value="${o.k}">${esc(o.l)}</option>`).join('');
+      }
+      const wkVal = parseInt(wkSel.value, 10) || st.week || 1;
+      const lecs = getLecturesForWeek(wkVal);
+      if (!lecs.length) {
+        lecSel.innerHTML = `<option value="">لا توجد محاضرات في الأسبوع ${wkVal}</option>`;
+      } else {
+        const prevVal = lecSel.value;
+        lecSel.innerHTML = lecs.map(l =>
+          `<option value="${esc(l.id)}">${esc(formatLectureOptionLabel(l))}</option>`
+        ).join('');
+        if (lecs.some(l => l.id === prevVal)) lecSel.value = prevVal;
+      }
+    };
+
+    const validateBulkQueue = () => {
+      const targetCounts = new Map();
+      bulkQueue.forEach(item => {
+        if (item.status === 'done') return;
+        if (item.lecId && item.resKey) {
+          const key = `${item.lecId}::${item.resKey}`;
+          targetCounts.set(key, (targetCounts.get(key) || 0) + 1);
+        }
+      });
+
+      const issues = new Map();
+      let readyCount = 0;
+      let errCount = 0;
+
+      bulkQueue.forEach(item => {
+        if (item.status === 'done') {
+          issues.set(item.uid, { level: 'done', msg: 'تم الرفع ✓' });
+          return;
+        }
+        if (item.status === 'uploading') {
+          issues.set(item.uid, { level: 'info', msg: 'جارٍ الرفع…' });
+          return;
+        }
+        if (item.status === 'error') {
+          errCount++;
+          issues.set(item.uid, { level: 'err', msg: item.errorMsg || 'فشل الرفع' });
+          return;
+        }
+        if (item.file.size > CONFIG.GITHUB.MAX_UPLOAD_BYTES) {
+          errCount++;
+          issues.set(item.uid, { level: 'err', msg: 'أكبر من 25 MB' });
+          return;
+        }
+        if (!item.wk || !item.lecId || !item.resKey) {
+          errCount++;
+          issues.set(item.uid, { level: 'warn', msg: 'ناقص تحديد' });
+          return;
+        }
+        const lec = ALL.find(x => x.id === item.lecId);
+        if (!lec) {
+          errCount++;
+          issues.set(item.uid, { level: 'err', msg: 'محاضرة غير موجودة' });
+          return;
+        }
+        const key = `${item.lecId}::${item.resKey}`;
+        if ((targetCounts.get(key) || 0) > 1) {
+          errCount++;
+          issues.set(item.uid, { level: 'err', msg: 'تكرار نفس الخانة!' });
+          return;
+        }
+        readyCount++;
+        const existingVal = (lec[item.resKey] || '').trim();
+        if (existingVal) {
+          issues.set(item.uid, { level: 'warn', msg: 'سيستبدل ملف حالي' });
+        } else {
+          issues.set(item.uid, { level: 'ok', msg: 'جاهز للرفع ✓' });
+        }
+      });
+
+      return { issues, readyCount, errCount };
+    };
+
+    const renderBulkQueue = () => {
+      const listEl = $('bulkQueueList');
+      const headerEl = $('bulkQueueHeader');
+      const summaryEl = $('bulkQueueSummary');
+      const commitBtn = $('bulkCommitBtn');
+      const clearBtn = $('bulkClearQueueBtn');
+      if (!listEl) return;
+
+      updateBulkBadge();
+      const { issues, readyCount, errCount } = validateBulkQueue();
+
+      if (headerEl) headerEl.hidden = bulkQueue.length === 0;
+      if (clearBtn) clearBtn.disabled = bulkRunning;
+
+      if (!bulkQueue.length) {
+        listEl.innerHTML = '';
+        if (commitBtn) {
+          commitBtn.disabled = true;
+          commitBtn.innerHTML = `<svg class="i"><use href="#i-upload"/></svg> رفع وحفظ الكل في Commit واحد`;
+        }
+        return;
+      }
+
+      const pendingCount = bulkQueue.filter(r => r.status !== 'done').length;
+      if (summaryEl) {
+        const parts = [`${pendingCount} ملف في الانتظار`];
+        if (readyCount > 0) parts.push(`${readyCount} جاهز`);
+        if (errCount > 0) parts.push(`${errCount} يحتاج مراجعة`);
+        summaryEl.textContent = parts.join(' • ');
+      }
+
+      if (commitBtn) {
+        commitBtn.disabled = bulkRunning || pendingCount === 0 || errCount > 0 && !bulkQueue.some(r => r.status === 'error');
+        const hasRetryable = bulkQueue.some(r => r.status === 'error');
+        if (bulkRunning) {
+          commitBtn.textContent = 'جارٍ الرفع والحفظ…';
+        } else if (hasRetryable) {
+          commitBtn.disabled = false;
+          commitBtn.innerHTML = `<svg class="i"><use href="#i-refresh"/></svg> إعادة المحاولة وحفظ الكل (${pendingCount})`;
+        } else {
+          commitBtn.disabled = pendingCount === 0 || errCount > 0;
+          commitBtn.innerHTML = `<svg class="i"><use href="#i-upload"/></svg> رفع وحفظ الكل (${pendingCount}) في Commit واحد`;
+        }
+      }
+
+      listEl.innerHTML = bulkQueue.map((item, idx) => {
+        const stInfo = issues.get(item.uid) || { level: 'info', msg: '' };
+        const rowClass =
+          item.status === 'done' ? 'is-done' :
+          stInfo.level === 'err' ? 'is-error' :
+          stInfo.level === 'warn' ? 'is-warn' :
+          stInfo.level === 'ok' ? 'is-ready' : '';
+        const pillClass =
+          stInfo.level === 'done' || stInfo.level === 'ok' ? 'ok' :
+          stInfo.level === 'err' ? 'err' :
+          stInfo.level === 'warn' ? 'warn' : 'info';
+
+        const lecs = item.wk ? getLecturesForWeek(item.wk) : [];
+        const weekOpts = `<option value="">الأسبوع</option>` + Array.from({ length: CONFIG.WEEKS }, (_, i) => {
+          const w = i + 1;
+          return `<option value="${w}"${parseInt(item.wk, 10) === w ? ' selected' : ''}>أسبوع ${w}</option>`;
+        }).join('');
+
+        const lecOpts = `<option value="">— اختر المحاضرة —</option>` + lecs.map(l =>
+          `<option value="${esc(l.id)}"${item.lecId === l.id ? ' selected' : ''}>${esc(formatLectureOptionLabel(l))}</option>`
+        ).join('');
+
+        const resOpts = `<option value="">— اختر النوع —</option>` + BULK_RES_OPTIONS.map(o =>
+          `<option value="${o.k}"${item.resKey === o.k ? ' selected' : ''}>${esc(o.l)}</option>`
+        ).join('');
+
+        const disabledAttr = (bulkRunning || item.status === 'done') ? ' disabled' : '';
+        const copyPrevHtml = idx > 0 && item.status !== 'done'
+          ? `<button type="button" class="bulk-copy-prev-btn" data-bulk-copy-prev="${item.uid}" title="نسخ الأسبوع والمحاضرة من السطر اللي فوقه"${disabledAttr}>نفس المحاضرة ↑</button>`
+          : `<span style="display:none"></span>`;
+
+        return `<div class="bulk-row ${rowClass}" data-bulk-uid="${item.uid}">
+          <div class="bulk-row-top">
+            <div class="bulk-file-info">
+              <span class="bulk-file-name" title="${esc(item.file.name)}">${esc(item.file.name)}</span>
+              <span class="bulk-file-size">(${formatBytes(item.file.size)})</span>
+              <span class="bulk-status-pill ${pillClass}">${esc(stInfo.msg)}</span>
+            </div>
+            <button type="button" class="bulk-row-del" data-bulk-del="${item.uid}" title="حذف من الطابور" aria-label="حذف الملف"${bulkRunning ? ' disabled' : ''}>${ic('x')}</button>
+          </div>
+          <div class="bulk-row-controls">
+            <select data-bulk-field="wk" data-bulk-uid="${item.uid}" aria-label="الأسبوع"${disabledAttr}>${weekOpts}</select>
+            <select data-bulk-field="lecId" data-bulk-uid="${item.uid}" aria-label="المحاضرة"${disabledAttr}>${lecOpts}</select>
+            <select data-bulk-field="resKey" data-bulk-uid="${item.uid}" aria-label="نوع الملف"${disabledAttr}>${resOpts}</select>
+            ${copyPrevHtml}
+          </div>
+        </div>`;
+      }).join('');
+    };
+
+    const addFilesToBulkQueue = (fileList, preset = {}) => {
+      const files = Array.from(fileList || []).filter(Boolean);
+      if (!files.length) return;
+      files.forEach(file => {
+        const defaultWk = preset.wk ? parseInt(preset.wk, 10) : (st.week || '');
+        bulkQueue.push({
+          uid: bulkSeq++,
+          file,
+          wk: defaultWk,
+          lecId: preset.lecId || '',
+          resKey: preset.resKey || '',
+          status: 'pending',
+          errorMsg: '',
+          blobSha: null,
+          repoPath: null,
+          relPath: null
+        });
+      });
+      hideStatus($('bulkUploadStatus'));
+      renderBulkQueue();
+    };
+
+    const createGitBlobWithRetry = async (base64Content, retries = 2) => {
+      let lastErr = null;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await ghRequest('/git/blobs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content: base64Content, encoding: 'base64' })
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}: ${errText.slice(0, 100)}`);
+          }
+          const json = await res.json();
+          if (!json.sha) throw new Error('لم يُرجع GitHub قيمة SHA للـ blob');
+          return json.sha;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr || new Error('فشل رفع الـ blob');
+    };
+
+    const executeBulkAtomicCommit = async () => {
+      const toProcess = bulkQueue.filter(r => r.status !== 'done');
+      if (!toProcess.length || bulkRunning) return;
+
+      // Reset prior transient errors so validation checks targets cleanly
+      toProcess.forEach(item => {
+        if (item.status === 'error') {
+          item.status = 'pending';
+          item.errorMsg = '';
+        }
+      });
+
+      const { errCount } = validateBulkQueue();
+      if (errCount > 0) {
+        renderBulkQueue();
+        showStatus($('bulkUploadStatus'), 'من فضلك راجع الملفات المحددة بالأحمر أو الأصفر (تأكد من الأسبوع والمحاضرة والنوع والحجم ≤ 25 MB).', true);
+        return;
+      }
+
+      bulkRunning = true;
+      hideStatus($('bulkUploadStatus'));
+      const progWrap = $('bulkProgressWrap');
+      const progLabel = $('bulkProgressLabel');
+      const progPct = $('bulkProgressPct');
+      const progFill = $('bulkProgressFill');
+      if (progWrap) progWrap.hidden = false;
+
+      const setProgress = (doneCount, totalCount, label) => {
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progLabel) progLabel.textContent = label;
+      };
+
+      const totalSteps = toProcess.length + 1; // +1 for final tree/commit/ref
+      let completedBlobs = toProcess.filter(r => Boolean(r.blobSha)).length;
+      setProgress(completedBlobs, totalSteps, `جارٍ رفع ${toProcess.length} ملف بالتوازي…`);
+      renderBulkQueue();
+
+      try {
+        // Step 1: Upload all missing file blobs in parallel (concurrency = 3)
+        const pendingUploads = toProcess.filter(r => !r.blobSha);
+        let cursor = 0;
+        const worker = async () => {
+          while (cursor < pendingUploads.length) {
+            const item = pendingUploads[cursor++];
+            item.status = 'uploading';
+            renderBulkQueue();
+            try {
+              const wkFolder = `week-${String(item.wk || 1).padStart(2, '0')}`;
+              const safeName = sanitizeFilename(item.file.name, item.resKey);
+              const repoPath = `${CONFIG.GITHUB.FILES_DIR}/${wkFolder}/${safeName}`;
+              const b64 = await fileToBase64(item.file);
+              const blobSha = await createGitBlobWithRetry(b64, 2);
+              item.blobSha = blobSha;
+              item.repoPath = repoPath;
+              item.relPath = `./${repoPath}`;
+              item.status = 'pending';
+              completedBlobs++;
+              setProgress(completedBlobs, totalSteps, `تم رفع ${completedBlobs} من ${toProcess.length} ملف…`);
+            } catch (err) {
+              item.status = 'error';
+              item.errorMsg = err.message || 'فشل رفع الملف';
+              renderBulkQueue();
+            }
+          }
+        };
+
+        await Promise.all(
+          Array.from({ length: Math.min(BULK_CONCURRENCY, Math.max(1, pendingUploads.length)) }, worker)
+        );
+
+        const failedItems = toProcess.filter(r => r.status === 'error' || !r.blobSha);
+        if (failedItems.length > 0) {
+          throw new Error(`فشل رفع ${failedItems.length} ملف — لم يتم عمل Commit لحماية data.json. الملفات الناجحة محفوظة مؤقتاً؛ اضغط "إعادة المحاولة" لإكمال الباقي.`);
+        }
+
+        // Step 2: Atomic Git Tree + Single Commit + Branch Ref update (reuses already uploaded blobs on 422 retry!)
+        const cfg = getCfg();
+        const encodedRef = encodePathSegments(cfg.branch);
+        let committedSha = null;
+        let finalPayload = null;
+
+        setProgress(toProcess.length, totalSteps, 'جارٍ تجميع الملفات وتحديث data.json في Commit واحد…');
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const refRes = await ghRequest(`/git/ref/heads/${encodedRef}?_t=${Date.now()}`, { cache: 'no-store' });
+          if (!refRes.ok) throw new Error(`تعذّر قراءة مرجع الفرع ${cfg.branch} (${refRes.status})`);
+          const refData = await refRes.json();
+          const baseCommitSha = refData?.object?.sha;
+          if (!baseCommitSha) throw new Error('لم يُعثر على آخر Commit للفرع');
+
+          const commitGetRes = await ghRequest(`/git/commits/${baseCommitSha}?_t=${Date.now()}`, { cache: 'no-store' });
+          if (!commitGetRes.ok) throw new Error(`تعذّر قراءة بيانات آخر Commit (${commitGetRes.status})`);
+          const commitData = await commitGetRes.json();
+          const baseTreeSha = commitData?.tree?.sha;
+          if (!baseTreeSha) throw new Error('لم يُعثر على شجرة الملفات الأساسية');
+
+          // Always read latest data.json to avoid overwriting other edits
+          const remote = await fetchRemoteDataJson();
+          const baseList = (Array.isArray(remote.lectures) && remote.lectures.length) ? remote.lectures : [...ALL];
+          const patchMap = new Map();
+          toProcess.forEach(item => {
+            const p = patchMap.get(item.lecId) || {};
+            p[item.resKey] = item.relPath;
+            patchMap.set(item.lecId, p);
+          });
+          const nextList = baseList.map(lec => patchMap.has(lec.id) ? { ...lec, ...patchMap.get(lec.id) } : lec);
+          finalPayload = buildDataJsonPayload(nextList);
+
+          const dataJsonB64 = utf8ToBase64(JSON.stringify(finalPayload, null, 2));
+          const dataBlobSha = await createGitBlobWithRetry(dataJsonB64, 2);
+
+          const treeItems = toProcess.map(item => ({
+            path: item.repoPath,
+            mode: '100644',
+            type: 'blob',
+            sha: item.blobSha
+          }));
+          treeItems.push({
+            path: CONFIG.GITHUB.DATA_PATH,
+            mode: '100644',
+            type: 'blob',
+            sha: dataBlobSha
+          });
+
+          const treeRes = await ghRequest('/git/trees', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
+          });
+          if (!treeRes.ok) {
+            const errTxt = await treeRes.text().catch(() => '');
+            throw new Error(`فشل إنشاء Git Tree (${treeRes.status}): ${errTxt.slice(0, 120)}`);
+          }
+          const newTree = await treeRes.json();
+
+          const weeksSummary = Array.from(new Set(toProcess.map(x => `W${x.wk}`))).join(', ');
+          const newCommitRes = await ghRequest('/git/commits', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: `Bulk upload ${toProcess.length} file(s) (${weeksSummary}) & update data.json`,
+              tree: newTree.sha,
+              parents: [baseCommitSha]
+            })
+          });
+          if (!newCommitRes.ok) {
+            const errTxt = await newCommitRes.text().catch(() => '');
+            throw new Error(`فشل إنشاء Git Commit (${newCommitRes.status}): ${errTxt.slice(0, 120)}`);
+          }
+          const newCommit = await newCommitRes.json();
+
+          const patchRefRes = await ghRequest(`/git/refs/heads/${encodedRef}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sha: newCommit.sha, force: false })
+          });
+
+          if (patchRefRes.ok) {
+            committedSha = newCommit.sha;
+            dataSha = dataBlobSha;
+            break;
+          }
+          if (patchRefRes.status !== 422 && patchRefRes.status !== 409) {
+            const errTxt = await patchRefRes.text().catch(() => '');
+            throw new Error(`فشل تحديث الفرع (${patchRefRes.status}): ${errTxt.slice(0, 120)}`);
+          }
+          await new Promise(r => setTimeout(r, 350 * (attempt + 1)));
+        }
+
+        if (!committedSha || !finalPayload) {
+          throw new Error('تعذّر تثبيت التعديلات بسبب تحديث متزامن على GitHub — اضغط إعادة المحاولة.');
+        }
+
+        // Step 3: Update local state & cache
+        toProcess.forEach(item => { item.status = 'done'; });
+        ALL = finalPayload.lectures;
+        try {
+          localStorage.setItem(JSON_CACHE_KEY, JSON.stringify({ t: Date.now(), d: ALL, announcement: SITE_ANNOUNCEMENT, directBooks: CONFIG.DIRECT_BOOKS }));
+          store.set('pt_last_sync_time', String(Date.now()));
+        } catch (_) {}
+        renderStats();
+        updateTodayBadge();
+        updateLastSyncDisplay();
+        render(false);
+
+        setProgress(totalSteps, totalSteps, 'تمت العملية بنجاح في Commit واحد ✓');
+        showStatus($('bulkUploadStatus'), `تم رفع ${toProcess.length} ملف وتحديث data.json في Commit واحد (${committedSha.slice(0, 7)}) بنجاح ✓`);
+        toast(`تم رفع ${toProcess.length} ملف في Commit واحد بنجاح ✓`);
+      } catch (err) {
+        showStatus($('bulkUploadStatus'), err.message || 'حدث خطأ أثناء الرفع المجمّع', true);
+      } finally {
+        bulkRunning = false;
+        renderBulkQueue();
+      }
+    };
+
+    const openBulkModal = () => {
+      populateBulkQuickControls();
+      hideStatus($('bulkUploadStatus'));
+      if ($('bulkProgressWrap') && !bulkRunning) $('bulkProgressWrap').hidden = true;
+      renderBulkQueue();
+      if ($('bulkUploadModal')) $('bulkUploadModal').hidden = false;
+    };
+    const closeBulkModal = () => {
+      if ($('bulkUploadModal')) $('bulkUploadModal').hidden = true;
+    };
+
+    $('adminBulkBtn')?.addEventListener('click', openBulkModal);
+    $('bulkUploadClose')?.addEventListener('click', closeBulkModal);
+    $('bulkUploadCancel')?.addEventListener('click', closeBulkModal);
+    $('bulkUploadModal')?.addEventListener('click', (e) => {
+      if (e.target === $('bulkUploadModal')) closeBulkModal();
+    });
+    $('bulkQuickWeek')?.addEventListener('change', populateBulkQuickControls);
+
+    $('bulkQuickPickBtn')?.addEventListener('click', () => {
+      const wk = parseInt($('bulkQuickWeek')?.value, 10);
+      const lecId = $('bulkQuickLec')?.value || '';
+      if (!lecId) {
+        showStatus($('bulkUploadStatus'), `اختر محاضرة متاحة في الأسبوع ${wk} الأول.`, true);
+        return;
+      }
+      const picker = $('bulkQuickFilePicker');
+      if (picker) { picker.value = ''; picker.click(); }
+    });
+    $('bulkQuickFilePicker')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      addFilesToBulkQueue([file], {
+        wk: parseInt($('bulkQuickWeek')?.value, 10),
+        lecId: $('bulkQuickLec')?.value || '',
+        resKey: $('bulkQuickRes')?.value || ''
+      });
+    });
+
+    const bulkDropzone = $('bulkDropzone');
+    const triggerMultiPicker = () => {
+      const picker = $('bulkMultiFilePicker');
+      if (picker) { picker.value = ''; picker.click(); }
+    };
+    bulkDropzone?.addEventListener('click', triggerMultiPicker);
+    bulkDropzone?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerMultiPicker();
+      }
+    });
+    bulkDropzone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      bulkDropzone.classList.add('is-drag-over');
+    });
+    bulkDropzone?.addEventListener('dragleave', () => bulkDropzone.classList.remove('is-drag-over'));
+    bulkDropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      bulkDropzone.classList.remove('is-drag-over');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        addFilesToBulkQueue(e.dataTransfer.files); // NO auto-guessing: user assigns explicitly
+      }
+    });
+    $('bulkMultiFilePicker')?.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length) {
+        addFilesToBulkQueue(e.target.files);
+      }
+    });
+
+    $('bulkQueueList')?.addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-bulk-field]');
+      if (!sel) return;
+      const uid = parseInt(sel.dataset.bulkUid, 10);
+      const field = sel.dataset.bulkField;
+      const item = bulkQueue.find(r => r.uid === uid);
+      if (!item) return;
+      if (field === 'wk') {
+        item.wk = sel.value ? parseInt(sel.value, 10) : '';
+        item.lecId = ''; // reset lecture when week changes so mismatch is impossible
+      } else {
+        item[field] = sel.value;
+      }
+      if (item.status === 'error') {
+        item.status = 'pending';
+        item.errorMsg = '';
+      }
+      renderBulkQueue();
+    });
+
+    $('bulkQueueList')?.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-bulk-del]');
+      if (delBtn && !bulkRunning) {
+        const uid = parseInt(delBtn.dataset.bulkDel, 10);
+        bulkQueue = bulkQueue.filter(r => r.uid !== uid);
+        renderBulkQueue();
+        return;
+      }
+      const copyBtn = e.target.closest('[data-bulk-copy-prev]');
+      if (copyBtn && !bulkRunning) {
+        const uid = parseInt(copyBtn.dataset.bulkCopyPrev, 10);
+        const idx = bulkQueue.findIndex(r => r.uid === uid);
+        if (idx > 0) {
+          const prev = bulkQueue[idx - 1];
+          const cur = bulkQueue[idx];
+          cur.wk = prev.wk;
+          cur.lecId = prev.lecId;
+          renderBulkQueue();
+        }
+      }
+    });
+
+    $('bulkClearQueueBtn')?.addEventListener('click', () => {
+      if (bulkRunning || !bulkQueue.length) return;
+      const hasPending = bulkQueue.some(r => r.status !== 'done');
+      if (hasPending && !confirm('متأكد إنك عايز تمسح كل الملفات من طابور الرفع؟')) return;
+      bulkQueue = [];
+      hideStatus($('bulkUploadStatus'));
+      if ($('bulkProgressWrap')) $('bulkProgressWrap').hidden = true;
+      renderBulkQueue();
+    });
+
+    $('bulkCommitBtn')?.addEventListener('click', executeBulkAtomicCommit);
+
   }
 
   function init() {

@@ -3670,7 +3670,7 @@ button.chip.off:hover {
     </div>
     <div class="admin-modal-body">
       <p class="admin-hint">
-        مفيش تخمين تلقائي من أسماء الملفات — أنت اللي بتحدد <b>الأسبوع ← المحاضرة ← النوع</b> بدقة 100%. كل الملفات بتترفع <b>بالتوازي</b> وتتحفظ مع <code>data.json</code> في <b>Commit واحد فقط</b> (أسرع وبدون تعارضات SHA).
+        تحديد ذكي وسريع: الموقع بيقرأ <b>رقم الأسبوع تلقائياً من اسم الملف</b> (مثل <code>L5</code> أو <code>Week 5</code>)، ولما تختار <b>المادة</b> أو <b>نوع الملف</b> لأول ملف بيطبقهم تلقائياً على باقي الملفات (مع إمكانية تعديل أي صف لوحده). كل الملفات بتترفع <b>بالتوازي</b> وتتحفظ مع <code>data.json</code> في <b>Commit واحد فقط</b>.
       </p>
 
       <!-- Method 1: Targeted Pick (Exact destination selected first) -->
@@ -3703,7 +3703,7 @@ button.chip.off:hover {
       <div id="bulkDropzone" class="bulk-dropzone" role="button" tabindex="0" aria-label="اسحب عدة ملفات هنا أو اضغط للاختيار">
         <svg class="i" style="width:24px;height:24px;color:var(--brand);"><use href="#i-upload"/></svg>
         <b>طريقة 2: اسحب وأفلت عدة ملفات هنا أو اضغط لاختيارها معاً</b>
-        <span>كل ملف هيتضاف في الجدول تحت وتختارله المحاضرة والنوع بنفسك (الحد الأقصى 25 MB للملف الواحد)</span>
+        <span>الموقع هيكتشف رقم الأسبوع تلقائياً من اسم كل ملف، وتختار المادة والنوع لأول ملف فيتطبقوا على الباقي (الحد الأقصى 25 MB للملف)</span>
       </div>
 
       <div id="bulkQueueHeader" class="bulk-queue-header" hidden>
@@ -8213,7 +8213,7 @@ window.AdminPortal = (() => {
       { k: 'flashcards', l: 'فلاش كاردز (JSON)' }
     ];
     const BULK_CONCURRENCY = 3;
-    let bulkQueue = []; // { uid, file, wk, lecId, resKey, status, errorMsg, blobSha, repoPath, relPath }
+    let bulkQueue = []; // { uid, file, wk, lecId, resKey, weekAuto, lecManual, resManual, status, errorMsg, blobSha, repoPath, relPath }
     let bulkSeq = 1;
     let bulkRunning = false;
 
@@ -8238,6 +8238,60 @@ window.AdminPortal = (() => {
       const topic = lec.topic ? ` — ${lec.topic}` : '';
       return `${day} • ${subj} ${type}${topic}`.trim();
     };
+
+    const normalizeArabicDigits = (s) =>
+      String(s || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+
+    const detectWeekFromFilename = (fileName) => {
+      if (!fileName) return '';
+      // Remove extension
+      const base = normalizeArabicDigits(fileName).replace(/\.[^.]+$/, '');
+      const maxW = CONFIG.WEEKS || 14;
+      const valid = (n) => (n >= 1 && n <= maxW ? n : '');
+
+      // Priority 1: Explicit Arabic/English week or lecture prefix (e.g. Week 5, W05, L10, Lec 3, الأسبوع 4, محاضرة 7)
+      const explicitPatterns = [
+        /(?:week|wk|الاسبوع|الأسبوع|اسبوع|أسبوع)[\s._-]*0*(\d{1,2})(?!\d)/i,
+        /(?:lecture|lec|محاضره|محاضرة)[\s._-]*0*(\d{1,2})(?!\d)/i,
+        /(?:^|[\s._\-([\]])[wl][\s._-]*0*(\d{1,2})(?!\d)/i
+      ];
+      for (const re of explicitPatterns) {
+        const m = base.match(re);
+        if (m) {
+          const n = valid(parseInt(m[1], 10));
+          if (n) return n;
+        }
+      }
+
+      // Priority 2: Leading number at start of filename (e.g. "05 - Topic.pdf" or "3.pdf")
+      const leadMatch = base.match(/^\s*0*(\d{1,2})(?:[\s._\-)]|$)/);
+      if (leadMatch) {
+        const n = valid(parseInt(leadMatch[1], 10));
+        if (n) return n;
+      }
+
+      // Priority 3: Standalone number inside filename (ignoring 4-digit years or duplicate copy tags like "(1)")
+      const cleaned = base.replace(/\(\s*\d+\s*\)/g, ' ');
+      const standaloneMatches = Array.from(cleaned.matchAll(/(?:^|[\s._-])0*(\d{1,2})(?=$|[\s._-])/g));
+      for (const m of standaloneMatches) {
+        const n = valid(parseInt(m[1], 10));
+        if (n) return n;
+      }
+      return '';
+    };
+
+    const findLectureBySubjectAndType = (wk, subject, type) => {
+      if (!wk || !subject) return null;
+      const lecs = getLecturesForWeek(wk);
+      if (!lecs.length) return null;
+      if (type) {
+        const exact = lecs.find(l => l.subject === subject && l.type === type);
+        if (exact) return exact;
+      }
+      return lecs.find(l => l.subject === subject) || null;
+    };
+
+    const getFirstPendingBulkItem = () => bulkQueue.find(r => r.status !== 'done') || null;
 
     const buildDataJsonPayload = (lectures) => ({
       version: 1,
@@ -8445,6 +8499,7 @@ window.AdminPortal = (() => {
             <div class="bulk-file-info">
               <span class="bulk-file-name" title="${esc(item.file.name)}">${esc(item.file.name)}</span>
               <span class="bulk-file-size">(${formatBytes(item.file.size)})</span>
+              ${item.weekAuto && item.wk ? `<span class="bulk-status-pill info" title="تم اكتشاف رقم الأسبوع تلقائياً من اسم الملف">أسبوع ${item.wk} تلقائي</span>` : ''}
               <span class="bulk-status-pill ${pillClass}">${esc(stInfo.msg)}</span>
             </div>
             <button type="button" class="bulk-row-del" data-bulk-del="${item.uid}" title="حذف من الطابور" aria-label="حذف الملف"${bulkRunning ? ' disabled' : ''}>${ic('x')}</button>
@@ -8462,14 +8517,45 @@ window.AdminPortal = (() => {
     const addFilesToBulkQueue = (fileList, preset = {}) => {
       const files = Array.from(fileList || []).filter(Boolean);
       if (!files.length) return;
+
+      const firstPending = getFirstPendingBulkItem();
+      const refLec = (!preset.lecId && firstPending && firstPending.lecId)
+        ? ALL.find(x => x.id === firstPending.lecId)
+        : null;
+      const refResKey = preset.resKey || (firstPending && firstPending.resKey ? firstPending.resKey : '');
+      let autoWeekCount = 0;
+
       files.forEach(file => {
-        const defaultWk = preset.wk ? parseInt(preset.wk, 10) : (st.week || '');
+        let resolvedWk = '';
+        let weekAuto = false;
+        if (preset.wk) {
+          resolvedWk = parseInt(preset.wk, 10);
+        } else {
+          const detected = detectWeekFromFilename(file.name);
+          if (detected) {
+            resolvedWk = detected;
+            weekAuto = true;
+            autoWeekCount++;
+          } else {
+            resolvedWk = st.week || '';
+          }
+        }
+
+        let resolvedLecId = preset.lecId || '';
+        if (!resolvedLecId && refLec && resolvedWk) {
+          const matched = findLectureBySubjectAndType(resolvedWk, refLec.subject, refLec.type);
+          if (matched) resolvedLecId = matched.id;
+        }
+
         bulkQueue.push({
           uid: bulkSeq++,
           file,
-          wk: defaultWk,
-          lecId: preset.lecId || '',
-          resKey: preset.resKey || '',
+          wk: resolvedWk,
+          lecId: resolvedLecId,
+          resKey: refResKey,
+          weekAuto,
+          lecManual: Boolean(preset.lecId),
+          resManual: Boolean(preset.resKey),
           status: 'pending',
           errorMsg: '',
           blobSha: null,
@@ -8479,6 +8565,9 @@ window.AdminPortal = (() => {
       });
       hideStatus($('bulkUploadStatus'));
       renderBulkQueue();
+      if (autoWeekCount > 0) {
+        toast(`تم اكتشاف رقم الأسبوع تلقائياً لـ ${autoWeekCount} ملف من الاسم ✓`);
+      }
     };
 
     const createGitBlobWithRetry = async (base64Content, retries = 2) => {
@@ -8766,7 +8855,7 @@ window.AdminPortal = (() => {
       e.preventDefault();
       bulkDropzone.classList.remove('is-drag-over');
       if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-        addFilesToBulkQueue(e.dataTransfer.files); // NO auto-guessing: user assigns explicitly
+        addFilesToBulkQueue(e.dataTransfer.files); // Smart week detection + inherit from first row
       }
     });
     $('bulkMultiFilePicker')?.addEventListener('change', (e) => {
@@ -8782,12 +8871,58 @@ window.AdminPortal = (() => {
       const field = sel.dataset.bulkField;
       const item = bulkQueue.find(r => r.uid === uid);
       if (!item) return;
+
+      const firstPending = getFirstPendingBulkItem();
+      const isFirstPending = Boolean(firstPending && firstPending.uid === item.uid);
+
       if (field === 'wk') {
+        const prevLec = item.lecId ? ALL.find(x => x.id === item.lecId) : null;
         item.wk = sel.value ? parseInt(sel.value, 10) : '';
-        item.lecId = ''; // reset lecture when week changes so mismatch is impossible
-      } else {
-        item[field] = sel.value;
+        item.weekAuto = false;
+        if (prevLec && item.wk) {
+          const rematch = findLectureBySubjectAndType(item.wk, prevLec.subject, prevLec.type);
+          item.lecId = rematch ? rematch.id : '';
+        } else {
+          item.lecId = '';
+        }
+      } else if (field === 'lecId') {
+        item.lecId = sel.value;
+        item.lecManual = true;
+        if (isFirstPending && sel.value) {
+          const chosen = ALL.find(x => x.id === sel.value);
+          if (chosen) {
+            let appliedCount = 0;
+            bulkQueue.forEach(other => {
+              if (other.uid === item.uid || other.status === 'done' || other.lecManual) return;
+              if (!other.wk) return;
+              const match = findLectureBySubjectAndType(other.wk, chosen.subject, chosen.type);
+              if (match) {
+                other.lecId = match.id;
+                appliedCount++;
+              }
+            });
+            if (appliedCount > 0) {
+              toast(`تم تطبيق "${chosen.subject} (${chosen.type})" على ${appliedCount} ملف تلقائياً ✓`);
+            }
+          }
+        }
+      } else if (field === 'resKey') {
+        item.resKey = sel.value;
+        item.resManual = true;
+        if (isFirstPending && sel.value) {
+          let appliedCount = 0;
+          bulkQueue.forEach(other => {
+            if (other.uid === item.uid || other.status === 'done' || other.resManual) return;
+            other.resKey = sel.value;
+            appliedCount++;
+          });
+          if (appliedCount > 0) {
+            const resLabel = BULK_RES_OPTIONS.find(o => o.k === sel.value)?.l || sel.value;
+            toast(`تم تطبيق نوع "${resLabel}" على ${appliedCount} ملف تلقائياً ✓`);
+          }
+        }
       }
+
       if (item.status === 'error') {
         item.status = 'pending';
         item.errorMsg = '';

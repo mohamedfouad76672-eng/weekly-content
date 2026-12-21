@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T04:52:34.638Z",
+  "updatedAt": "2026-12-21T04:53:04.082Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -77,7 +77,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-01/slides-mxwsmyyl-PT-for-integumentry-disorders_unlocked.pdf",
       "summary": "./files/week-01/summary-mxwst44s-L1-Skin-lesions.pdf",
-      "transcript": "https://mega.nz/file/GLJ1XaDI#0sxIDGnYDrjEu-wExKv08XW2ACaLxrbDldn1Y0Q8efA",
+      "transcript": "./files/week-01/transcript-mxwsu1mv-L1---Skin-lesions.pdf",
       "quiz": "https://mega.nz/file/HHYWyIDJ#TooUp2hQ22MBfyXpFJ1uPC4TN2kOPm9qLLATBNnw2sI",
       "notes": "",
       "flashcards": ""
@@ -417,7 +417,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-02/slides-mxwsmgb0-L2---Introduction-to-wound-healing.pdf",
       "summary": "./files/week-02/summary-mxwst6iy-L2---Introduction-to-wound-healing.pdf",
-      "transcript": "https://mega.nz/file/WDwXxKJS#CW0kIBP6-bVE03RbD9nHkXqU3g7hSF6X3tvkx3YjEYc",
+      "transcript": "./files/week-02/transcript-mxwsu32y-L2---Wound-Healing.pdf",
       "quiz": "https://mega.nz/file/zCpExCzZ#G8JR8bwbilT5Z-epzgX8aloCOjgZMtT6YhQ_dmf2iFU",
       "notes": "",
       "flashcards": ""
@@ -757,7 +757,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-03/slides-mxwsmgv5-L3---Wound-Assessment.pdf",
       "summary": "./files/week-03/summary-mxwst6p2-L3---Wound-assessment.pdf",
-      "transcript": "https://mega.nz/file/meRhlB4Z#nWmPKpiubK4kuqehWvjmv4MzuNRDsakU-vGpbRDi3MU",
+      "transcript": "./files/week-03/transcript-mxwsu3g8-L3---Wound-assessment.pdf",
       "quiz": "https://mega.nz/file/if5gwATS#1wLtvw1Zia8FnlxRn-zvh5WYcvdkrx5YYgjeRPd4Q9g",
       "notes": "",
       "flashcards": ""
@@ -1097,7 +1097,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-04/slides-mxwsmk17-L4---PT-for-Wound-healing-1.pdf",
       "summary": "./files/week-04/summary-mxwstc11-L4---Wound-Healing-part-1.pdf",
-      "transcript": "https://mega.nz/file/TGwyhaoJ#RjNWSrnt3Ddu7h_KQdMWcCtMn6274W9WBpM_49fA7z4",
+      "transcript": "./files/week-04/transcript-mxwsu3y4-L4---Wound-healing-1.pdf",
       "quiz": "https://mega.nz/file/KOh1wKTQ#-acGOA8OWoiH_dJDseJE5_Ww81q75NgiGRtfqxfhhsE",
       "notes": "",
       "flashcards": ""
@@ -1437,7 +1437,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-05/slides-mxwsmmf1-L5---Electrotherapy-for-Wound-healing-II.pdf",
       "summary": "./files/week-05/summary-mxwstc50-L5---Wound-Healing-part-2.pdf",
-      "transcript": "https://mega.nz/file/DOJGEJKD#U0HIhFyFTlqc9Li6A_HhoUD9rh_FihwCDjpTDQSFnGE",
+      "transcript": "./files/week-05/transcript-mxwsu485-L5---Wound-healing-2.pdf",
       "quiz": "https://mega.nz/file/eLQHQLRC#xPaTOpn4cnXkCl5EthGGW31QTSChkIxrjmWHjW-huJs",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Appendectomy%20(1).json"
@@ -1777,7 +1777,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-06/slides-mxwsmp2g-L6---PT-for-Wound-healing-2.pdf",
       "summary": "./files/week-06/summary-mxwstf0v-L6---Rehabilitation-of-Lower-Limb-Ulcers.pdf",
-      "transcript": "https://mega.nz/file/rOQTDJ4a#2LmxYwPaStMl0bkb0NABSiHFEBqqevuORR-ZDZ_lysM",
+      "transcript": "./files/week-06/transcript-mxwsu4h7-L6---Ulcer.pdf",
       "quiz": "https://mega.nz/file/7CggzYhR#6CXZCVNMHM3p26Kz96kgeKtT_ZYq8dLbNqrJ57Qisp4",
       "notes": "",
       "flashcards": ""
@@ -2117,7 +2117,7 @@
       "bookBreakdown": "",
       "slides": "https://mega.nz/file/3KQSmbrR#x6CEoa56n1e7XhZ7_wASXKGNUU4hE1aNZKFrh1eigAI",
       "summary": "./files/week-07/summary-mxwstf98-L7---Psoriasis.pdf",
-      "transcript": "https://mega.nz/file/ae4Q1ABY#cA1jYCvytP5wBpGMK06ur9WdbYPYM4j5ZglcxQzBVWU",
+      "transcript": "./files/week-07/transcript-mxwsu4ws-L7---Psoriasis.pdf",
       "quiz": "https://mega.nz/file/jC5ETZTA#Jp8zMdx6boexH5hNrgbaFejlvnV9uThedczWyBiKzb8",
       "notes": "",
       "flashcards": ""
@@ -2457,7 +2457,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-08/slides-mxwsmsee-L8---Atopic-Dermatitis.pdf",
       "summary": "./files/week-08/summary-mxwstfp5-L8---Atopic-Dermatitis.pdf",
-      "transcript": "https://mega.nz/file/vGoy0YyB#JlpSkui6G602st4YcPV67HWEN-hXZeKecKUnrNoS79M",
+      "transcript": "./files/week-08/transcript-mxwsu56j-L8---Atopic-dermatitis.pdf",
       "quiz": "https://mega.nz/file/baxGgZpC#IG6qpRnd8MOCMK6DhBw918tg_IwLGQVzYiLWTC13lC4",
       "notes": "",
       "flashcards": ""
@@ -2797,7 +2797,7 @@
       "bookBreakdown": "",
       "slides": "https://mega.nz/file/uPo30TRK#beLNFWQ2FsRpaFqgTZcoLDO7gqT9UAVvphY4Ohwqhbw",
       "summary": "./files/week-09/summary-mxwstih8-L9---Alopecia.pdf",
-      "transcript": "https://mega.nz/file/bSZGgYTY#xJv9186sxG38eLpK1d19Y2sTuW_TZzjQkj_FkG5OrQ4",
+      "transcript": "./files/week-09/transcript-mxwsu57r-L9---Alopacia.pdf",
       "quiz": "https://mega.nz/file/vOYinKTb#IhxEbytr34rjz66DoS9QMxt7aG07knRzrYHWkk49RZo",
       "notes": "",
       "flashcards": ""
@@ -3137,7 +3137,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-10/slides-mxwsmamo-L10---SLE_Presentation-4.pdf",
       "summary": "./files/week-10/summary-mxwst44w-L10---Vitilligo.pdf",
-      "transcript": "https://mega.nz/file/yPQUhTba#2a4ZH5Dj1Ke7NCRatKDhqvJHQ0RUzNNzFwcBl2gP1cQ",
+      "transcript": "./files/week-10/transcript-mxwsu1mz-L10---Vitilligo.pdf",
       "quiz": "https://mega.nz/file/SfgDTBzB#g_nQdfina3yOcpOp1UnYYiPtfFjcpbYmI-kBg-gBPPI",
       "notes": "",
       "flashcards": ""
@@ -3477,7 +3477,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-11/slides-mxwsmamq-L11---Vitilligo.pdf",
       "summary": "./files/week-11/summary-mxwst450-L11---SLE.pdf",
-      "transcript": "https://mega.nz/file/mfolkSKB#_VAG6nOEosiggsRscVAThtvyx1PiUixessHsAAd6cZQ",
+      "transcript": "./files/week-11/transcript-mxwsu1n2-L11---SLE.pdf",
       "quiz": "https://mega.nz/file/iOpkVaQS#sU7P8Xl8EKi2Wv8YeQc9xqrBkTjALoCzRAY-71s-zic",
       "notes": "",
       "flashcards": ""
@@ -3817,7 +3817,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-12/slides-mxwsmamt-L12---Acne.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/vKZmGBiB#p8izivs0-7lKbJlmtwS3tfarSKT2cKJKSQI-TdSqJt8",
+      "transcript": "./files/week-12/transcript-mxwsu2h6-L12---Acne.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4157,7 +4157,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-13/slides-mxwsmdb6-L13--Herpes.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/uOBGCSaL#EhmKvjDtfyFKInfnwaCPfj1-byIUrN6g1_AC9oL-WIw",
+      "transcript": "./files/week-13/transcript-mxwsu2ja-L13---Herpes.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4497,7 +4497,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-14/slides-mxwsmut6-L14---Hyperhidrosis.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-14/transcript-mxwsu2t9-L14---Hyperhidrosis.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""

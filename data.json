@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T12:06:30.291Z",
+  "updatedAt": "2026-12-21T12:20:25.788Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -1798,7 +1798,7 @@
       "slides": "./files/week-06/slides-mxwt9vlq-6---Breast-surgery-for-PT.pdf",
       "summary": "./files/week-06/summary-mxx750by-L6---Breast-Surgery-2.pdf",
       "transcript": "./files/week-06/transcript-mxwtdoz7-L6---Breast-2.pdf",
-      "quiz": "",
+      "quiz": "./files/week-06/quiz-mxx8tfrg-L6_Breast_Surgery_Part2_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2138,7 +2138,7 @@
       "slides": "./files/week-07/slides-mxwt9w78-7--hand-burn_.pdf",
       "summary": "./files/week-07/summary-mxx75bch-S7_Hand_Burns_Deformities_and_Rehab_Summary.pdf",
       "transcript": "./files/week-07/transcript-mxwtdpgd-L7--Hand--Face-Burns.pdf",
-      "quiz": "",
+      "quiz": "./files/week-07/quiz-mxx8tftc-L7_Hand_Burns_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2478,7 +2478,7 @@
       "slides": "./files/week-08/slides-mxwt9wat-8--pediatric-burn.pdf",
       "summary": "./files/week-08/summary-mxx75d49-S8_Pediatric_Burns_Classification_and_Management.pdf",
       "transcript": "./files/week-08/transcript-mxwtdpi1-L8---Pediatric-Burns.pdf",
-      "quiz": "",
+      "quiz": "./files/week-08/quiz-mxx8tfu1-L8_Pediatric_Burns_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2818,7 +2818,7 @@
       "slides": "./files/week-09/slides-mxwt9wqy-9---Extensor-Tendon-Injury.pdf",
       "summary": "./files/week-09/summary-mxx75e8m-S9_Hand_Tendon_Injuries_Flexor_and_Extensor_Summ.pdf",
       "transcript": "./files/week-09/transcript-mxwtdpl5-L9---Flexor-tendon-repair.pdf",
-      "quiz": "",
+      "quiz": "./files/week-09/quiz-mxx8tgl9-L9_Hand_Tendon_Injuries_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3158,7 +3158,7 @@
       "slides": "./files/week-10/slides-mxwta1gl-10---Hernia.pdf",
       "summary": "./files/week-10/summary-mxx7554e-S10_Hernia_Summary.pdf",
       "transcript": "./files/week-10/transcript-mxwtdnad-L10---Hernia.pdf",
-      "quiz": "",
+      "quiz": "./files/week-10/quiz-mxx8tem0-L10_Hernia_and_Scar_Revision_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3498,7 +3498,7 @@
       "slides": "./files/week-11/slides-mxwt9lwj-11---flaps.pdf",
       "summary": "./files/week-11/summary-mxx756my-S11_Grafts_Flaps_and_Plastic_Surgery_Summary.pdf",
       "transcript": "./files/week-11/transcript-mxwtdnag-L11---Flaps.pdf",
-      "quiz": "",
+      "quiz": "./files/week-11/quiz-mxx8tem1-L11_Grafts_Flaps_and_Plastic_Surgery_Question_Ba.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3838,7 +3838,7 @@
       "slides": "./files/week-12/slides-mxwt9lwm-12---prostatic-lesion.pdf",
       "summary": "./files/week-12/summary-mxx7585j-S12_Prostatic_Lesions_BPH_Cancer_and_PT_Summary.pdf",
       "transcript": "./files/week-12/transcript-mxwtdo5m-L12---Prostatectomy.pdf",
-      "quiz": "",
+      "quiz": "./files/week-12/quiz-mxx8tem3-L12_Prostatic_Lesions_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },

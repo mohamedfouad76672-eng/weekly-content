@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T06:18:05.865Z",
+  "updatedAt": "2026-12-21T06:33:15.903Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -158,7 +158,7 @@
       "slides": "./files/week-01/slides-mxwv8xy2-L1---Anatomiclphysiological-changes_.pdf",
       "summary": "./files/week-01/summary-mxwvv65u-L1---Anatomical-changes-during-pregnancy.pdf",
       "transcript": "./files/week-01/transcript-mxwvrryp-L1---Anatomical-and-Physiological-changes.pdf",
-      "quiz": "./files/week-01/quiz-mxurgyor-L1---Anatomical-and-Physiological-changes-during.pdf",
+      "quiz": "./files/week-01/quiz-mxwwewl7-L1---Anatomical-and-Physiological-changes-during.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -498,7 +498,7 @@
       "slides": "./files/week-02/slides-mxwv8xy5-L2---Antenatal-care.pdf",
       "summary": "./files/week-02/summary-mxwvuxyy-L2---Antenatal-care.pdf",
       "transcript": "./files/week-02/transcript-mxwvru6o-L2---Antenatal-care5.pdf",
-      "quiz": "./files/week-02/quiz-mxurhmvq-L2---Antenatal-care.pdf",
+      "quiz": "./files/week-02/quiz-mxwwexv5-L2---Antenatal-care.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -838,7 +838,7 @@
       "slides": "./files/week-03/slides-mxwv8xy9-L3---PT-Role-in-High-risk-pregnancy.pdf",
       "summary": "./files/week-03/summary-mxwvv0ly-L3---PT-Role-in-High-Risk-Pregnancy.pdf",
       "transcript": "./files/week-03/transcript-mxwvruab-L3---PT-Role-in-High-Risk-Pregnancy.pdf",
-      "quiz": "./files/week-03/quiz-mxurk1qc-L3---PT-Role-in-Risk-Pregnancy.pdf",
+      "quiz": "./files/week-03/quiz-mxwwexw6-L3---PT-Role-in-Risk-Pregnancy.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -1178,7 +1178,7 @@
       "slides": "./files/week-04/slides-mxwv8zaj-L4---Maternal-Fetal-Wellbeaing-Exercises.pdf",
       "summary": "./files/week-04/summary-mxwvv0oe-L4---Exercise-for-Maternal-and-Fetal-Well-Being.pdf",
       "transcript": "./files/week-04/transcript-mxwvrv4c-L4---Well-being-Exercises.pdf",
-      "quiz": "./files/week-04/quiz-mxurkijt-L4---Exercise-Well-being.pdf",
+      "quiz": "./files/week-04/quiz-mxwwexxg-L4---Exercise-Well-being.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -1518,7 +1518,7 @@
       "slides": "./files/week-05/slides-mxwv9hga-L5---Normal-Labour--Episiotomy.pdf",
       "summary": "./files/week-05/summary-mxwvv16r-L5---Normal-Labour.pdf",
       "transcript": "./files/week-05/transcript-mxwvrv9e-L5---Normal-Labour.pdf",
-      "quiz": "./files/week-05/quiz-mxurnesj-L5---Normal-Labour.pdf",
+      "quiz": "./files/week-05/quiz-mxwweyj7-L5---Normal-Labour.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/New_Document.json"
     },
@@ -1858,7 +1858,7 @@
       "slides": "./files/week-06/slides-mxwv90lb-L6---Cesarean-section.pdf",
       "summary": "./files/week-06/summary-mxwvv2t3-L6---Cesarean-Section.pdf",
       "transcript": "./files/week-06/transcript-mxwvrvcc-L6---Cesarean-section.pdf",
-      "quiz": "./files/week-06/quiz-mxurqjmo-L6---Cesarean-Section.pdf",
+      "quiz": "./files/week-06/quiz-mxwweyqf-L6---Cesarean-Section.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L6_-_Cesarean_Section.json"
     },
@@ -2198,7 +2198,7 @@
       "slides": "./files/week-07/slides-mxwv92af-L7---Breast-Feeding.pdf",
       "summary": "./files/week-07/summary-mxwvv4zp-L7---Lactation--Breastfeeding-Management.pdf",
       "transcript": "./files/week-07/transcript-mxwvrwak-L7---Breast-Feeding.pdf",
-      "quiz": "./files/week-07/quiz-mxurz5ff-L7---Breast-Feeding.pdf",
+      "quiz": "./files/week-07/quiz-mxwwezsk-L7---Breast-Feeding.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2538,7 +2538,7 @@
       "slides": "./files/week-08/slides-mxwv96cw-L8---Normal-and-Abnormal-Puerperium.pdf",
       "summary": "./files/week-08/summary-mxwvv5p6-L8---Normal--Abnormal-Puerperium.pdf",
       "transcript": "./files/week-08/transcript-mxwvrwvf-L8---Normal-and-Abnormal-Puerperium.pdf",
-      "quiz": "./files/week-08/quiz-mxus50kl-L8---Normal--Abnormal-Puerperium.pdf",
+      "quiz": "./files/week-08/quiz-mxwwezv4-L8---Normal--Abnormal-Puerperium.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3218,7 +3218,7 @@
       "slides": "./files/week-10/slides-mxwv9bey-L10--Menopause.pdf",
       "summary": "./files/week-10/summary-mxwvuxyt-L10-Menopause.pdf",
       "transcript": "./files/week-10/transcript-mxwvrryr-L10---Menopause.pdf",
-      "quiz": "./files/week-10/quiz-mxusc08e-L11---Hyperemesis.pdf",
+      "quiz": "./files/week-10/quiz-mxwwewlb-L10---Menopause.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3558,7 +3558,7 @@
       "slides": "./files/week-11/slides-mxwv9f1k-L11--Hyperemesis.pdf",
       "summary": "./files/week-11/summary-mxwvuxyv-L11---Hyperemesis.pdf",
       "transcript": "./files/week-11/transcript-mxwvrryu-L11---Hyperemesis.pdf",
-      "quiz": "",
+      "quiz": "./files/week-11/quiz-mxwwewle-L11---Hyperemesis.pdf",
       "notes": "",
       "flashcards": ""
     },

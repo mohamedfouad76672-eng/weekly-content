@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T12:27:21.984Z",
+  "updatedAt": "2026-12-21T12:30:14.075Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -3818,7 +3818,7 @@
       "slides": "./files/week-12/slides-mxwsmamt-L12---Acne.pdf",
       "summary": "./files/week-12/summary-mxx7ygg1-L12---Acne-Vulgaris.pdf",
       "transcript": "./files/week-12/transcript-mxwsu2h6-L12---Acne.pdf",
-      "quiz": "",
+      "quiz": "./files/week-12/quiz-mxx961sg-L12_Acne_Vulgaris_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -4158,7 +4158,7 @@
       "slides": "./files/week-13/slides-mxwsmdb6-L13--Herpes.pdf",
       "summary": "./files/week-13/summary-mxx7ygg2-L13---Herpes.pdf",
       "transcript": "./files/week-13/transcript-mxwsu2ja-L13---Herpes.pdf",
-      "quiz": "",
+      "quiz": "./files/week-13/quiz-mxx961sh-L13_Herpes_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -4498,7 +4498,7 @@
       "slides": "./files/week-14/slides-mxwsmut6-L14---Hyperhidrosis.pdf",
       "summary": "./files/week-14/summary-mxx7ygg2-L14---Hyperhidrosis.pdf",
       "transcript": "./files/week-14/transcript-mxwsu2t9-L14---Hyperhidrosis.pdf",
-      "quiz": "",
+      "quiz": "./files/week-14/quiz-mxx961si-L14_Hyperhidrosis_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },

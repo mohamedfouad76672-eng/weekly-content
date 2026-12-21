@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T05:07:53.388Z",
+  "updatedAt": "2026-12-21T05:08:16.174Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -97,7 +97,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-01/slides-mxwt9lwg-1--Skin-structure-and-function_.pdf",
       "summary": "./files/week-01/summary-mxwtcxux-L1---Introduction.pdf",
-      "transcript": "https://mega.nz/file/XLA2nJob#x2TJL062syL7fBwJahXtuNr6KugBbl2XYTdeHDr7DsY",
+      "transcript": "./files/week-01/transcript-mxwtdnab-L1---Skin-anatomy-and-physiology-and-genetic-dis.pdf",
       "quiz": "https://mega.nz/file/2L4HjSjZ#GumMcZFZ5u9PkKHVfpu1sN4uZyXeeMwv1UlXkvihffw",
       "notes": "",
       "flashcards": ""
@@ -437,7 +437,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-02/slides-mxwt9p9e-2--Burns.pdf",
       "summary": "./files/week-02/summary-mxwtcxuz-L2---Burns.pdf",
-      "transcript": "",
+      "transcript": "./files/week-02/transcript-mxwtdo8s-L2---Burns.pdf",
       "quiz": "https://mega.nz/file/WPxVmRaa#MGKbUaPziymCTJr9j7MHnLdsNkqw6GHeB5DPwVHdPqg",
       "notes": "",
       "flashcards": ""
@@ -777,7 +777,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-03/slides-mxwt9sbg-3--Wound-healing.pdf",
       "summary": "./files/week-03/summary-mxwtcxv1-L3---Wound-healing.pdf",
-      "transcript": "https://mega.nz/file/HaZ20L5Z#it7yilSC9D0S5zVApXYdDUpdCcK7bHzNnz-orIVoNsI",
+      "transcript": "./files/week-03/transcript-mxwtdodg-L3---Wound-Healing.pdf",
       "quiz": "https://mega.nz/file/Cf4FiIaa#qg_fPsir3329aQq0nF1tg9KzlPaBXus5eRNYvIMkCDY",
       "notes": "",
       "flashcards": ""
@@ -1117,7 +1117,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-04/slides-mxwt9sd8-4---HTS--Keloid.pdf",
       "summary": "./files/week-04/summary-mxwtd2d9-L4---HTS-vs-Keloid.pdf",
-      "transcript": "https://mega.nz/file/7XRVTYhJ#9P4oOGZG3Cv3ZX7aVicwYWvjYm-E3s7WZgOElIFsNDY",
+      "transcript": "./files/week-04/transcript-mxwtdorq-L4---HTS--Keloid.pdf",
       "quiz": "https://mega.nz/file/PKREgLxL#_g3K0573gMDF3TCGfAtik8conVgtxOJHc81kdMDXWb0",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Breast_Surgery_1%20(1).json"
@@ -1457,7 +1457,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-05/slides-mxwt9t7j-5---Breast-surgery-for-PT.pdf",
       "summary": "./files/week-05/summary-mxwtd2o3-L5---Breast-Surgery-1.pdf",
-      "transcript": "https://mega.nz/file/KaJxTTDL#HDvSDr09WR0NxHuCIHxJTZAFSH-2UswP4cAO-T457Jo",
+      "transcript": "./files/week-05/transcript-mxwtdov1-L5---Breast-1.pdf",
       "quiz": "https://mega.nz/file/SS4HyCwb#dhIVHJTC817kNwqhTpN2sEEbaI96VOsA9T3VNuDV0lE",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Breast_Surgery_1.json"
@@ -1797,7 +1797,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-06/slides-mxwt9vlq-6---Breast-surgery-for-PT.pdf",
       "summary": "./files/week-06/summary-mxwtd47f-L6---Breast-Surgery-2.pdf",
-      "transcript": "https://mega.nz/file/TTgCjRRB#df7KH2Uvadn9-fyaJrvbSv_CCcXEjgRugd8PWuTFzTA",
+      "transcript": "./files/week-06/transcript-mxwtdoz7-L6---Breast-2.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2137,7 +2137,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-07/slides-mxwt9w78-7--hand-burn_.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/3OAi1IqA#3PHdLUsxpAmNizQyyoVP7a77_wYh07-QCv1lsIMdpKw",
+      "transcript": "./files/week-07/transcript-mxwtdpgd-L7--Hand--Face-Burns.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2477,7 +2477,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-08/slides-mxwt9wat-8--pediatric-burn.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/SDhQ3QaL#6nJgoRaVD2N_VWDPBic8A6zUBdtvGctw6iiIA8gV-II",
+      "transcript": "./files/week-08/transcript-mxwtdpi1-L8---Pediatric-Burns.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2817,7 +2817,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-09/slides-mxwt9wqy-9---Extensor-Tendon-Injury.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/2SBhBJgD#rHZx0C1IAkPki2CvQK8DlLeRwwbrTt1CQATsdyRfUkk",
+      "transcript": "./files/week-09/transcript-mxwtdpl5-L9---Flexor-tendon-repair.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3157,7 +3157,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-10/slides-mxwta1gl-10---Hernia.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/TT4wSTDL#1h2cFGLzRz60OlDezpGxUtEfEcZoNCr8fBH9SlW_DhA",
+      "transcript": "./files/week-10/transcript-mxwtdnad-L10---Hernia.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3497,7 +3497,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-11/slides-mxwt9lwj-11---flaps.pdf",
       "summary": "",
-      "transcript": "https://mega.nz/file/yDxXQS7D#YgUtKjtFQJyY76VvHJy3Sedk88iS0qCi747faTlqQZU",
+      "transcript": "./files/week-11/transcript-mxwtdnag-L11---Flaps.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3837,7 +3837,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-12/slides-mxwt9lwm-12---prostatic-lesion.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-12/transcript-mxwtdo5m-L12---Prostatectomy.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""

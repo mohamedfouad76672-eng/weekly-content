@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T12:53:43.909Z",
+  "updatedAt": "2026-12-21T13:23:45.928Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -3796,7 +3796,7 @@
       "audio": "https://t.me/gyna_records_2026/165",
       "bookBreakdown": "",
       "slides": "./files/week-12/slides-mxwa3jbp-Week12---Bariatric-Surgeriespdf--Plastic-surgery.pdf",
-      "summary": "",
+      "summary": "./files/week-12/summary-mxxb2w8i-L12_Bariatric-AND-Plastic_Surgeries_and_PT_Summa.pdf",
       "transcript": "./files/week-12/transcript-mxwakyqj-Week12---Bariatric-Surgeriespdf--Plastic-surgery.pdf",
       "quiz": "./files/week-12/quiz-mxx9euzn-L12_Bariatric_Surgeries_Question_Bank.pdf",
       "notes": "",
@@ -4136,7 +4136,7 @@
       "audio": "https://t.me/gyna_records_2026/168",
       "bookBreakdown": "",
       "slides": "./files/week-13/slides-mxwa3kyx-Week-13---Anorectal-disorderspdf--Vascular-disor.pdf",
-      "summary": "",
+      "summary": "./files/week-13/summary-mxxb2w8i-L13_Anorectal-AND-Vascular_Disorders_and_PT_Summ.pdf",
       "transcript": "./files/week-13/transcript-mxwakxd8-Week-13---Anorectal-disorderspdf--Vascular-disor.pdf",
       "quiz": "./files/week-13/quiz-mxx9euzo-L13_Anorectal_Disorders_Question_Bank.pdf",
       "notes": "",
@@ -4476,7 +4476,7 @@
       "audio": "https://t.me/gyna_records_2026/173",
       "bookBreakdown": "",
       "slides": "./files/week-14/slides-mxwa3m51-Week-14---Artificial-Intelligence--Head-and-Neck.pdf",
-      "summary": "",
+      "summary": "./files/week-14/summary-mxxb2w8j-L14_AI-AND-Head--Neck-Surgeries_Summary.pdf",
       "transcript": "./files/week-14/transcript-mxwakze8-Week-14---Artificial-Intelligence--Head-and-Neck.pdf",
       "quiz": "",
       "notes": "",

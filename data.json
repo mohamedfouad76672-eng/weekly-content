@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T05:08:16.174Z",
+  "updatedAt": "2026-12-21T05:15:06.363Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -98,7 +98,7 @@
       "slides": "./files/week-01/slides-mxwt9lwg-1--Skin-structure-and-function_.pdf",
       "summary": "./files/week-01/summary-mxwtcxux-L1---Introduction.pdf",
       "transcript": "./files/week-01/transcript-mxwtdnab-L1---Skin-anatomy-and-physiology-and-genetic-dis.pdf",
-      "quiz": "https://mega.nz/file/2L4HjSjZ#GumMcZFZ5u9PkKHVfpu1sN4uZyXeeMwv1UlXkvihffw",
+      "quiz": "./files/week-01/quiz-mxwtmgzm-L1---Introduction.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -438,7 +438,7 @@
       "slides": "./files/week-02/slides-mxwt9p9e-2--Burns.pdf",
       "summary": "./files/week-02/summary-mxwtcxuz-L2---Burns.pdf",
       "transcript": "./files/week-02/transcript-mxwtdo8s-L2---Burns.pdf",
-      "quiz": "https://mega.nz/file/WPxVmRaa#MGKbUaPziymCTJr9j7MHnLdsNkqw6GHeB5DPwVHdPqg",
+      "quiz": "./files/week-02/quiz-mxwtmgzn-L2---Burns.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -778,7 +778,7 @@
       "slides": "./files/week-03/slides-mxwt9sbg-3--Wound-healing.pdf",
       "summary": "./files/week-03/summary-mxwtcxv1-L3---Wound-healing.pdf",
       "transcript": "./files/week-03/transcript-mxwtdodg-L3---Wound-Healing.pdf",
-      "quiz": "https://mega.nz/file/Cf4FiIaa#qg_fPsir3329aQq0nF1tg9KzlPaBXus5eRNYvIMkCDY",
+      "quiz": "./files/week-03/quiz-mxwtmgzo-L3---Wound-Healing.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -1118,7 +1118,7 @@
       "slides": "./files/week-04/slides-mxwt9sd8-4---HTS--Keloid.pdf",
       "summary": "./files/week-04/summary-mxwtd2d9-L4---HTS-vs-Keloid.pdf",
       "transcript": "./files/week-04/transcript-mxwtdorq-L4---HTS--Keloid.pdf",
-      "quiz": "https://mega.nz/file/PKREgLxL#_g3K0573gMDF3TCGfAtik8conVgtxOJHc81kdMDXWb0",
+      "quiz": "./files/week-04/quiz-mxwtmhuz-L4---HTS-vs-Keloid.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Breast_Surgery_1%20(1).json"
     },
@@ -1458,7 +1458,7 @@
       "slides": "./files/week-05/slides-mxwt9t7j-5---Breast-surgery-for-PT.pdf",
       "summary": "./files/week-05/summary-mxwtd2o3-L5---Breast-Surgery-1.pdf",
       "transcript": "./files/week-05/transcript-mxwtdov1-L5---Breast-1.pdf",
-      "quiz": "https://mega.nz/file/SS4HyCwb#dhIVHJTC817kNwqhTpN2sEEbaI96VOsA9T3VNuDV0lE",
+      "quiz": "./files/week-05/quiz-mxwtmhvg-L5---Breast-1.pdf",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Breast_Surgery_1.json"
     },

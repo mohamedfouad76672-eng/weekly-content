@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T06:42:35.860Z",
+  "updatedAt": "2026-12-21T06:43:04.896Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -237,7 +237,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-01/slides-mxwwqnwh-Lecture-1----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-01/transcript-mxwwrjbz-Lecture-1----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -577,7 +577,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-02/slides-mxwwqnwj-Lecture-2----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-02/transcript-mxwwrjc4-Lecture-2----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -917,7 +917,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-03/slides-mxwwqnwl-Lecture-3----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-03/transcript-mxwwrkbd-Lecture-3----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -1257,7 +1257,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-04/slides-mxwwqr51-Lecture-4----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-04/transcript-mxwwrkcu-Lecture-4----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -1597,7 +1597,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-05/slides-mxwwqrrs-Lecture-5----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-05/transcript-mxwwrkim-Lecture-5----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -1937,7 +1937,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-06/slides-mxwwqryl-Lecture-6---Ergo6.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-06/transcript-mxwwrl9q-Lecture-6----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2277,7 +2277,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-07/slides-mxwwqsn0-Lecture-7---Ergo7.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-07/transcript-mxwwrld3-Lecture-7----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2617,7 +2617,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-08/slides-mxwwqty4-Lecture-8---Ergo8.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-08/transcript-mxwwrlqy-Lecture-8----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2957,7 +2957,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-09/slides-mxwwqw0s-Lecture-9----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-09/transcript-mxwwrlzv-Lecture-9----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3297,7 +3297,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-10/slides-mxwwqw4k-Lecture-10----.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-10/transcript-mxwwrjc1-Lecture-10----.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""

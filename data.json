@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T08:14:16.242Z",
+  "updatedAt": "2026-12-21T08:18:37.670Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -297,7 +297,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-01/slides-mxx00tar-1--anatomy-of-pelvis.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-01/transcript-mxx06dx0-L1---Pelvic-Girdle.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -637,7 +637,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-02/slides-mxx00h6w-2--Genital-prolapse.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-02/transcript-mxx06fbr-L2---Genital-prolapse.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -977,7 +977,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-03/slides-mxx00l21-L3---Stress-Incontinence.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-03/transcript-mxx06fyr-L3---Stress-urinary-incontenince.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -1317,7 +1317,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-04/slides-mxx00mw7-L4---Physical-Therapy-for-Dysmenorrhea-DrSaadyya.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-04/transcript-mxx06g0i-L4---Dysmenorrhea.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -1657,7 +1657,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-05/slides-mxx00my4-L5---Female-sexual-disorders-NEW.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-05/transcript-mxx06gdl-L5---Female-Sexual-disorders.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": "https://raw.githubusercontent.com/mohamedfouad76672-eng/weekly-content/refs/heads/main/flashcards/L5_-_Female_sexual_disorders.json"
@@ -1997,7 +1997,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-06/slides-mxx00oyd-L6---Symphysis-pubis-dysfunction--Updated.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-06/transcript-mxx06h03-L6---SPD.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2337,7 +2337,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-07/slides-mxx00q5f-l7--low-back-pain_.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-07/transcript-mxx06h66-L7---LBP--Coccydenia.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -2677,7 +2677,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-08/slides-mxx00sku-L8---Pelvic-girdle-pain---Copy.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-08/transcript-mxx06h76-L8---PGP--SIJP.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3017,7 +3017,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-09/slides-mxx00t8p-L9-Fetal-incontinence.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-09/transcript-mxx06hyp-L9---Fecal-Incontenince.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3357,7 +3357,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-10/slides-mxx00h72-L10---PMOS.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-10/transcript-mxx06dx2-L10---PMOS.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -3697,7 +3697,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-11/slides-mxx00h76-L11--Over-active-bladder.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-11/transcript-mxx06dx5-L11---OAB.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4037,7 +4037,7 @@
       "bookBreakdown": "",
       "slides": "./files/week-12/slides-mxx00ijc-L12---Endometriosis-lec-8-12-2026.pdf",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-12/transcript-mxx06f4a-L12---RVF.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""
@@ -4377,7 +4377,7 @@
       "bookBreakdown": "",
       "slides": "",
       "summary": "",
-      "transcript": "",
+      "transcript": "./files/week-13/transcript-mxx06f9w-L13---Endometriosis.pdf",
       "quiz": "",
       "notes": "",
       "flashcards": ""

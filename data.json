@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T12:24:58.428Z",
+  "updatedAt": "2026-12-21T12:27:21.984Z",
   "announcement": "",
   "directBooks": {
     "P.T. for Women's Health": {
@@ -1998,7 +1998,7 @@
       "slides": "./files/week-06/slides-mxx00oyd-L6---Symphysis-pubis-dysfunction--Updated.pdf",
       "summary": "./files/week-06/summary-mxx76hui-L6---Symphysis-Pubis-Dysfunction.pdf",
       "transcript": "./files/week-06/transcript-mxx06h03-L6---SPD.pdf",
-      "quiz": "",
+      "quiz": "./files/week-06/quiz-mxx92chp-L6_Symphysis_Pubis_Dysfunction_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2338,7 +2338,7 @@
       "slides": "./files/week-07/slides-mxx00q5f-l7--low-back-pain_.pdf",
       "summary": "./files/week-07/summary-mxx76o9n-P7_Low_Back_Pain_and_Coccydynia_Summary.pdf",
       "transcript": "./files/week-07/transcript-mxx06h66-L7---LBP--Coccydenia.pdf",
-      "quiz": "",
+      "quiz": "./files/week-07/quiz-mxx92civ-L7_Low_Back_Pain_and_Coccydynia_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -2678,7 +2678,7 @@
       "slides": "./files/week-08/slides-mxx00sku-L8---Pelvic-girdle-pain---Copy.pdf",
       "summary": "./files/week-08/summary-mxx76pbu-P8_Pelvic_Girdle_Pain_and_SIJ_Dysfunction_Summar.pdf",
       "transcript": "./files/week-08/transcript-mxx06h76-L8---PGP--SIJP.pdf",
-      "quiz": "",
+      "quiz": "./files/week-08/quiz-mxx92ddp-L8_Pelvic_Girdle_Pain_SIJ_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3018,7 +3018,7 @@
       "slides": "./files/week-09/slides-mxx00t8p-L9-Fetal-incontinence.pdf",
       "summary": "./files/week-09/summary-mxx76qy2-P9_Fecal_Incontinence_Assessment_and_PT_Summary.pdf",
       "transcript": "./files/week-09/transcript-mxx06hyp-L9---Fecal-Incontenince.pdf",
-      "quiz": "",
+      "quiz": "./files/week-09/quiz-mxx92dg8-L9_Fecal_Incontinence_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3358,7 +3358,7 @@
       "slides": "./files/week-10/slides-mxx00h72-L10---PMOS.pdf",
       "summary": "./files/week-10/summary-mxx76jfy-P10_PMOS_PCOS_Pathophysiology_and_PT_Summary.pdf",
       "transcript": "./files/week-10/transcript-mxx06dx2-L10---PMOS.pdf",
-      "quiz": "",
+      "quiz": "./files/week-10/quiz-mxx92bb0-L10_PMOS_PCOS_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -3698,7 +3698,7 @@
       "slides": "./files/week-11/slides-mxx00h76-L11--Over-active-bladder.pdf",
       "summary": "./files/week-11/summary-mxx76jgn-P11_Overactive_Bladder_OAB_Summary.pdf",
       "transcript": "./files/week-11/transcript-mxx06dx5-L11---OAB.pdf",
-      "quiz": "",
+      "quiz": "./files/week-11/quiz-mxx92bb2-L11_Overactive_Bladder_OAB_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -4038,7 +4038,7 @@
       "slides": "./files/week-12/slides-mxx00ijc-L12---Endometriosis-lec-8-12-2026.pdf",
       "summary": "./files/week-12/summary-mxx76ji2-P12_Retroversion_Retroflexion_of_Uterus_RVF_Summ.pdf",
       "transcript": "./files/week-12/transcript-mxx2enss-L13---Endometriosis.pdf",
-      "quiz": "",
+      "quiz": "./files/week-12/quiz-mxx92bb4-L12_RVF_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
@@ -4378,7 +4378,7 @@
       "slides": "./files/week-13/slides-mxx2g6ii-RVF.pdf",
       "summary": "./files/week-13/summary-mxx76nwj-P13_Endometriosis_Pathophysiology_and_PT_Summary.pdf",
       "transcript": "./files/week-13/transcript-mxx2fgbv-L12---RVF.pdf",
-      "quiz": "",
+      "quiz": "./files/week-13/quiz-mxx92cgw-L13_Endometriosis_Question_Bank.pdf",
       "notes": "",
       "flashcards": ""
     },
